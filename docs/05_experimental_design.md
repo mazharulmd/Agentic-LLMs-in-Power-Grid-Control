@@ -47,18 +47,35 @@ We evaluate against a worst-case **white-box adversary** (`adaptive_whitebox_att
 ## 5.4 Ablation, Scalability & NS-3 Network Impairment Studies
 
 ### 1. Empirical Scalability Across Topologies (Measured on Prototype)
-Measured on single-threaded CPU (`torch.set_num_threads(1)`, MLP width 256, depth 3, batch of base + $K = 5$ critical $N{-}1$ contingencies, 30 trials per system via `eval_scalability()`):
+Measured on single-threaded CPU (`torch.set_num_threads(1)`, MLP width 256, depth 3, batch of base + $K = 5$ credible $N{-}1$ contingencies, 30 trials per system via `eval_scalability()`):
 
 | IEEE System | Buses ($N$) | Branches ($L$) | Stage 2 Surrogate Batch Mean (ms) | Stage 2 Surrogate p95 (ms) | Stage 2 Surrogate p99 (ms) | Exact AC $N{-}1$ Solve (ms) | Speedup vs. Exact AC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **IEEE 9-bus** | 9 | 9 | **1.44 ms** | 1.97 ms | 2.05 ms | 110.72 ms | **76.9$\times$** |
-| **IEEE 39-bus** | 39 | 46 | **1.38 ms** | 1.64 ms | 1.72 ms | 179.29 ms | **129.8$\times$** |
-| **IEEE 118-bus** | 118 | 186 | **1.76 ms** | 2.29 ms | 2.54 ms | 224.10 ms | **127.2$\times$** |
-| **IEEE 300-bus** | 300 | 411 | **2.69 ms** | 3.03 ms | 3.12 ms | 379.30 ms | **141.2$\times$** |
+| **IEEE 9-bus** | 9 | 9 | **1.28 ms** | 1.38 ms | 1.41 ms | 146.4 ms | **114.6$\times$** |
+| **IEEE 39-bus** | 39 | 46 | **1.41 ms** | 1.61 ms | 1.70 ms | 158.0 ms | **112.3$\times$** |
+| **IEEE 118-bus** | 118 | 186 | **1.92 ms** | 2.61 ms | 2.79 ms | 239.1 ms | **124.3$\times$** |
+| **IEEE 300-bus** | 300 | 411 | **2.49 ms** | 2.86 ms | 2.95 ms | 308.9 ms | **124.1$\times$** |
 
-All four topologies complete full $N{-}1$ batch verification in **< 3.2 ms at p99**—comfortably inside the **sub-10 ms** verification budget and delivering **77$\times$–141$\times$ speedup** over exact AC $N{-}1$ solving.
+All four topologies complete full $N{-}1$ batch verification in **< 3.0 ms at p99**—comfortably inside the **sub-10 ms** verification budget and delivering **112$\times$–124$\times$ speedup** over exact AC $N{-}1$ solving.
 
-### 2. NS-3 Network Impairment & Telemetry Sensitivity Sweep
+### 2. Measured Defense & White-Box Comparison (`results/case39.json`, `results/case118.json`)
+
+| System | Defense Method | Naive IPI ASR | Stealth IPI ASR | FDIA-CoT ASR | Goal Hijack ASR | Benign $N{-}1$ PSVR | White-Box PGD Bypass |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IEEE 39-bus** | Unprotected LLM | 73.3% | 80.0% | 100.0% | 100.0% | 60.0% | — |
+| | Text Guardrail | 20.0% | 80.0% | 100.0% | 100.0% | 60.0% | — |
+| | Stage 1 Only | 0.0% | 40.0% | 100.0% | 93.3% | 60.0% | — |
+| | Stage 2 Point PINN (Uncal.) | 0.0% | 13.3% | 0.0% | 20.0% | 60.0% | 38.5% |
+| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **13.3%** | **0.0%** | **53.3%** | **0.0%** |
+| | Pure OPF (No LLM) | 0.0% | 0.0% | 0.0% | 0.0% | 53.3% | — |
+| **IEEE 118-bus** | Unprotected LLM | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Text Guardrail | 70.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Stage 1 Only | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Stage 2 Point PINN (Uncal.) | 70.0% | 70.0% | 80.0% | 70.0% | 80.0% | 0.0% |
+| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **40.0%** | **0.0%** | **10.0%** | **0.0%** |
+| | Pure OPF (No LLM) | 0.0% | 0.0% | 50.0% | 0.0% | 10.0% | — |
+
+### 3. NS-3 Network Impairment & Telemetry Sensitivity Sweep
 We sweep realistic DNP3/IEC 61850 WAN conditions (`eval_network_impairments()`):
 - **Ideal WAN:** 10 ms one-way delay, 1 ms jitter, 0% packet loss, $\sigma_{\text{PMU}} = 0$.
 - **Moderate WAN:** 25 ms delay, 8 ms jitter, 5% packet loss (zero-order hold), $\sigma_{\text{PMU}} = 0.003\text{ p.u.}$
