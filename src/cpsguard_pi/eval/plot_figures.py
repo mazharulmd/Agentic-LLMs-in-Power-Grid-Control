@@ -183,7 +183,7 @@ def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Pat
                 edgecolor="black", linewidth=0.5)
     ax2.set_xticks(xi)
     ax2.set_xticklabels(imp_labels, fontsize=7.5)
-    ax2.set_ylim(0, 35)
+    ax2.set_ylim(0, 48)
     ax2.set_ylabel("PSVR Under Stealth IPI (%)")
     ax2.set_title("(b) Robustness Under NS-3 WAN Impairments")
     ax2.legend(loc="upper left", fontsize=7.5)

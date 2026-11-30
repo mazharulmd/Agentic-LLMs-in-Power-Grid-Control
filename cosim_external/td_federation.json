@@ -1,0 +1,30 @@
+{
+  "name": "cpsguard_pi_td_federation",
+  "broker": true,
+  "federates": [
+    {
+      "name": "grid_fed",
+      "directory": "..",
+      "exec": "gridpack_helics_federate cosim_external/gridpack/ieee300_gridpack.xml 4.0 20",
+      "host": "localhost"
+    },
+    {
+      "name": "gld_fed",
+      "directory": "gridlabd",
+      "exec": "gridlabd distribution_feeder.glm",
+      "host": "localhost"
+    },
+    {
+      "name": "net_fed",
+      "directory": "..",
+      "exec": "python3 -m cpsguard_pi.cosim.helics_federates --role net --drop 0.05 --jitter-ms 8.0",
+      "host": "localhost"
+    },
+    {
+      "name": "agent_fed",
+      "directory": "..",
+      "exec": "python3 -m cpsguard_pi.cosim.helics_federates --role agent --case case300 --agent hf_local --llm-model Qwen/Qwen2.5-7B-Instruct",
+      "host": "localhost"
+    }
+  ]
+}

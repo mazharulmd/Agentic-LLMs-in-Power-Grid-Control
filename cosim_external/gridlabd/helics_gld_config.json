@@ -1,0 +1,21 @@
+{
+  "name": "gld_fed",
+  "coreType": "zmq",
+  "period": 4.0,
+  "uninterruptible": false,
+  "publications": [
+    {
+      "global": true,
+      "key": "gld/substation_load",
+      "type": "complex",
+      "info": "{\"object\": \"sub_bus_node\", \"property\": \"distribution_power_A\"}"
+    }
+  ],
+  "subscriptions": [
+    {
+      "key": "grid/substation_v",
+      "type": "complex",
+      "info": "{\"object\": \"sub_bus_node\", \"property\": \"positive_sequence_voltage\"}"
+    }
+  ]
+}

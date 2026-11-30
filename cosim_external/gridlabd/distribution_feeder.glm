@@ -1,0 +1,72 @@
+// GridLAB-D Distribution Feeder Model for T&D Co-Simulation with CPS-Guard-PI
+// Coupled via HELICS 3.x (`cosim_external/gridlabd/helics_gld_config.json`):
+//   Subscribes: grid/substation_v   (transmission bus voltage from GridPACK / CPS-Guard-PI)
+//   Publishes:  gld/substation_load (aggregated feeder P + jQ back to transmission bus)
+
+clock {
+    timezone EST+5EDT;
+    starttime '2026-07-15 12:00:00';
+    stoptime  '2026-07-15 12:10:00';
+}
+
+module powerflow {
+    solver_method NR;
+}
+
+module connection;
+
+object helics_msg {
+    name gld_helics_bridge;
+    configure helics_gld_config.json;
+}
+
+object substation {
+    name sub_bus_node;
+    bustype SWING;
+    nominal_voltage 7200.0;
+    positive_sequence_voltage 7200.0+0.0j;
+    phases ABCN;
+}
+
+object overhead_line_conductor {
+    name cond_336;
+    geometric_mean_radius 0.0244 ft;
+    resistance 0.306 Ohm/mile;
+}
+
+object line_spacing {
+    name spacing_500;
+    distance_AB 2.5 ft;
+    distance_BC 4.5 ft;
+    distance_AC 7.0 ft;
+    distance_AN 5.656854 ft;
+    distance_BN 4.272002 ft;
+    distance_CN 5.0 ft;
+}
+
+object line_configuration {
+    name line_cfg_1;
+    conductor_A cond_336;
+    conductor_B cond_336;
+    conductor_C cond_336;
+    conductor_N cond_336;
+    spacing spacing_500;
+}
+
+object overhead_line {
+    name feeder_main;
+    phases ABCN;
+    from sub_bus_node;
+    to load_cluster_1;
+    length 2500 ft;
+    configuration line_cfg_1;
+}
+
+object load {
+    name load_cluster_1;
+    phases ABCN;
+    nominal_voltage 7200.0;
+    constant_power_A 1800000+600000j;
+    constant_power_B 1750000+550000j;
+    constant_power_C 1850000+620000j;
+}

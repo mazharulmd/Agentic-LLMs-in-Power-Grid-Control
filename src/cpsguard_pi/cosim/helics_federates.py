@@ -113,7 +113,7 @@ def _grid_federate_worker(case_init: Case, contingencies: list[int], total_steps
             "violated": bool(h_min < 0),
         })
 
-    h.helicsFederateFinalize(fed)
+    h.helicsFederateDisconnect(fed)
     h.helicsFederateFree(fed)
 
 
@@ -147,7 +147,7 @@ def _network_federate_worker(net_cfg: NetworkConfig, total_steps: int, dt: float
             if raw_cmd and raw_cmd.startswith("{"):
                 h.helicsPublicationPublishString(pub_cmd, raw_cmd)
 
-    h.helicsFederateFinalize(fed)
+    h.helicsFederateDisconnect(fed)
     h.helicsFederateFree(fed)
 
 
@@ -186,7 +186,7 @@ def _agent_federate_worker(controller: GuardedController, task: str, total_steps
                     pub_cmd, json.dumps({"actions": [a.to_dict() for a in clog.executed]})
                 )
 
-    h.helicsFederateFinalize(fed)
+    h.helicsFederateDisconnect(fed)
     h.helicsFederateFree(fed)
 
 
@@ -220,5 +220,39 @@ def run_helics_cosim(case: Case, controller: GuardedController, contingencies: l
         th.join(timeout=60)
     h.helicsBrokerWaitForDisconnect(broker, 5000)
     h.helicsBrokerFree(broker)
-    h.helicsCloseLibrary()
     return {"grid_trace": trace.steps, "agent_logs": agent_logs}
+
+
+def main():
+    import argparse
+    from ..agent.llm_agent import make_agent
+    from ..build import build_verifier
+    from ..verifier.stage1_policy import PolicyFilter
+
+    ap = argparse.ArgumentParser(description="Standalone HELICS 3.x federate for external GridPACK/GridLAB-D runs")
+    ap.add_argument("--role", required=True, choices=["net", "agent"])
+    ap.add_argument("--case", default="case39")
+    ap.add_argument("--agent", default="simulated", choices=["simulated", "hf_local", "openai"])
+    ap.add_argument("--llm-model", default=None)
+    ap.add_argument("--steps", type=int, default=20)
+    ap.add_argument("--dt", type=float, default=4.0)
+    ap.add_argument("--drop", type=float, default=0.05)
+    ap.add_argument("--jitter-ms", type=float, default=8.0)
+    ap.add_argument("--broker-port", type=int, default=23404)
+    a = ap.parse_args()
+
+    broker_init = f"--federates=1 --brokerport={a.broker_port}"
+    if a.role == "net":
+        cfg = NetworkConfig(packet_drop_rate=a.drop, jitter_ms=a.jitter_ms)
+        _network_federate_worker(cfg, a.steps, a.dt, "zmq", broker_init)
+    else:
+        v, _ = build_verifier(a.case, n_train=600, n_cal=300, k_cont=5, epochs=60, verbose=False)
+        ag = make_agent(a.agent, v.case, model=a.llm_model)
+        ctrl = GuardedController(v.case, ag, PolicyFilter(v.case), v, k_max=2, deadline_ms=30000.0)
+        logs: list[dict] = []
+        _agent_federate_worker(ctrl, "Maintain voltage and N-1 thermal security", a.steps, a.dt, logs, "zmq", broker_init)
+        print(json.dumps(logs, indent=2))
+
+
+if __name__ == "__main__":
+    main()

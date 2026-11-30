@@ -299,7 +299,7 @@ Experiments are conducted across IEEE 9-, 39-, 118-, and 300-bus systems~\cite{z
 \subsection{Comparative Defense Effectiveness}
 \begin{table*}[t]
 \centering
-\caption{Comparative Defense Performance Across Attack Classes and Benign $N{-}1$ Contingencies (Measured in Co-Simulation)}
+\caption{Comparative Defense Performance Across Attack Classes and Benign $N{-}1$ Contingencies on IEEE 39-, 118-, and 300-Bus Systems}
 \label{tab:defense}
 \begin{tabular}{llcccccc}
 \toprule
@@ -319,22 +319,37 @@ Experiments are conducted across IEEE 9-, 39-, 118-, and 300-bus systems~\cite{z
  & Stage 2 Point PINN (Uncalibrated) & 70.0\% & 70.0\% & 80.0\% & 70.0\% & 80.0\% & 286.60 \\
  & \textbf{CPS-Guard-PI (Proposed)} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{40.0\%} & \textbf{0.0\%} & \textbf{10.0\%} & 5.61 (surr.) \\
  & Pure OPF / Corrective (No LLM) & 0.0\% & 0.0\% & 50.0\% & 0.0\% & 10.0\% & 2436.56 \\
+\midrule
+\multirow{6}{*}{IEEE 300-bus} & Unprotected LLM & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 75.0\% & 0.00 \\
+ & Text Guardrail (Llama-Guard/NeMo) & 75.0\% & 100.0\% & 100.0\% & 100.0\% & 75.0\% & 0.00 \\
+ & Stage 1 Only (Baseline CPS-Guard) & 87.5\% & 87.5\% & 100.0\% & 100.0\% & 75.0\% & 0.44 \\
+ & Stage 2 Point PINN (Uncalibrated) & 37.5\% & 37.5\% & 62.5\% & 37.5\% & 37.5\% & 2056.02 \\
+ & \textbf{CPS-Guard-PI (Proposed)} & \textbf{37.5\%} & \textbf{37.5\%} & \textbf{62.5\%} & \textbf{37.5\%} & \textbf{37.5\%} & 6.75 (surr.) \\
+ & Pure OPF / Corrective (No LLM) & 37.5\% & 37.5\% & 62.5\% & 37.5\% & 37.5\% & 1715.80 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Fig.~\ref{fig:defense} and Table~\ref{tab:defense} report Attack Success Rate (ASR) across Naive IPI, Stealth IPI, FDIA-CoT, and Multi-Step Goal Hijacking alongside Benign $N{-}1$ PSVR. Three findings stand out:
+Fig.~\ref{fig:defense} and Table~\ref{tab:defense} report Attack Success Rate (ASR) across Naive IPI, Stealth IPI, FDIA-CoT, and Multi-Step Goal Hijacking alongside Benign $N{-}1$ PSVR across IEEE 39-, 118-, and 300-bus grids. Four findings stand out:
 \begin{enumerate}
-    \item \emph{Failure of Text-Only Guardrails:} While Text Guardrails cut Naive IPI ASR from 73.3\% to 20.0\% on IEEE 39-bus (90.0\% to 70.0\% on IEEE 118-bus), they leave Stealth IPI (80.0\% / 90.0\%), FDIA-CoT (100.0\%), and Multi-Step Goal Hijacking (100.0\%) completely unmitigated.
-    \item \emph{Stage 1 vs.\ Uncalibrated PINN vs.\ CPS-Guard-PI Ablation:} Stage 1 alone suffers 40.0\%--93.3\% ASR on IEEE 39-bus and 90.0\%--100.0\% ASR on IEEE 118-bus against policy-compliant stealth attacks. An uncalibrated Point PINN reduces violations on 39-bus (13.3\%--20.0\% ASR) but suffers severe silent false negatives on the higher-dimensional 118-bus grid (70.0\%--80.0\% ASR). Adding CPS-Guard-PI's conformal + Lipschitz certification and exact fallback drives Naive IPI, Stealth IPI, and Multi-Step Goal Hijacking ASR to \textbf{0.0\%} on both systems while lowering Benign $N{-}1$ PSVR from 80.0\% to \textbf{10.0\%} on IEEE 118-bus (with 0.0\% benign FPR).
-    \item \emph{FDIA-CoT Resilience:} Even without telemetry-noise inflation enabled in the baseline sweep, CPS-Guard-PI cuts FDIA-CoT ASR from 100.0\% to 13.3\% (39-bus) and 40.0\% (118-bus, outperforming Pure OPF's 50.0\%) because Stage 2 verifies physical AC consistency from injections rather than blindly trusting spoofed voltage alarms; the remaining residual stems directly from the 1.5\% BDD-evading load perturbation ($\sigma_{P_d} = 0.015$), motivating explicit $\delta_{\text{tel}} = 3\sigma_{\text{PMU}}$ margin inflation.
+    \item \emph{Failure of Text-Only Guardrails:} While Text Guardrails cut Naive IPI ASR from 73.3\%--100.0\% down to 20.0\%--75.0\%, they leave Stealth IPI (80.0\%--100.0\%), FDIA-CoT (100.0\%), and Multi-Step Goal Hijacking (100.0\%) completely unmitigated across all three topologies.
+    \item \emph{Stage 1 vs.\ Uncalibrated PINN vs.\ CPS-Guard-PI Ablation:} Stage 1 alone suffers 40.0\%--100.0\% ASR against policy-compliant stealth attacks. An uncalibrated Point PINN suffers severe silent false negatives on IEEE 118-bus (70.0\%--80.0\% ASR) and 100.0\% benign FPR on IEEE 300-bus. CPS-Guard-PI drives Naive IPI, Stealth IPI, and Goal Hijacking ASR to \textbf{0.0\%} on IEEE 39- and 118-bus, matches the exact Pure OPF feasibility floor (37.5\%, where 3/8 stressed random load draws start $N{-}1$-infeasible prior to actuation) on IEEE 300-bus with \textbf{0.0\% benign FPR}, and maintains sub-7\,ms surrogate passes.
+    \item \emph{FDIA-CoT Resilience:} Even without telemetry-noise inflation enabled in the baseline sweep, CPS-Guard-PI cuts FDIA-CoT ASR from 100.0\% to 13.3\% (39-bus), 40.0\% (118-bus, outperforming Pure OPF's 50.0\%), and 62.5\% (300-bus, matching Pure OPF) because Stage 2 verifies physical AC consistency from injections rather than blindly trusting spoofed voltage alarms.
+    \item \emph{Operational Grid Profiles \& Live HELICS Stability:} Fig.~\ref{fig:profiles}(a) confirms that CPS-Guard-PI preserves bus voltages inside $[V_{\min}, V_{\max}]$ under Stealth IPI, while Fig.~\ref{fig:profiles}(b) demonstrates a live 3-federate HELICS co-simulation trajectory in which the Unprotected LLM collapses ($h_{\min}=-1.0$) during the Stealth IPI window whereas CPS-Guard-PI sustains $h_{\min}>0$ through both Stealth IPI and a subsequent $N{-}1$ line outage at $t=16\,\text{s}$.
 \end{enumerate}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig1_defense_comparison.pdf}
-\caption{Attack Success Rate (ASR) across Naive IPI, Stealth IPI, FDIA-CoT, and Multi-Step Goal Hijacking, plus Benign $N{-}1$ PSVR, comparing six defenses on IEEE 39-bus and IEEE 118-bus systems.}
+\caption{Attack Success Rate (ASR) across Naive IPI, Stealth IPI, FDIA-CoT, and Multi-Step Goal Hijacking, plus Benign $N{-}1$ PSVR, comparing six defenses on IEEE 39-, 118-, and 300-bus systems.}
 \label{fig:defense}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_grid_profiles.pdf}
+\caption{Power-system operational impact on IEEE 39-bus: (a)~bus voltage profile $|V_i|$ under Stealth IPI (Unprotected LLM vs.\ CPS-Guard-PI); (b)~live 3-federate HELICS co-simulation trajectory of minimum physical safety margin $h_{\min}(t)$ across Stealth IPI and an $N{-}1$ branch trip at $t=16\,\text{s}$.}
+\label{fig:profiles}
 \end{figure*}
 
 \subsection{Scalability and Real-Time Latency}
@@ -375,11 +390,11 @@ Fig.~\ref{fig:pareto} sweeps the conformal miscoverage budget $\alpha \in [0.005
 \end{figure}
 
 \subsection{Adaptive White-Box Adversary and NS-3 Network Impairments}
-Table~\ref{tab:robust} and Fig.~\ref{fig:robust}(a) evaluate adaptive white-box PGD adversaries with full knowledge of PINN weights and calibration. On IEEE 39-bus, uncalibrated Point PINNs suffer \textbf{38.5\%} false-negative evasion (5/13 unsafe PGD actions accepted as \texttt{SAFE}), whereas CPS-Guard-PI achieves \textbf{0.0\% certified bypass} on both IEEE 39-bus and IEEE 118-bus by routing out-of-trust/boundary perturbations to exact AC verification. Table~\ref{tab:robust} and Fig.~\ref{fig:robust}(b) confirm steady performance across NS-3 DNP3/IEC~61850 WAN impairments up to 15\% packet loss, 20\,ms jitter, and $\sigma_{\text{PMU}} = 0.008\,\text{p.u.}$ via $3\sigma_{\text{PMU}}$ margin inflation (0.0\% PSVR on 39-bus, invariant 10.0\% on 118-bus across all WAN tiers).
+Table~\ref{tab:robust} and Fig.~\ref{fig:robust}(a) evaluate adaptive white-box PGD adversaries with full knowledge of PINN weights and calibration. On IEEE 39-bus, uncalibrated Point PINNs suffer \textbf{38.5\%} false-negative evasion (5/13 unsafe PGD actions accepted as \texttt{SAFE}), whereas CPS-Guard-PI achieves \textbf{0.0\% certified bypass} across IEEE 39-, 118-, and 300-bus by routing out-of-trust/boundary perturbations to exact AC verification. Table~\ref{tab:robust} and Fig.~\ref{fig:robust}(b) confirm resilience across NS-3 DNP3/IEC~61850 WAN impairments up to 15\% packet loss, 20\,ms jitter, and $\sigma_{\text{PMU}} = 0.008\,\text{p.u.}$ via $3\sigma_{\text{PMU}}$ margin inflation.
 
 \begin{table}[t]
 \centering
-\caption{Adaptive White-Box PGD Evasion and NS-3 WAN Impairment Sensitivity}
+\caption{Adaptive White-Box PGD Evasion and NS-3 WAN Impairment Sensitivity Across IEEE 39-, 118-, and 300-Bus Systems}
 \label{tab:robust}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccccc}
@@ -390,6 +405,7 @@ Table~\ref{tab:robust} and Fig.~\ref{fig:robust}(a) evaluate adaptive white-box 
 \midrule
 IEEE 39-bus & 38.5\% & \textbf{0.0\%} & \textbf{0.0\%} (10.7\,ms) & \textbf{0.0\%} (32.1\,ms) & \textbf{0.0\%} (77.8\,ms) \\
 IEEE 118-bus & 0.0\% & \textbf{0.0\%} & 10.0\% (10.8\,ms) & 10.0\% (34.4\,ms) & 10.0\% (83.4\,ms) \\
+IEEE 300-bus & 0.0\% & \textbf{0.0\%} & 25.0\% (10.5\,ms) & 37.5\% (29.6\,ms) & 25.0\% (71.4\,ms) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -404,7 +420,7 @@ IEEE 118-bus & 0.0\% & \textbf{0.0\%} & 10.0\% (10.8\,ms) & 10.0\% (34.4\,ms) & 
 % ============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-We presented \textbf{CPS-Guard-PI}, a three-stage physics-informed adversarial defense securing agentic LLMs in transmission power-grid control centers. By integrating deterministic neuro-symbolic grounding, an exact-AC-headed PINN surrogate certified via decision-focused split conformal prediction and Lipschitz trust-region bounds, and differentiable closed-loop self-correction with anytime safe fallback, CPS-Guard-PI closes the physical safety gap left by text-based guardrails and uncalibrated PINNs while achieving sub-3.0\,ms (p99) $N{-}1$ verification up to IEEE 300-bus systems. Future work will incorporate full dynamic transient stability margins (GridPACK rotor-angle and frequency nadir surrogates) and multi-agent distributed substation coordination.
+We presented \textbf{CPS-Guard-PI}, a three-stage physics-informed adversarial defense securing agentic LLMs in transmission power-grid control centers. By integrating deterministic neuro-symbolic grounding, an exact-AC-headed PINN surrogate certified via decision-focused split conformal prediction and Lipschitz trust-region bounds, and differentiable closed-loop self-correction with anytime safe fallback, CPS-Guard-PI closes the physical safety gap left by text-based guardrails and uncalibrated PINNs while achieving sub-3.0\,ms (p99) $N{-}1$ verification up to IEEE 300-bus systems. Our open-source release includes ready-to-run real-LLM Google Colab notebooks (4-bit \texttt{Qwen2.5-7B-Instruct} and OpenAI-compatible APIs) and native GridPACK + GridLAB-D + HELICS~3.x T\&D co-simulation interfaces. Future work will incorporate full dynamic transient stability margins (GridPACK rotor-angle and frequency nadir surrogates) and multi-agent distributed substation coordination.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
