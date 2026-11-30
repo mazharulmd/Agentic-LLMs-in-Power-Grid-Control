@@ -9,3 +9,9 @@ data/cases/*.m
 *.egg-info/
 dist/
 build/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc

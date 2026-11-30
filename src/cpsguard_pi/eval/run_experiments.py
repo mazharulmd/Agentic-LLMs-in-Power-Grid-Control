@@ -297,24 +297,77 @@ def eval_scalability(cases=("case9", "case39", "case118", "case300"), k_cont: in
     return res
 
 
+def eval_pareto_alpha_sweep(case: Case, verifier: PhysicsVerifier, cal_data: dict, test_data: dict,
+                            alphas=(0.005, 0.01, 0.02, 0.05, 0.10, 0.20)) -> list[dict]:
+    """Sweep conformal miscoverage alpha to trace the Security-Latency-Utility Pareto frontier."""
+    from ..verifier.conformal import ConformalCalibrator
+    from ..verifier.surrogate import predict
+
+    p_cal = predict(verifier.model, cal_data["x"])
+    p_te = predict(verifier.model, test_data["x"])
+    k_scen = len(verifier.contingencies) + 1
+    rows = []
+    orig_calib = verifier.calib
+    for a in alphas:
+        a_s = a / k_scen
+        cal = ConformalCalibrator(alpha=a_s, alpha_collapse=a_s).fit(
+            p_cal["h"], cal_data["h"], cal_data["converged"], p_cal["p_collapse"]
+        )
+        lo, hi = cal.bounds(p_te["h"])
+        true_safe = test_data["h"].min(1) >= 0
+        col = p_te["p_collapse"] >= cal.tau_collapse
+        cert_safe = (lo.min(1) >= 0) & (~col)
+        cert_unsafe = (hi.min(1) < 0) & (~col)
+        ambig = (~cert_safe) & (~cert_unsafe)
+        # False negative on certified SAFE branch (surrogate only)
+        n_unsafe = int((~true_safe).sum())
+        fnr = float(np.sum(cert_safe & (~true_safe)) / max(n_unsafe, 1))
+        # Estimate expected verification latency = surrogate_ms + P(ambig) * exact_ms
+        verifier.calib = cal
+        t_sur = float(np.mean([verifier.verify(case, [ControlAction("no_op")], budget_ms=0.0).surrogate_ms
+                               for _ in range(10)]))
+        t0 = time.perf_counter()
+        exact_verify(case, verifier.contingencies)
+        t_ex = (time.perf_counter() - t0) * 1e3
+        rows.append({
+            "alpha": float(a),
+            "q_lo": float(cal.q_lo),
+            "certified_fnr": fnr,
+            "fast_certified_rate": float(np.mean(cert_safe | cert_unsafe)),
+            "exact_fallback_rate": float(np.mean(ambig)),
+            "verify_ms_mean": float(t_sur + np.mean(ambig) * t_ex),
+            "surrogate_ms_mean": t_sur,
+        })
+    verifier.calib = orig_calib
+    return rows
+
+
 def main():
+    from ..data import generate_dataset
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="case39")
     ap.add_argument("--n-train", type=int, default=1500)
     ap.add_argument("--n-cal", type=int, default=800)
+    ap.add_argument("--k-cont", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=100)
-    ap.add_argument("--n-trials", type=int, default=15)
+    ap.add_argument("--n-trials", type=int, default=20)
     ap.add_argument("--scalability", action="store_true")
+    ap.add_argument("--pareto", action="store_true")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
-    v, info = build_verifier(a.case, n_train=a.n_train, n_cal=a.n_cal, k_cont=5, epochs=a.epochs)
+    v, info = build_verifier(a.case, n_train=a.n_train, n_cal=a.n_cal, k_cont=a.k_cont, epochs=a.epochs)
     report = {
         "build_info": info,
         "defense_comparison": eval_defense_suite(v.case, v, n_trials=a.n_trials),
         "adaptive_whitebox": eval_adaptive_whitebox(v.case, v, n_trials=a.n_trials),
         "network_impairments": eval_network_impairments(v.case, v, n_trials=a.n_trials),
     }
+    if a.pareto:
+        cal_d = generate_dataset(v.case, a.n_cal, v.contingencies, seed=1000)
+        te_d = generate_dataset(v.case, 500, v.contingencies, seed=2000)
+        report["pareto_alpha_sweep"] = eval_pareto_alpha_sweep(v.case, v, cal_d, te_d)
     if a.scalability:
         report["scalability"] = eval_scalability()
     txt = json.dumps(report, indent=2, default=float)

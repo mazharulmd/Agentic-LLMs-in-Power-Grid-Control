@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Empirical Stage 2 Surrogate Latency vs. Exact AC $N{-}1$ Power Flow (Single-Thread CPU, Base + 5 Critical Contingencies)}
+\label{tab:scale}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{System} & $N$ & $L$ & \textbf{Surr. Mean} & \textbf{Surr. p99} & \textbf{Exact $N{-}1$} & \textbf{Speedup} \\
+\midrule
+IEEE 9-bus & 9 & 9 & \textbf{1.28\,ms} & 1.41\,ms & 146.4\,ms & \textbf{114.6$\times$} \\
+IEEE 39-bus & 39 & 46 & \textbf{1.41\,ms} & 1.70\,ms & 158.0\,ms & \textbf{112.3$\times$} \\
+IEEE 118-bus & 118 & 186 & \textbf{1.92\,ms} & 2.79\,ms & 239.1\,ms & \textbf{124.3$\times$} \\
+IEEE 300-bus & 300 & 411 & \textbf{2.49\,ms} & 2.95\,ms & 308.9\,ms & \textbf{124.1$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table}

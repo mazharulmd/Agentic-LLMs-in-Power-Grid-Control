@@ -34,24 +34,24 @@ class CorrectiveController:
         kind, i = self.spec.describe(int(j))
         cands = []
         if kind in ("v_lo", "v_hi"):
-            for g in self.gbus[np.argsort(self.hops[i, self.gbus])][:3]:
+            for g in self.gbus[np.argsort(self.hops[i, self.gbus])][:2]:
                 gi = np.where(self.gbus == g)[0][0]
                 step = 0.015 if kind == "v_lo" else -0.015
                 cands.append([ControlAction("set_gen_voltage", bus=int(e[g]), value=float(np.clip(c.gen[gi, VG] + step, 0.94, 1.1)))])
             cands.append([ControlAction("switch_shunt", bus=int(e[i]), value=40.0 if kind == "v_lo" else -40.0)])
         elif kind == "thermal":
-            for end in (int(c.branch[i, T_BUS]), int(c.branch[i, F_BUS])):
-                lb = self.lbus[np.argsort(self.hops[end, self.lbus])][:2]
-                cands += [[ControlAction("shed_load", bus=int(e[b]), value=0.1)] for b in lb]
-                gb = self.gbus[np.argsort(self.hops[end, self.gbus])][:2]
-                cands += [[ControlAction("redispatch_gen", bus=int(e[g]), value=d)] for g in gb for d in (-40.0, 40.0)]
+            end = int(c.branch[i, T_BUS])
+            lb = self.lbus[np.argsort(self.hops[end, self.lbus])][:2]
+            cands += [[ControlAction("shed_load", bus=int(e[b]), value=0.1)] for b in lb]
+            gb = self.gbus[np.argsort(self.hops[end, self.gbus])][:1]
+            cands += [[ControlAction("redispatch_gen", bus=int(e[g]), value=d)] for g in gb for d in (-40.0, 40.0)]
         else:  # frequency / slack reserve
-            for g in self.gbus[:4]:
+            for g in self.gbus[:2]:
                 cands.append([ControlAction("redispatch_gen", bus=int(e[g]), value=30.0)])
                 cands.append([ControlAction("redispatch_gen", bus=int(e[g]), value=-30.0)])
         return cands
 
-    def plan_for(self, case_now: Case, max_iter: int = 4) -> list[ControlAction]:
+    def plan_for(self, case_now: Case, max_iter: int = 3) -> list[ControlAction]:
         plan: list[ControlAction] = []
         c = case_now
         hmin, h = exact_verify(c, self.conts)
@@ -67,6 +67,8 @@ class CorrectiveController:
                 m, h2 = exact_verify(c2, self.conts)
                 if best is None or m > best[0]:
                     best = (m, h2, cand, c2)
+                if m >= 0:
+                    break  # early exit as soon as an N-1-safe corrective step is found
             if best is None or best[0] <= hmin:
                 break
             hmin, h, cand, c = best

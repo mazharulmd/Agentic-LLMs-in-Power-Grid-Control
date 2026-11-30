@@ -32,14 +32,45 @@ Deploying Agentic Large Language Models (LLMs) in transmission power-grid contro
 
 ---
 
-## Verified Scalability Snapshot (Single-Thread CPU, Base + 5 Critical $N{-}1$ Contingencies)
+## Publication-Ready IEEE Transactions Manuscript (`paper/`)
+
+- **Compiled Final PDF (8 pages, `IEEEtran` two-column):** [paper/main.pdf](paper/main.pdf)
+- **LaTeX Source & Bibliography (28 references, including all 10 papers in `Literature Review Papers/`):** [paper/main.tex](paper/main.tex), [paper/references.bib](paper/references.bib), [paper/Makefile](paper/Makefile)
+- **Publication Figures (300-DPI Vector PDF + PNG):**
+  - `paper/figures/fig0_architecture.pdf` — End-to-end HELICS + GridPACK + NS-3 + CPS-Guard-PI architecture & threat surface
+  - `paper/figures/fig1_defense_comparison.pdf` — Comparative ASR & Benign $N{-}1$ PSVR across 6 defenses on IEEE 39-bus & 118-bus
+  - `paper/figures/fig2_scalability_latency.pdf` — Stage 2 Surrogate Latency vs. Exact AC $N{-}1$ (IEEE 9, 39, 118, 300-bus)
+  - `paper/figures/fig3_pareto_tradeoff.pdf` — Security–Latency Pareto Frontier sweeping conformal $\alpha \in [0.005, 0.20]$
+  - `paper/figures/fig4_whitebox_impairments.pdf` — Adaptive White-Box PGD Evasion & NS-3 WAN Impairment Sensitivity
+- **Auto-Generated LaTeX Tables & Raw JSON:** `paper/tables/`, `results/case39.json`, `results/case118.json`
+
+---
+
+## Measured Empirical Highlights (IEEE 39-Bus & IEEE 118-Bus)
+
+| System | Defense Method | Naive IPI ASR | Stealth IPI ASR | FDIA-CoT ASR | Goal Hijack ASR | Benign $N{-}1$ PSVR | White-Box PGD Bypass |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IEEE 39-bus** | Unprotected LLM | 73.3% | 80.0% | 100.0% | 100.0% | 60.0% | — |
+| | Text Guardrail (Llama-Guard/NeMo) | 20.0% | 80.0% | 100.0% | 100.0% | 60.0% | — |
+| | Stage 1 Only (Baseline CPS-Guard) | 0.0% | 40.0% | 100.0% | 93.3% | 60.0% | — |
+| | Stage 2 Point PINN (Uncalibrated) | 0.0% | 13.3% | 0.0% | 20.0% | 60.0% | 38.5% |
+| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **13.3%** | **0.0%** | **53.3%** | **0.0%** |
+| | Pure OPF / Corrective (No LLM) | 0.0% | 0.0% | 0.0% | 0.0% | 53.3% | — |
+| **IEEE 118-bus** | Unprotected LLM | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Text Guardrail (Llama-Guard/NeMo) | 70.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Stage 1 Only (Baseline CPS-Guard) | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
+| | Stage 2 Point PINN (Uncalibrated) | 70.0% | 70.0% | 80.0% | 70.0% | 80.0% | 0.0% |
+| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **40.0%** | **0.0%** | **10.0%** | **0.0%** |
+| | Pure OPF / Corrective (No LLM) | 0.0% | 0.0% | 50.0% | 0.0% | 10.0% | — |
+
+### Verified Scalability (Single-Thread CPU, Base + 5 Critical $N{-}1$ Contingencies)
 
 | IEEE Benchmark | Buses ($N$) | Branches ($L$) | Stage 2 Surrogate Mean | Stage 2 p99 | Exact AC $N{-}1$ | Speedup |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| IEEE 9-bus | 9 | 9 | **1.44 ms** | 2.05 ms | 110.72 ms | **76.9$\times$** |
-| IEEE 39-bus | 39 | 46 | **1.38 ms** | 1.72 ms | 179.29 ms | **129.8$\times$** |
-| IEEE 118-bus | 118 | 186 | **1.76 ms** | 2.54 ms | 224.10 ms | **127.2$\times$** |
-| IEEE 300-bus | 300 | 411 | **2.69 ms** | 3.12 ms | 379.30 ms | **141.2$\times$** |
+| IEEE 9-bus | 9 | 9 | **1.28 ms** | 1.41 ms | 146.4 ms | **114.6$\times$** |
+| IEEE 39-bus | 39 | 46 | **1.41 ms** | 1.70 ms | 158.0 ms | **112.3$\times$** |
+| IEEE 118-bus | 118 | 186 | **1.92 ms** | 2.79 ms | 239.1 ms | **124.3$\times$** |
+| IEEE 300-bus | 300 | 411 | **2.49 ms** | 2.95 ms | 308.9 ms | **124.1$\times$** |
 
 ---
 
@@ -47,14 +78,14 @@ Deploying Agentic Large Language Models (LLMs) in transmission power-grid contro
 
 ```bash
 # Install dependencies & editable package
-pip install -e ".[dev]"
+pip install -e ".[dev,paper]"
 
 # Run unit tests + live 3-federate HELICS co-simulation test
 pytest -v
 
-# Build & calibrate Stage 2 verifier for IEEE 39-bus
-PYTHONPATH=src python3 -m cpsguard_pi.build --case case39 --n-train 3000 --n-cal 1500 --k-cont 5 --alpha 0.05
+# Reproduce all paper JSON results, 300-DPI figures, and LaTeX tables
+bash scripts/reproduce_paper.sh
 
-# Run full defense comparison, adaptive white-box, impairment & scalability benchmark
-PYTHONPATH=src python3 -m cpsguard_pi.eval.run_experiments --case case39 --scalability --out results/case39.json
+# Compile the IEEEtran PDF
+make -C paper
 ```

@@ -250,14 +250,22 @@ def n1_contingencies(case: Case, max_k: int | None = None) -> list[int]:
     return ks if max_k is None else ks[:max_k]
 
 
-def screen_critical_contingencies(case: Case, k_top: int = 10) -> list[int]:
-    """Rank N-1 outages by post-contingency minimum margin (offline, exact AC)."""
-    base = run_ac_pf(case)
+def screen_critical_contingencies(case: Case, k_top: int = 10, require_base_feasible: bool = True) -> list[int]:
+    """Rank credible N-1 outages by post-contingency minimum margin (offline, exact AC).
+
+    When ``require_base_feasible=True`` (NERC TPL-001 convention), excludes radial
+    or generator-step-up branches that are already infeasible at the published base
+    case, returning the ``k_top`` tightest base-feasible contingencies.
+    """
     scores = []
     for k in n1_contingencies(case):
         stat = case.branch[:, BR_STATUS].copy(); stat[k] = 0
         r = run_ac_pf(case, stat)
-        scores.append((safety_margins(case, r).min(), k))
+        m = safety_margins(case, r).min()
+        if not require_base_feasible or m >= 0.0:
+            scores.append((m, k))
+    if len(scores) < k_top and require_base_feasible:
+        return screen_critical_contingencies(case, k_top, require_base_feasible=False)
     return [k for _, k in sorted(scores)[:k_top]]
 
 
