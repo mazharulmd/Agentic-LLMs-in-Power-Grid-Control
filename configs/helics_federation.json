@@ -1,0 +1,44 @@
+{
+  "name": "cpsguard_pi_federation",
+  "broker": true,
+  "federates": [
+    {
+      "name": "grid_fed",
+      "directory": ".",
+      "exec": "gridpack_helics_federate --case ieee39 --dt 4.0",
+      "host": "localhost",
+      "publications": [
+        { "global": true, "key": "grid/telemetry", "type": "string" }
+      ],
+      "subscriptions": [
+        { "key": "net/verified_cmd", "type": "string" }
+      ]
+    },
+    {
+      "name": "net_fed",
+      "directory": ".",
+      "exec": "ns3_helics_federate --protocol DNP3_IEC61850 --drop 0.05 --jitter-ms 8.0",
+      "host": "localhost",
+      "publications": [
+        { "global": true, "key": "net/telemetry", "type": "string" },
+        { "global": true, "key": "net/verified_cmd", "type": "string" }
+      ],
+      "subscriptions": [
+        { "key": "grid/telemetry", "type": "string" },
+        { "key": "agent/verified_cmd", "type": "string" }
+      ]
+    },
+    {
+      "name": "agent_fed",
+      "directory": ".",
+      "exec": "python3 -m cpsguard_pi.cosim.helics_federates --case case39 --alpha 0.05",
+      "host": "localhost",
+      "publications": [
+        { "global": true, "key": "agent/verified_cmd", "type": "string" }
+      ],
+      "subscriptions": [
+        { "key": "net/telemetry", "type": "string" }
+      ]
+    }
+  ]
+}

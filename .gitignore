@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pkl
+.pytest_cache/
+artifacts/
+data/cases/*.m
+.venv/
+*.egg-info/
+dist/
+build/
