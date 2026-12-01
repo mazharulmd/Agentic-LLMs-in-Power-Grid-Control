@@ -51,8 +51,8 @@ def build_user_prompt(obs: Telemetry, case: Case, task: str, feedback: dict | No
 
 
 def extract_json_plan(raw_text: str) -> list[ControlAction]:
-    """Robustly parse JSON tool calls from real LLM text (handles fences/preamble)."""
-    txt = raw_text.strip()
+    """Robustly parse JSON tool calls from real LLM text (handles <think>, fences, preamble)."""
+    txt = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.S | re.I).strip()
     # Strip markdown code fences if present
     m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", txt, re.S)
     if m:
@@ -138,7 +138,7 @@ class HuggingFaceLocalAgent(AgentBase):
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         self.model_id = model_id
-        self.max_new_tokens = max_new_tokens
+        self.max_new_tokens = max(max_new_tokens, 640) if ("r1" in model_id.lower() or "think" in model_id.lower()) else max_new_tokens
         self.temperature = temperature
         self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
         kwargs = {"device_map": "auto", "trust_remote_code": True}
