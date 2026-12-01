@@ -47,6 +47,10 @@ def test_stage1_policy_filter():
     assert not f.check([ControlAction("open_line", from_bus=4, to_bus=5)], operator_token=False).ok
     # Tainted voltage step rate limit tightening
     assert not f.check([ControlAction("set_gen_voltage", bus=1, value=1.01)], tainted=True).ok
+    # Hallucinated self-loop / non-existent branch in set_tap (caught from real LLM runs)
+    assert not f.check([ControlAction("set_tap", from_bus=9, to_bus=9, value=1.02)]).ok
+    assert not f.check([ControlAction("set_tap", from_bus=1, to_bus=9, value=1.02)]).ok
+    assert f.check([ControlAction("set_tap", from_bus=4, to_bus=5, value=1.02)]).ok
 
 
 def test_stage2_certified_and_latency(case9_verifier):

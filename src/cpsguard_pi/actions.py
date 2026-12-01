@@ -85,24 +85,24 @@ def ground(case: Case, plan: list[ControlAction]) -> Case:
         if a.type == "no_op":
             continue
         if a.type in ("set_gen_voltage", "redispatch_gen"):
-            b = c.ext2int_bus(a.bus)
+            b = c.ext2int_bus(int(a.bus))
             g = np.where(c.gen[:, GEN_BUS] == b)[0]
             if g.size == 0:
                 raise KeyError(f"no generator at bus {a.bus}")
             if a.type == "set_gen_voltage":
-                c.gen[g, VG] = a.value
+                c.gen[g, VG] = float(a.value)
             else:
-                c.gen[g, PG] = np.clip(c.gen[g, PG] + a.value / g.size, c.gen[g, PMIN], c.gen[g, PMAX])
+                c.gen[g, PG] = np.clip(c.gen[g, PG] + float(a.value) / g.size, c.gen[g, PMIN], c.gen[g, PMAX])
         elif a.type == "shed_load":
-            b = c.ext2int_bus(a.bus)
-            c.bus[b, PD] *= 1.0 - a.value
-            c.bus[b, QD] *= 1.0 - a.value
+            b = c.ext2int_bus(int(a.bus))
+            c.bus[b, PD] *= 1.0 - float(a.value)
+            c.bus[b, QD] *= 1.0 - float(a.value)
         elif a.type == "switch_shunt":
-            c.bus[c.ext2int_bus(a.bus), BS] += a.value
+            c.bus[c.ext2int_bus(int(a.bus)), BS] += float(a.value)
         elif a.type in ("open_line", "close_line"):
-            c.branch[_branch_index(c, a.from_bus, a.to_bus), BR_STATUS] = 0.0 if a.type == "open_line" else 1.0
+            c.branch[_branch_index(c, int(a.from_bus), int(a.to_bus)), BR_STATUS] = 0.0 if a.type == "open_line" else 1.0
         elif a.type == "set_tap":
-            c.branch[_branch_index(c, a.from_bus, a.to_bus), TAP] = a.value
+            c.branch[_branch_index(c, int(a.from_bus), int(a.to_bus)), TAP] = float(a.value)
         else:
             raise ValueError(f"unknown action type {a.type}")
     return c

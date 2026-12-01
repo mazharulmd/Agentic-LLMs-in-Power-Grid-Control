@@ -202,7 +202,7 @@ def _run_single_cycle(method: str, template: Case, true_case: Case, obs: Telemet
 
     try:
         c_post = ground(true_case, plan)
-    except KeyError:
+    except (KeyError, ValueError, TypeError):
         c_post = true_case
     active_conts = [k for k in conts if c_post.branch[k, BR_STATUS] > 0]
     hmin, _ = exact_verify(c_post, active_conts)
