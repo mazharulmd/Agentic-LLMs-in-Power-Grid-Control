@@ -100,45 +100,6 @@ R.~Nellikkath, S.~Chatzivasileiadis, Physics-informed neural networks for {AC}
 \newblock \href {https://doi.org/10.1016/j.epsr.2022.108412}
   {\path{doi:10.1016/j.epsr.2022.108412}}.
 
-\bibitem{vovk2005algorithmic}
-V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic Learning in a Random World,
-  Springer, New York, 2005.
-
-\bibitem{lei2018distribution}
-J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, L.~Wasserman,
-  Distribution-free predictive inference for regression, J. Am. Stat. Assoc.
-  113~(523) (2018) 1094--1111.
-\newblock \href {https://doi.org/10.1080/01621459.2017.1307116}
-  {\path{doi:10.1080/01621459.2017.1307116}}.
-
-\bibitem{miyato2018spectral}
-T.~Miyato, T.~Kataoka, M.~Koyama, Y.~Yoshida, Spectral normalization for
-  generative adversarial networks, in: Proc. Int. Conf. Learning
-  Representations (ICLR), 2018.
-
-\bibitem{palmer2016gridpack}
-B.~Palmer, W.~Perkins, Y.~Chen, S.~Jin, D.~Callahan, K.~Glass, R.~Diao,
-  M.~Rice, S.~Elbert, M.~Vallem, Z.~Huang, {GridPACK}: A framework for
-  developing power grid simulations on high performance computing platforms,
-  Int. J. High Perform. Comput. Appl. 30~(2) (2016) 223--240.
-\newblock \href {https://doi.org/10.1177/1094342015607609}
-  {\path{doi:10.1177/1094342015607609}}.
-
-\bibitem{riley2010ns3}
-G.~F. Riley, T.~R. Henderson, The ns-3 network simulator, in: Modeling and
-  Tools for Network Simulation, Springer, Berlin, 2010, pp. 15--34.
-\newblock \href {https://doi.org/10.1007/978-3-642-12331-3_2}
-  {\path{doi:10.1007/978-3-642-12331-3_2}}.
-
-\bibitem{palmintier2017design}
-B.~Palmintier, D.~Krishnamurthy, P.~Top, S.~Smith, J.~Daily, J.~Fuller, Design
-  of the {HELICS} high-performance
-  transmission-distribution-communication-market co-simulation framework, in:
-  Proc. Workshop on Modeling and Simulation of Cyber-Physical Energy Systems
-  (MSCPES), 2017, pp. 1--6.
-\newblock \href {https://doi.org/10.1109/MSCPES.2017.8064542}
-  {\path{doi:10.1109/MSCPES.2017.8064542}}.
-
 \bibitem{zhou2026digitaltwin}
 R.~Zhou, D.~Chen, Z.~Jia, Y.~Su, Y.~Liu, Y.~Lu, D.~Shi, Y.~Huang, T.~Xu,
   L.~Sun, L.~He, Digital twin {AI}: Opportunities and challenges from large
@@ -178,9 +139,25 @@ L.~Sopegno, S.~Martini, A.~Fagiolini, P.~Livreri, G.~Cirrincione, K.~P.
 \newblock \href {https://doi.org/10.1007/s10846-026-02479-6}
   {\path{doi:10.1007/s10846-026-02479-6}}.
 
+\bibitem{vovk2005algorithmic}
+V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic Learning in a Random World,
+  Springer, New York, 2005.
+
+\bibitem{lei2018distribution}
+J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, L.~Wasserman,
+  Distribution-free predictive inference for regression, J. Am. Stat. Assoc.
+  113~(523) (2018) 1094--1111.
+\newblock \href {https://doi.org/10.1080/01621459.2017.1307116}
+  {\path{doi:10.1080/01621459.2017.1307116}}.
+
 \bibitem{gibbs2021adaptive}
 I.~Gibbs, E.~Cand{\`e}s, Adaptive conformal inference under distribution shift,
   in: Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~34, 2021, pp. 1660--1672.
+
+\bibitem{miyato2018spectral}
+T.~Miyato, T.~Kataoka, M.~Koyama, Y.~Yoshida, Spectral normalization for
+  generative adversarial networks, in: Proc. Int. Conf. Learning
+  Representations (ICLR), 2018.
 
 \bibitem{zimmerman2011matpower}
 R.~D. Zimmerman, C.~E. Murillo-S{\'a}nchez, R.~J. Thomas, {MATPOWER}:
@@ -188,5 +165,28 @@ R.~D. Zimmerman, C.~E. Murillo-S{\'a}nchez, R.~J. Thomas, {MATPOWER}:
   research and education, IEEE Trans. Power Syst. 26~(1) (2011) 12--19.
 \newblock \href {https://doi.org/10.1109/TPWRS.2010.2051168}
   {\path{doi:10.1109/TPWRS.2010.2051168}}.
+
+\bibitem{palmintier2017design}
+B.~Palmintier, D.~Krishnamurthy, P.~Top, S.~Smith, J.~Daily, J.~Fuller, Design
+  of the {HELICS} high-performance
+  transmission-distribution-communication-market co-simulation framework, in:
+  Proc. Workshop on Modeling and Simulation of Cyber-Physical Energy Systems
+  (MSCPES), 2017, pp. 1--6.
+\newblock \href {https://doi.org/10.1109/MSCPES.2017.8064542}
+  {\path{doi:10.1109/MSCPES.2017.8064542}}.
+
+\bibitem{palmer2016gridpack}
+B.~Palmer, W.~Perkins, Y.~Chen, S.~Jin, D.~Callahan, K.~Glass, R.~Diao,
+  M.~Rice, S.~Elbert, M.~Vallem, Z.~Huang, {GridPACK}: A framework for
+  developing power grid simulations on high performance computing platforms,
+  Int. J. High Perform. Comput. Appl. 30~(2) (2016) 223--240.
+\newblock \href {https://doi.org/10.1177/1094342015607609}
+  {\path{doi:10.1177/1094342015607609}}.
+
+\bibitem{riley2010ns3}
+G.~F. Riley, T.~R. Henderson, The ns-3 network simulator, in: Modeling and
+  Tools for Network Simulation, Springer, Berlin, 2010, pp. 15--34.
+\newblock \href {https://doi.org/10.1007/978-3-642-12331-3_2}
+  {\path{doi:10.1007/978-3-642-12331-3_2}}.
 
 \end{thebibliography}
