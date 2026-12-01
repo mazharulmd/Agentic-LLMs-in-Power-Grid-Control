@@ -64,7 +64,7 @@ def main() -> None:
     sub = Path("paper_epsr/submission_files")
     ga = Image.open(sub / "graphical_abstract.png")
     print(f"Graphical abstract PNG   : {ga.size[0]}x{ga.size[1]} px ({'PASS' if ga.size[0] >= 1328 and ga.size[0] > ga.size[1] else 'FAIL'})")
-    for i in range(1, 7):
+    for i in range(1, 9):
         im = Image.open(sub / f"Figure_{i}.png")
         pdf_ok = (sub / f"Figure_{i}.pdf").exists()
         print(f"Figure_{i}                 : {im.size[0]}x{im.size[1]} px, vector PDF={pdf_ok} ({'PASS' if im.size[0] >= 1063 and pdf_ok else 'FAIL'})")

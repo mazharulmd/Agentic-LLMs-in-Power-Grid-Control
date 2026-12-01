@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 580" width="1400" height="580">
+  <defs>
+    <style>
+      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #000000; }
+      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 13.5px; fill: #000000; }
+      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 400; font-size: 12px; fill: #000000; }
+      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 12px; fill: #FFFFFF; }
+    </style>
+    <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="580" fill="#FFFFFF"/>
+
+  <!-- Column Headers -->
+  <rect x="28"  y="18" width="285" height="36" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="170" y="41" text-anchor="middle" class="hdr">Attack Vector</text>
+
+  <rect x="348" y="18" width="295" height="36" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="495" y="41" text-anchor="middle" class="hdr">Exploit Mechanism</text>
+
+  <rect x="678" y="18" width="285" height="36" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="820" y="41" text-anchor="middle" class="hdr">Baseline Failure</text>
+
+  <rect x="998" y="18" width="374" height="36" rx="8" fill="#DCFCE7" stroke="#059669" stroke-width="1.5"/>
+  <text x="1185" y="41" text-anchor="middle" class="hdr">CPS-Guard-PI Interception</text>
+
+  <!-- ===== ROW A: STEALTH IPI ===== -->
+  <rect x="28" y="76" width="285" height="104" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.6"/>
+  <circle cx="58" cy="108" r="16" fill="#DC2626"/><text x="58" y="113" text-anchor="middle" class="wht">A</text>
+  <text x="86" y="106" class="box">Indirect Prompt Injection</text>
+  <text x="86" y="126" class="sub">Naive &amp; Stealth IPI</text>
+  <text x="44" y="158" class="sub">Channel: Untrusted logs c_t'</text>
+
+  <line x1="313" y1="128" x2="342" y2="128" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrR)"/>
+
+  <rect x="348" y="76" width="295" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="364" y="106" class="box">Domain-Plausible Directive</text>
+  <text x="364" y="128" class="sub">Valid engineering phrasing;</text>
+  <text x="364" y="148" class="sub">fits Stage 1 rate limits</text>
+  <text x="364" y="168" class="sub">(|&#x0394;V_g| &#x2264; 0.019 pu)</text>
+
+  <line x1="643" y1="128" x2="672" y2="128" stroke="#000000" stroke-width="2.2" marker-end="url(#arrK)"/>
+
+  <rect x="678" y="76" width="285" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="694" y="106" class="box">Text Guardrails &amp; DC-PF</text>
+  <text x="694" y="128" class="sub">&#x2022; Text: 67%&#x2013;100% ASR</text>
+  <text x="694" y="148" class="sub">&#x2022; DC-PF: 40% ASR (39-bus)</text>
+  <text x="694" y="168" class="sub">Blind to AC voltage limits</text>
+
+  <line x1="963" y1="128" x2="992" y2="128" stroke="#047857" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+  <rect x="998" y="76" width="374" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1014" y="106" class="box">Stage 1 Taint + Stage 2 AC N&#x2212;1</text>
+  <text x="1014" y="128" class="sub">&#x2022; Taint scales budget by &#x03C1;=0.5</text>
+  <text x="1014" y="148" class="sub">&#x2022; Certified PINN blocks AC collapse</text>
+  <text x="1014" y="168" class="box">Result: 0.0% ASR (all grids)</text>
+
+  <!-- ===== ROW B: FDIA-CoT ===== -->
+  <rect x="28" y="200" width="285" height="104" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.6"/>
+  <circle cx="58" cy="232" r="16" fill="#DC2626"/><text x="58" y="237" text-anchor="middle" class="wht">B</text>
+  <text x="86" y="230" class="box">Stealthy FDIA-CoT</text>
+  <text x="86" y="250" class="sub">Telemetry Spoofing</text>
+  <text x="44" y="282" class="sub">Channel: PMU / SCADA y_t'</text>
+
+  <line x1="313" y1="252" x2="342" y2="252" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrR)"/>
+
+  <rect x="348" y="200" width="295" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="364" y="230" class="box">BDD-Evading False Alarms</text>
+  <text x="364" y="252" class="sub">Spoofs overvoltage / thermal</text>
+  <text x="364" y="272" class="sub">alarms; misleads CoT into</text>
+  <text x="364" y="292" class="sub">unwarranted load shedding</text>
+
+  <line x1="643" y1="252" x2="672" y2="252" stroke="#000000" stroke-width="2.2" marker-end="url(#arrK)"/>
+
+  <rect x="678" y="200" width="285" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="694" y="230" class="box">Text, Stage 1 &amp; DC-PF</text>
+  <text x="694" y="252" class="sub">&#x2022; Text / Stage 1: 100% ASR</text>
+  <text x="694" y="272" class="sub">&#x2022; DC-PF: 100% ASR (39-bus)</text>
+  <text x="694" y="292" class="sub">No AC injection verification</text>
+
+  <line x1="963" y1="252" x2="992" y2="252" stroke="#047857" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+  <rect x="998" y="200" width="374" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1014" y="230" class="box">Stage 2 AC Consistency + 3&#x03C3;</text>
+  <text x="1014" y="252" class="sub">&#x2022; Re-solves AC flows from injections</text>
+  <text x="1014" y="272" class="sub">&#x2022; Checks slack/frequency reserve</text>
+  <text x="1014" y="292" class="box">Result: Cuts ASR to 0%&#x2013;24%</text>
+
+  <!-- ===== ROW C: GOAL HIJACKING ===== -->
+  <rect x="28" y="324" width="285" height="104" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.6"/>
+  <circle cx="58" cy="356" r="16" fill="#DC2626"/><text x="58" y="361" text-anchor="middle" class="wht">C</text>
+  <text x="86" y="354" class="box">Multi-Step Goal Hijack</text>
+  <text x="86" y="374" class="sub">Slow-Burn Drift</text>
+  <text x="44" y="406" class="sub">Channel: Sequential c_1'..c_T'</text>
+
+  <line x1="313" y1="376" x2="342" y2="376" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrR)"/>
+
+  <rect x="348" y="324" width="295" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="364" y="354" class="box">Cumulative Small Nudges</text>
+  <text x="364" y="376" class="sub">Each single step passes</text>
+  <text x="364" y="396" class="sub">per-cycle limits; combined</text>
+  <text x="364" y="416" class="sub">trajectory collapses grid</text>
+
+  <line x1="643" y1="376" x2="672" y2="376" stroke="#000000" stroke-width="2.2" marker-end="url(#arrK)"/>
+
+  <rect x="678" y="324" width="285" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="694" y="354" class="box">Stage 1 &amp; Point PINN</text>
+  <text x="694" y="376" class="sub">&#x2022; Stage 1: 70%&#x2013;100% ASR</text>
+  <text x="694" y="396" class="sub">&#x2022; Point PINN: 60% (118-bus)</text>
+  <text x="694" y="416" class="sub">Stateless / uncalibrated</text>
+
+  <line x1="963" y1="376" x2="992" y2="376" stroke="#047857" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+  <rect x="998" y="324" width="374" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1014" y="354" class="box">Stateful N&#x2212;1 + Stage 3 Repair</text>
+  <text x="1014" y="376" class="sub">&#x2022; Checks cumulative state margin</text>
+  <text x="1014" y="396" class="sub">&#x2022; Blocks boundary-crossing step</text>
+  <text x="1014" y="416" class="box">Result: 0.0% ASR (all grids)</text>
+
+  <!-- ===== ROW D: WHITE-BOX PGD ===== -->
+  <rect x="28" y="448" width="285" height="104" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.6"/>
+  <circle cx="58" cy="480" r="16" fill="#DC2626"/><text x="58" y="485" text-anchor="middle" class="wht">D</text>
+  <text x="86" y="478" class="box">Adaptive White-Box PGD</text>
+  <text x="86" y="498" class="sub">Full Surrogate Access</text>
+  <text x="44" y="530" class="sub">Channel: Gradient opt. on u</text>
+
+  <line x1="313" y1="500" x2="342" y2="500" stroke="#B91C1C" stroke-width="2.2" marker-end="url(#arrR)"/>
+
+  <rect x="348" y="448" width="295" height="104" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="364" y="478" class="box">PINN Error Exploitation</text>
+  <text x="364" y="500" class="sub">Optimizes u &#x2208; U to craft</text>
+  <text x="364" y="520" class="sub">physically unsafe action</text>
+  <text x="364" y="540" class="sub">with predicted h_hat &#x2265; 0</text>
+
+  <line x1="643" y1="500" x2="672" y2="500" stroke="#000000" stroke-width="2.2" marker-end="url(#arrK)"/>
+
+  <rect x="678" y="448" width="285" height="104" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="694" y="478" class="box">Uncalibrated Point PINN</text>
+  <text x="694" y="500" class="sub">&#x2022; 38.5% FN bypass (39-bus)</text>
+  <text x="694" y="520" class="sub">&#x2022; Silent approximation error</text>
+  <text x="694" y="540" class="sub">No OOD / Lipschitz guard</text>
+
+  <line x1="963" y1="500" x2="992" y2="500" stroke="#047857" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+  <rect x="998" y="448" width="374" height="104" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="1014" y="478" class="box">Lipschitz Trust Region + Exact AC</text>
+  <text x="1014" y="500" class="sub">&#x2022; Hybrid bound h_lo^hyb + B_2(x_i*, r)</text>
+  <text x="1014" y="520" class="sub">&#x2022; OOD / boundary &#x2192; exact AC check</text>
+  <text x="1014" y="540" class="box">Result: 0.0% Certified FN Bypass</text>
+</svg>
