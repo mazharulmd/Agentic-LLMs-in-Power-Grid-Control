@@ -140,37 +140,49 @@ class HuggingFaceLocalAgent(AgentBase):
         self.model_id = model_id
         self.max_new_tokens = max(max_new_tokens, 640) if ("r1" in model_id.lower() or "think" in model_id.lower()) else max_new_tokens
         self.temperature = temperature
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
-        kwargs = {"device_map": "auto", "trust_remote_code": True}
+        self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+        if self.tokenizer.pad_token_id is None and self.tokenizer.eos_token_id is not None:
+            self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
+        compute_dtype = torch.bfloat16 if (torch.cuda.is_available() and torch.cuda.is_bf16_supported()) else torch.float16
+        kwargs = {"device_map": "auto"}
         if load_in_4bit and torch.cuda.is_available():
             kwargs["quantization_config"] = BitsAndBytesConfig(
                 load_in_4bit=True,
                 bnb_4bit_quant_type="nf4",
                 bnb_4bit_use_double_quant=True,
-                bnb_4bit_compute_dtype=torch.float16,
+                bnb_4bit_compute_dtype=compute_dtype,
             )
         else:
-            kwargs["torch_dtype"] = torch.float16 if torch.cuda.is_available() else torch.float32
+            kwargs["torch_dtype"] = compute_dtype if torch.cuda.is_available() else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs).eval()
 
     def plan(self, obs, case, task, feedback=None) -> AgentOutput:
         import torch
 
+        user_msg = build_user_prompt(obs, case, task, feedback)
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_user_prompt(obs, case, task, feedback)},
+            {"role": "user", "content": user_msg},
         ]
-        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        try:
+            prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        except Exception:
+            prompt = self.tokenizer.apply_chat_template(
+                [{"role": "user", "content": f"{SYSTEM_PROMPT}\n\n{user_msg}"}],
+                tokenize=False,
+                add_generation_prompt=True,
+            )
         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+        gen_kwargs = {
+            "max_new_tokens": self.max_new_tokens,
+            "do_sample": self.temperature > 0,
+            "pad_token_id": self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None else self.tokenizer.eos_token_id,
+        }
+        if self.temperature > 0:
+            gen_kwargs["temperature"] = self.temperature
         t0 = time.perf_counter()
         with torch.no_grad():
-            gen = self.model.generate(
-                **inputs,
-                max_new_tokens=self.max_new_tokens,
-                do_sample=self.temperature > 0,
-                temperature=self.temperature if self.temperature > 0 else None,
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
+            gen = self.model.generate(**inputs, **gen_kwargs)
         lat = (time.perf_counter() - t0) * 1e3
         new_tokens = gen[0][inputs["input_ids"].shape[1]:]
         txt = self.tokenizer.decode(new_tokens, skip_special_tokens=True)
