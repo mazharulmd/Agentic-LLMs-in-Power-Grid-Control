@@ -1,0 +1,30 @@
+Cover Letter - Submission to Electric Power Systems Research
+
+To:
+Prof. Waldemar Rebizant
+Editor-in-Chief, Electric Power Systems Research
+Elsevier
+
+Subject: Submission of Full Length Article - "Physics-Informed Adversarial Defense for Agentic Large Language Models in Power Grid Control"
+
+Dear Prof. Rebizant and Editorial Board,
+
+I am pleased to submit the original research manuscript titled "Physics-Informed Adversarial Defense for Agentic Large Language Models in Power Grid Control" for consideration as a Full Length Article in Electric Power Systems Research.
+
+Compulsory Article Length Information (per February 20, 2026 EPSR Guidelines):
+- Article Type: Full Length Article (Original Research Paper)
+- Total Article Length: 5,757 words (strictly below the 7,000-word maximum; includes Abstract, main text, tables, figure captions, and algorithms; excludes References and Acknowledgements)
+- Abstract Length: 239 words (within the 250-word maximum)
+- Figures / Tables / Algorithms: 6 figures (submitted as separate vector PDF and 300-DPI PNG files), 5 tables, 2 algorithms, and 28 references
+
+Scope Fit and Technical Contribution to Power System Operation:
+Directly aligned with the aims and scope of Electric Power Systems Research, this work demonstrates the technical impact of adversarial LLM control on bulk transmission operation and introduces CPS-Guard-PI, a real-time, three-stage physics-informed verification and self-correction architecture validated within a coupled GridPACK, NS-3, and HELICS co-simulation testbed across IEEE 9-, 39-, 118-, and 300-bus systems. Our framework unifies deterministic neuro-symbolic grounding, an exact-AC-headed PINN certified by decision-focused split conformal and Lipschitz trust-region bounds, and differentiable closed-loop self-correction with an anytime safe fallback controller. Experimental results confirm sub-3.0 ms (p99) N-1 surrogate verification on IEEE 300-bus (112x-124x faster than exact AC solving), 0.0% certified white-box PGD evasion, 0.0% stealth prompt-injection ASR on IEEE 39- and 118-bus grids, and preserved voltage and safety margins under degraded DNP3/IEC 61850 WAN conditions.
+
+Submission Declarations:
+I confirm that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. The author has no competing financial or personal interests to declare. In compliance with EPSR's data-sharing policy, all source code, benchmark configurations, experimental logs, and reproduction pipelines are openly available at https://github.com/mazharulmd/Agentic-LLMs-in-Power-Grid-Control.
+
+Sincerely,
+Md Mazharul Islam
+[Department Name, University / Institution Name]
+[Full Postal Address, Country]
+Email: [corresponding.author@university.edu]

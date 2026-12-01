@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: manuscript.aux
+The style file: elsarticle-num.bst
+Database file #1: references.bib
+Warning--empty pages in miyato2018spectral
+You've used 28 entries,
+            2952 wiz_defined-function locations,
+            849 strings with 12216 characters,
+and the built_in function-call counts, 9886 in all, are:
+= -- 886
+> -- 469
+< -- 7
++ -- 175
+- -- 147
+* -- 769
+:= -- 1397
+add.period$ -- 48
+call.type$ -- 28
+change.case$ -- 27
+chr.to.int$ -- 0
+cite$ -- 29
+duplicate$ -- 290
+empty$ -- 1027
+format.name$ -- 175
+if$ -- 2497
+int.to.chr$ -- 0
+int.to.str$ -- 28
+missing$ -- 29
+newline$ -- 112
+num.names$ -- 28
+pop$ -- 179
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 638
+stack$ -- 0
+substring$ -- 411
+swap$ -- 107
+text.length$ -- 7
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 1
+while$ -- 66
+width$ -- 30
+write$ -- 278
+(There was 1 warning)
