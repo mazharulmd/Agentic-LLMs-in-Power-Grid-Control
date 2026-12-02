@@ -28,7 +28,7 @@
   <!-- STAGE 2 -->
   <rect x="24" y="16" width="910" height="466" rx="14" fill="#F8FAFC" stroke="#3730A3" stroke-width="2.4"/>
   <rect x="24" y="16" width="910" height="40" rx="12" fill="#3730A3"/>
-  <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Physics-Structured PINN &amp; Gated Verifier</text>
+  <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Fast-Reject PINN Prefilter &amp; Exact AC Verifier</text>
 
   <rect x="48" y="76" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
   <text x="153" y="114" text-anchor="middle" class="box">Scenario Batch</text>
@@ -50,13 +50,13 @@
 
   <!-- Hybrid Gate -->
   <rect x="48" y="206" width="862" height="106" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
-  <text x="479" y="232" text-anchor="middle" class="hdr">Hybrid Conformal + Conditional Lipschitz Gate</text>
+  <text x="479" y="232" text-anchor="middle" class="hdr">Split Conformal Bounds &amp; AC Consistency Routing</text>
 
   <rect x="68" y="246" width="256" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
-  <text x="196" y="278" text-anchor="middle" class="box">Conformal: P_FN &#x2264; 2&#x03B1;</text>
+  <text x="196" y="278" text-anchor="middle" class="box">Reject Bound: P_FP &#x2264; &#x03B1;</text>
 
   <rect x="348" y="246" width="268" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
-  <text x="482" y="278" text-anchor="middle" class="box">Trust Ball: x &#x2208; T</text>
+  <text x="482" y="278" text-anchor="middle" class="box">AC Consistency Check</text>
 
   <rect x="640" y="246" width="250" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
   <text x="765" y="278" text-anchor="middle" class="box">3&#x03C3;_PMU (Voltage)</text>
@@ -67,16 +67,16 @@
   <line x1="776" y1="312" x2="776" y2="354" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#aR)"/>
 
   <rect x="48" y="362" width="268" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
-  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Fast Path)</text>
-  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize SCADA</text>
+  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Conservative)</text>
+  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize (0% stressed)</text>
 
   <rect x="342" y="362" width="274" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
   <text x="479" y="398" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
-  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Check</text>
+  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Auth.</text>
 
   <rect x="642" y="362" width="268" height="96" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
   <text x="776" y="398" text-anchor="middle" class="box">UNSAFE (&lt;3 ms)</text>
-  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Route to Stage 3</text>
+  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Fast Reject to Stage 3</text>
 
   <line x1="910" y1="410" x2="964" y2="410" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#aR)"/>
 

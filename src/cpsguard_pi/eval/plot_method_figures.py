@@ -75,7 +75,7 @@ def build_fig1_architecture() -> str:
   <text x="151" y="305" text-anchor="middle" class="t-sub">IEEE 9 to 300-bus</text>
   <rect x="46" y="334" width="210" height="50" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>
   <text x="151" y="357" text-anchor="middle" class="t-tag">HELICS grid_fed</text>
-  <text x="151" y="376" text-anchor="middle" class="t-sub">GridPACK API</text>
+  <text x="151" y="376" text-anchor="middle" class="t-sub">GridPACK / GridLAB-D Hooks</text>
 
   <line x1="276" y1="248" x2="334" y2="248" stroke="#000000" stroke-width="2.4" marker-end="url(#aBlk)"/>
   <text x="305" y="238" text-anchor="middle" class="t-tag">y_t</text>
@@ -135,9 +135,9 @@ def build_fig1_architecture() -> str:
   <rect x="942" y="318" width="412" height="102" rx="9" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
   <rect x="954" y="328" width="76" height="24" rx="12" fill="#3730A3"/>
   <text x="992" y="345" text-anchor="middle" class="t-wht">STAGE 2</text>
-  <text x="1042" y="346" class="t-box">Certified AC PINN (&lt;3 ms p99)</text>
-  <text x="956" y="376" class="t-sub">Exact AC head + Conformal &amp; Lipschitz</text>
-  <text x="956" y="400" class="t-sub">Gate: SAFE | AMBIGUOUS | UNSAFE</text>
+  <text x="1042" y="346" class="t-box">AC PINN Prefilter + Exact AC</text>
+  <text x="956" y="376" class="t-sub">AC consistency + fast UNSAFE (&lt;3 ms)</text>
+  <text x="956" y="400" class="t-sub">Exact AC N&#x2212;1 authorization fallback</text>
 
   <line x1="1148" y1="420" x2="1148" y2="440" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#aBlu)"/>
 
@@ -224,7 +224,7 @@ def build_fig2_threats() -> str:
 
   <rect x="358" y="182" width="285" height="86" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
   <text x="500" y="220" text-anchor="middle" class="box">Fake Grid Alarms</text>
-  <text x="500" y="244" text-anchor="middle" class="sub">Evades WLS-BDD</text>
+  <text x="500" y="244" text-anchor="middle" class="sub">Voltage / load spoof</text>
   <line x1="643" y1="225" x2="673" y2="225" stroke="#000000" stroke-width="2.5" marker-end="url(#arrK)"/>
 
   <rect x="680" y="182" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
@@ -233,8 +233,8 @@ def build_fig2_threats() -> str:
   <line x1="965" y1="225" x2="995" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="182" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1188" y="220" text-anchor="middle" class="box">Stage 2 AC Flow Check</text>
-  <text x="1188" y="244" text-anchor="middle" class="sub">Cut to 0%&#x2013;24% (feasible)</text>
+  <text x="1188" y="220" text-anchor="middle" class="box">AC Consistency + Stage 2</text>
+  <text x="1188" y="244" text-anchor="middle" class="sub">0.0% ASR (39-bus check)</text>
 
   <!-- ROW C -->
   <rect x="26" y="288" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -275,8 +275,8 @@ def build_fig2_threats() -> str:
   <line x1="965" y1="437" x2="995" y2="437" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="394" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1188" y="432" text-anchor="middle" class="box">Trust Ball + Exact AC</text>
-  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% Empirical Bypass</text>
+  <text x="1188" y="432" text-anchor="middle" class="box">Exact AC Authorization</text>
+  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% (0/13) Bypass</text>
 </svg>
 """
 
@@ -313,7 +313,7 @@ def build_fig3_stage23_flow() -> str:
   <!-- STAGE 2 -->
   <rect x="24" y="16" width="910" height="466" rx="14" fill="#F8FAFC" stroke="#3730A3" stroke-width="2.4"/>
   <rect x="24" y="16" width="910" height="40" rx="12" fill="#3730A3"/>
-  <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Physics-Structured PINN &amp; Gated Verifier</text>
+  <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Fast-Reject PINN Prefilter &amp; Exact AC Verifier</text>
 
   <rect x="48" y="76" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
   <text x="153" y="114" text-anchor="middle" class="box">Scenario Batch</text>
@@ -335,13 +335,13 @@ def build_fig3_stage23_flow() -> str:
 
   <!-- Hybrid Gate -->
   <rect x="48" y="206" width="862" height="106" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
-  <text x="479" y="232" text-anchor="middle" class="hdr">Hybrid Conformal + Conditional Lipschitz Gate</text>
+  <text x="479" y="232" text-anchor="middle" class="hdr">Split Conformal Bounds &amp; AC Consistency Routing</text>
 
   <rect x="68" y="246" width="256" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
-  <text x="196" y="278" text-anchor="middle" class="box">Conformal: P_FN &#x2264; 2&#x03B1;</text>
+  <text x="196" y="278" text-anchor="middle" class="box">Reject Bound: P_FP &#x2264; &#x03B1;</text>
 
   <rect x="348" y="246" width="268" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
-  <text x="482" y="278" text-anchor="middle" class="box">Trust Ball: x &#x2208; T</text>
+  <text x="482" y="278" text-anchor="middle" class="box">AC Consistency Check</text>
 
   <rect x="640" y="246" width="250" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
   <text x="765" y="278" text-anchor="middle" class="box">3&#x03C3;_PMU (Voltage)</text>
@@ -352,16 +352,16 @@ def build_fig3_stage23_flow() -> str:
   <line x1="776" y1="312" x2="776" y2="354" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#aR)"/>
 
   <rect x="48" y="362" width="268" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
-  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Fast Path)</text>
-  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize SCADA</text>
+  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Conservative)</text>
+  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize (0% stressed)</text>
 
   <rect x="342" y="362" width="274" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
   <text x="479" y="398" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
-  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Check</text>
+  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Auth.</text>
 
   <rect x="642" y="362" width="268" height="96" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
   <text x="776" y="398" text-anchor="middle" class="box">UNSAFE (&lt;3 ms)</text>
-  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Route to Stage 3</text>
+  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Fast Reject to Stage 3</text>
 
   <line x1="910" y1="410" x2="964" y2="410" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#aR)"/>
 

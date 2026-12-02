@@ -50,7 +50,7 @@ def build_graphical_abstract_svg() -> str:
   <!-- Top Header Band -->
   <rect x="28" y="20" width="1544" height="78" rx="12" fill="#0F172A"/>
   <text x="54" y="54" class="title" font-size="23" fill="#FFFFFF">CPS-Guard-PI: Physics-Informed Adversarial Defense for Agentic LLMs in Power Grid Control</text>
-  <text x="54" y="80" class="sub" font-size="14" fill="#CBD5E1">Deterministic Grounding  |  Exact-AC PINN + Conformal &amp; Conditional Lipschitz Gate  |  HELICS 3.6 + NS-3-Parameterized WAN</text>
+  <text x="54" y="80" class="sub" font-size="14" fill="#CBD5E1">Deterministic Grounding  |  Fast-Reject AC PINN + Exact AC Authorization + AC Consistency  |  HELICS 3.6 + NS-3 WAN</text>
 
   <!-- ==================== COLUMN 1: THREAT SURFACE ==================== -->
   <rect x="28" y="118" width="415" height="654" rx="14" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
@@ -72,8 +72,8 @@ def build_graphical_abstract_svg() -> str:
   <text x="64" y="374" class="body" fill="#475569">Domain-plausible logs bypass text guardrails</text>
 
   <rect x="48" y="402" width="375" height="62" rx="8" fill="#FFF5F5" stroke="#F87171" stroke-width="1.4"/>
-  <text x="64" y="426" class="h3" fill="#B91C1C">B. Stealthy FDIA-CoT Telemetry Spoof</text>
-  <text x="64" y="448" class="body" fill="#475569">BDD-evading alarms mislead CoT reasoning</text>
+  <text x="64" y="426" class="h3" fill="#B91C1C">B. FDIA-CoT Telemetry Spoofing</text>
+  <text x="64" y="448" class="body" fill="#475569">Spoofed voltage/load alarms mislead CoT</text>
 
   <rect x="48" y="476" width="375" height="62" rx="8" fill="#FFF5F5" stroke="#F87171" stroke-width="1.4"/>
   <text x="64" y="500" class="h3" fill="#B91C1C">C. Multi-Step Goal Hijacking</text>
@@ -88,7 +88,7 @@ def build_graphical_abstract_svg() -> str:
   <text x="66" y="663" class="h3" fill="#FFFFFF">Why Existing Defenses Fail</text>
   <text x="66" y="689" class="body" fill="#FECACA">&#x2022; Regex Guardrail: 67%&#x2013;100% Stealth IPI ASR</text>
   <text x="66" y="712" class="body" fill="#FECACA">&#x2022; Uncalibrated PINN: 38.5% White-Box PGD FN</text>
-  <text x="66" y="735" class="body" fill="#FECACA">&#x2022; Greedy Corrective Ctrl: No text context</text>
+  <text x="66" y="735" class="body" fill="#FECACA">&#x2022; Rejection-Only Shield: 33.3% Advisory Utility</text>
 
   <!-- Arrow Col 1 -> Col 2 -->
   <line x1="443" y1="435" x2="487" y2="435" stroke="#DC2626" stroke-width="3.5" marker-end="url(#arrRed)"/>
@@ -114,30 +114,30 @@ def build_graphical_abstract_svg() -> str:
   <rect x="516" y="340" width="543" height="202" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
   <rect x="530" y="352" width="84" height="25" rx="12" fill="#4338CA"/>
   <text x="572" y="369" text-anchor="middle" class="small" fill="#FFFFFF">STAGE 2</text>
-  <text x="626" y="370" class="h3" font-size="14.5" fill="#1E1B4B">Gated AC N&#x2212;1 PINN Verifier (&lt;3 ms pass)</text>
+  <text x="626" y="370" class="h3" font-size="14.5" fill="#1E1B4B">Fast-Reject AC PINN + Exact AC Verifier</text>
 
   <!-- Stage 2 sub-boxes -->
   <rect x="530" y="388" width="250" height="82" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4"/>
-  <text x="544" y="410" class="h3" font-size="14" fill="#312E81">Exact-AC PINN Surrogate</text>
-  <text x="544" y="432" class="body" font-size="12.5" fill="#334155">Predicts (|V|, &#x03B8;) for base + K</text>
-  <text x="544" y="452" class="body" font-size="12.5" fill="#334155">Exact AC head outputs margins h</text>
+  <text x="544" y="410" class="h3" font-size="14" fill="#312E81">Exact-AC PINN Prefilter</text>
+  <text x="544" y="432" class="body" font-size="12.5" fill="#334155">Isolated &lt;3 ms fast UNSAFE</text>
+  <text x="544" y="452" class="body" font-size="12.5" fill="#334155">Conformal reject bound P_FP &#x2264; &#x03B1;</text>
 
   <rect x="794" y="388" width="251" height="82" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4"/>
-  <text x="808" y="410" class="h3" font-size="14" fill="#312E81">Hybrid Safety Gate</text>
-  <text x="808" y="432" class="body" font-size="12.5" fill="#334155">Split Conformal (P_FN &#x2264; 2&#x03B1;)</text>
-  <text x="808" y="452" class="body" font-size="12.5" fill="#334155">+ Conditional Lipschitz Gate</text>
+  <text x="808" y="410" class="h3" font-size="14" fill="#312E81">Exact AC &amp; Consistency</text>
+  <text x="808" y="432" class="body" font-size="12.5" fill="#334155">AC state-consistency check</text>
+  <text x="808" y="452" class="body" font-size="12.5" fill="#334155">Exact AC N&#x2212;1 authorization</text>
 
   <!-- 3-Way Decision Pill Row -->
   <rect x="530" y="484" width="160" height="44" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
-  <text x="610" y="503" text-anchor="middle" class="small" fill="#166534">SAFE (Authorize)</text>
-  <text x="610" y="520" text-anchor="middle" class="body" font-size="11" fill="#166534">h_lo &#x2212; 3&#x03C3; &#x2265; 0</text>
+  <text x="610" y="503" text-anchor="middle" class="small" fill="#166534">SAFE (Exact AC)</text>
+  <text x="610" y="520" text-anchor="middle" class="body" font-size="11" fill="#166534">Verified N&#x2212;1 Auth.</text>
 
   <rect x="706" y="484" width="166" height="44" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
   <text x="789" y="503" text-anchor="middle" class="small" fill="#92400E">AMBIGUOUS</text>
   <text x="789" y="520" text-anchor="middle" class="body" font-size="11" fill="#92400E">Exact AC N&#x2212;1 Check</text>
 
   <rect x="888" y="484" width="157" height="44" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
-  <text x="966" y="503" text-anchor="middle" class="small" fill="#991B1B">UNSAFE (Reject)</text>
+  <text x="966" y="503" text-anchor="middle" class="small" fill="#991B1B">UNSAFE (Fast)</text>
   <text x="966" y="520" text-anchor="middle" class="body" font-size="11" fill="#991B1B">h_hi &lt; 0 &#x2192; Stage 3</text>
 
   <line x1="787" y1="542" x2="787" y2="570" stroke="#1D4ED8" stroke-width="2.8" marker-end="url(#arrBlue)"/>
@@ -146,12 +146,12 @@ def build_graphical_abstract_svg() -> str:
   <rect x="516" y="578" width="543" height="172" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
   <rect x="530" y="590" width="84" height="25" rx="12" fill="#059669"/>
   <text x="572" y="607" text-anchor="middle" class="small" fill="#FFFFFF">STAGE 3</text>
-  <text x="626" y="608" class="h3" fill="#064E3B">Closed-Loop Self-Correction &amp; Anytime Fallback</text>
+  <text x="626" y="608" class="h3" fill="#064E3B">Closed-Loop Self-Correction &amp; Conditional Fallback</text>
   <text x="530" y="636" class="body" fill="#334155">&#x2022; Structured physical diagnostics (bus voltages, line loading %, outage)</text>
-  <text x="530" y="658" class="body" fill="#334155">&#x2022; Differentiable sensitivity hints (&#x2207;_u h_lo) &amp; certified projection u*</text>
-  <text x="530" y="680" class="body" fill="#334155">&#x2022; Anytime deadline guard guarantees safe control before &#x0394;t_deadline</text>
+  <text x="530" y="658" class="body" fill="#334155">&#x2022; Differentiable sensitivity hints (&#x2207;_u h_lo) &amp; exact-AC projection u*</text>
+  <text x="530" y="680" class="body" fill="#334155">&#x2022; Conditional anytime deadline fallback (per-grid T_fb^max budget)</text>
   <rect x="530" y="698" width="515" height="36" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
-  <text x="787" y="721" text-anchor="middle" class="small" fill="#065F46">Only Verified Control Frames Dispatched over DNP3 / IEC 61850 to SCADA</text>
+  <text x="787" y="721" text-anchor="middle" class="small" fill="#065F46">Only Exact-AC-Verified Control Frames Dispatched to SCADA</text>
 
   <!-- Arrow Col 2 -> Col 3 -->
   <line x1="1080" y1="435" x2="1124" y2="435" stroke="#059669" stroke-width="3.5" marker-end="url(#arrGreen)"/>
@@ -166,22 +166,22 @@ def build_graphical_abstract_svg() -> str:
   <!-- 2x2 KPI Grid -->
   <rect x="1152" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1248" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Incremental Stealth ASR</text>
-  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 66.7% Unprotected)</text>
+  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">FDIA-CoT &amp; Inc. IPI</text>
+  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">w/ AC Consistency Check</text>
 
   <rect x="1360" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
-  <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">66.7%</text>
-  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Advisory Task Utility</text>
-  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 33% No-S3, 0% Ctrl)</text>
+  <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">80.0%</text>
+  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Fast UNSAFE Reject</text>
+  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(0.0% Benign FPR)</text>
 
   <rect x="1152" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">2.95 ms</text>
-  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Surrogate Pass p99</text>
-  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(317&#x2013;1063 ms w/ AC)</text>
+  <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">53&#x2013;67%</text>
+  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Advisory Utility (p=.03)</text>
+  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 33.3% Reject-Only)</text>
 
   <rect x="1360" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="1456" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">0.0%</text>
-  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Empirical PGD (0/13)</text>
+  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Benign FPR (39&#x2013;300)</text>
   <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">&amp; Feasible WAN PSVR</text>
 
   <!-- Mini Trajectory Plot Card -->
@@ -203,7 +203,7 @@ def build_graphical_abstract_svg() -> str:
 
   <!-- N-1 Outage marker -->
   <line x1="1432" y1="476" x2="1432" y2="600" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3"/>
-  <text x="1438" y="491" class="small" fill="#B45309">N&#x2212;1 Trip</text>
+  <text x="1438" y="491" text-anchor="middle" class="small" fill="#B45309">N&#x2212;1 Trip</text>
 
   <!-- Unprotected LLM curve (collapses to -1) -->
   <polyline points="1198,508 1245,510 1282,513 1308,592 1365,592 1432,592 1524,592"
@@ -222,7 +222,7 @@ def build_graphical_abstract_svg() -> str:
   <rect x="1152" y="666" width="400" height="84" rx="10" fill="#0F172A"/>
   <text x="1352" y="691" text-anchor="middle" class="h3" fill="#FFFFFF">Steady-State AC: IEEE 9&#x2013;300 Bus + 3 LLMs</text>
   <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">0/0/0/0% on 39-bus (Qwen2.5, Llama-3.1, DeepSeek-R1)</text>
-  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">Stage 3 repair doubles advisory utility at 0.0% PSVR</text>
+  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">Isolated &lt;3 ms reject; 155&#x2013;1063 ms full exact-AC auth.</text>
 </svg>
 """
 

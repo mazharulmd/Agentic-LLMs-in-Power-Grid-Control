@@ -1,5 +1,5 @@
 - Three-stage physics-informed shield secures agentic LLMs in supervisory control.
-- Deterministic grounding and Stage 3 repair double benign advisory task utility.
-- Zero incremental Stealth IPI ASR on unfiltered states (vs. 66.7 pct unprotected).
-- Sub-3.0 ms (p99) surrogate pass; 317-1063 ms full Stage 2 w/ exact AC fallback.
-- Zero empirical white-box PGD (0/13) and feasible WAN PSVR across IEEE 39-300 bus.
+- Fast-reject PINN screens 80 pct of Stealth IPI at 0.0 pct benign FPR (<3 ms p99).
+- AC state-consistency check cuts FDIA-CoT ASR to 0.0 pct (0/30 vs. 13.3 pct w/o).
+- Stage 3 retry raises advisory utility to 53.3-66.7 pct vs. 33.3 pct reject-only.
+- Exact-AC authorization gives 0.0 pct feasible WAN PSVR and benign FPR (39-300).

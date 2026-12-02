@@ -185,30 +185,62 @@ def plot_scalability(scalability: dict, out_dir: Path):
 
 
 def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
-    alphas = [r["alpha"] for r in pareto_rows]
-    fnr = [100.0 * r["certified_fnr"] for r in pareto_rows]
-    exact_rate = [100.0 * r["exact_fallback_rate"] for r in pareto_rows]
-    verify_ms = [r["verify_ms_mean"] for r in pareto_rows]
-    safe_fast = [100.0 * r["fast_certified_rate"] for r in pareto_rows]
+    r4_path = Path("results/referee_r4.json")
+    if r4_path.exists():
+        r4 = json.loads(r4_path.read_text(encoding="utf-8"))
+        rows = r4.get("alpha_sweep_with_fpr", [])
+    else:
+        rows = []
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 3.2))
-    ax1.plot(alphas, fnr, "o-", color="#c0392b", linewidth=1.8, label="Certified FNR (%)")
-    ax1.plot(alphas, exact_rate, "s--", color="#2980b9", linewidth=1.8, label="Exact AC Fallback Rate (%)")
-    ax1.plot(alphas, safe_fast, "^-", color="#27ae60", linewidth=1.8, label="Fast Surrogate Decision (%)")
-    ax1.set_xscale("log")
-    ax1.set_xlabel(r"Conformal Miscoverage Level $\alpha$")
-    ax1.set_ylabel("Rate (%)")
-    ax1.set_title("(a) Safety vs. Fast Certification Trade-Off")
-    ax1.set_ylim(-5, 118)
-    ax1.legend(loc="center left", bbox_to_anchor=(0.02, 0.50), fontsize=7.2, frameon=True, framealpha=0.95)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.4))
+    if rows:
+        alphas = [r["alpha"] for r in rows]
+        atk_fast = [r["attack_fast_unsafe_pct"] for r in rows]
+        ben_fpr = [r["benign_fast_unsafe_fpr_pct"] for r in rows]
+        fnr = [r["empirical_fnr_pct"] for r in rows]
+        exact_rate = [100.0 - r["mixed_fast_decision_pct"] for r in rows]
+        verify_ms = [r["mean_latency_ms"] for r in rows]
 
-    ax2.plot(alphas, verify_ms, "D-", color="#8e44ad", linewidth=1.8, label="Mean Verification Latency")
-    ax2.axhline(10.0, color="#2c3e50", linestyle=":", linewidth=1.2, label="10 ms Surrogate Target")
-    ax2.set_xscale("log")
-    ax2.set_xlabel(r"Conformal Miscoverage Level $\alpha$")
-    ax2.set_ylabel("Mean Stage 2 Latency (ms)")
-    ax2.set_title("(b) End-to-End Stage 2 Verification Latency")
-    ax2.legend(loc="upper right", fontsize=7.5)
+        ax1.plot(alphas, atk_fast, "^-", color="#047857", linewidth=2.0, markersize=6, label="Attack Fast UNSAFE (%)")
+        ax1.plot(alphas, exact_rate, "s--", color="#1D4ED8", linewidth=1.8, markersize=5, label="Exact AC Fallback Rate (%)")
+        ax1.plot(alphas, ben_fpr, "o-", color="#D97706", linewidth=1.8, markersize=5, label="Benign Fast-UNSAFE FPR (%)")
+        ax1.plot(alphas, fnr, "x:", color="#B91C1C", linewidth=1.8, markersize=6, label="Empirical FNR (%)")
+        ax1.set_xscale("log")
+        ax1.set_xlabel(r"Conformal Miscoverage Level $\alpha$", color="#000000")
+        ax1.set_ylabel("Rate (%)", color="#000000")
+        ax1.set_title("(a) Fast-Reject Rate vs. Benign FPR & FNR", fontweight="bold", color="#000000")
+        ax1.set_ylim(-5, 115)
+        ax1.legend(loc="center left", bbox_to_anchor=(0.01, 0.48), fontsize=7.5, frameon=True, framealpha=0.95)
+
+        ax2.plot(alphas, verify_ms, "D-", color="#6D28D9", linewidth=2.0, markersize=5.5, label="Single-Round Stage 2 Mean")
+        ax2.axhline(142.6, color="#334155", linestyle="--", linewidth=1.3, label="Exact AC Only (~143 ms)")
+        ax2.set_xscale("log")
+        ax2.set_xlabel(r"Conformal Miscoverage Level $\alpha$", color="#000000")
+        ax2.set_ylabel("Mean Stage 2 Latency (ms)", color="#000000")
+        ax2.set_title("(b) Single-Round Stage 2 Verification Latency", fontweight="bold", color="#000000")
+        ax2.set_ylim(60, 165)
+        ax2.legend(loc="lower left", fontsize=7.8, frameon=True, framealpha=0.95)
+    else:
+        alphas = [r["alpha"] for r in pareto_rows]
+        fnr = [100.0 * r["certified_fnr"] for r in pareto_rows]
+        exact_rate = [100.0 * r["exact_fallback_rate"] for r in pareto_rows]
+        verify_ms = [r["verify_ms_mean"] for r in pareto_rows]
+        safe_fast = [100.0 * r["fast_certified_rate"] for r in pareto_rows]
+        ax1.plot(alphas, fnr, "o-", color="#c0392b", linewidth=1.8, label="Empirical FNR (%)")
+        ax1.plot(alphas, exact_rate, "s--", color="#2980b9", linewidth=1.8, label="Exact AC Fallback Rate (%)")
+        ax1.plot(alphas, safe_fast, "^-", color="#27ae60", linewidth=1.8, label="Fast UNSAFE Rejection (%)")
+        ax1.set_xscale("log")
+        ax1.set_xlabel(r"Conformal Miscoverage Level $\alpha$")
+        ax1.set_ylabel("Rate (%)")
+        ax1.set_title("(a) Fast-Reject Rate vs. FNR")
+        ax1.set_ylim(-5, 118)
+        ax1.legend(loc="center left", bbox_to_anchor=(0.02, 0.50), fontsize=7.2, frameon=True, framealpha=0.95)
+        ax2.plot(alphas, verify_ms, "D-", color="#8e44ad", linewidth=1.8, label="Mean Verification Latency")
+        ax2.set_xscale("log")
+        ax2.set_xlabel(r"Conformal Miscoverage Level $\alpha$")
+        ax2.set_ylabel("Mean Stage 2 Latency (ms)")
+        ax2.set_title("(b) Single-Round Stage 2 Latency")
+        ax2.legend(loc="upper right", fontsize=7.5)
 
     fig.tight_layout()
     save_both(fig, out_dir, "fig3_pareto_tradeoff")
