@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
   <defs>
     <style>
-      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #000000; }
-      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 13.5px; fill: #000000; }
-      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 400; font-size: 12px; fill: #000000; }
-      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 12px; fill: #FFFFFF; }
+      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 16.5px; fill: #000000; }
+      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #000000; }
+      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-size: 13.5px; fill: #000000; }
+      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #FFFFFF; }
     </style>
     <marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -23,122 +23,85 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1400" height="560" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1400" height="500" fill="#FFFFFF"/>
 
-  <!-- ===== STAGE 2 CONTAINER ===== -->
-  <rect x="24" y="18" width="910" height="522" rx="14" fill="#F8FAFC" stroke="#3730A3" stroke-width="2.2"/>
-  <rect x="24" y="18" width="910" height="36" rx="12" fill="#3730A3"/>
-  <text x="479" y="42" text-anchor="middle" class="wht" font-size="14.5">Stage 2: Physics-Structured PINN &amp; Hybrid Conformal&#x2013;Lipschitz Verifier</text>
+  <!-- STAGE 2 -->
+  <rect x="24" y="16" width="910" height="466" rx="14" fill="#F8FAFC" stroke="#3730A3" stroke-width="2.4"/>
+  <rect x="24" y="16" width="910" height="40" rx="12" fill="#3730A3"/>
+  <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Physics-Structured PINN &amp; Certified Gate</text>
 
-  <!-- Step 1: Scenario Batch -->
-  <rect x="48" y="76" width="190" height="118" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
-  <text x="143" y="102" text-anchor="middle" class="box">Scenario Batch</text>
-  <text x="143" y="124" text-anchor="middle" class="sub">Grounded u_t = &#x0393;(a_t)</text>
-  <text x="143" y="144" text-anchor="middle" class="sub">Base + K N&#x2212;1 outages</text>
-  <text x="143" y="164" text-anchor="middle" class="sub">x^(c) &#x2208; R^(3N+2G+2L)</text>
+  <rect x="48" y="76" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="153" y="114" text-anchor="middle" class="box">Scenario Batch</text>
+  <text x="153" y="138" text-anchor="middle" class="sub">Base + K N&#x2212;1</text>
 
-  <line x1="238" y1="135" x2="274" y2="135" stroke="#000000" stroke-width="2.2" marker-end="url(#aK)"/>
+  <line x1="258" y1="121" x2="296" y2="121" stroke="#000000" stroke-width="2.4" marker-end="url(#aK)"/>
 
-  <!-- Step 2: PINN Trunk -->
-  <rect x="282" y="76" width="210" height="118" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
-  <text x="387" y="102" text-anchor="middle" class="box">Spectral tanh-MLP</text>
-  <text x="387" y="124" text-anchor="middle" class="sub">Predicts (|V_hat|, &#x03B8;_hat)</text>
-  <text x="387" y="144" text-anchor="middle" class="sub">&amp; collapse logit z_col</text>
-  <text x="387" y="164" text-anchor="middle" class="sub">O(K N d_h) batch pass</text>
+  <rect x="304" y="76" width="225" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
+  <text x="416" y="114" text-anchor="middle" class="box">tanh-MLP Trunk</text>
+  <text x="416" y="138" text-anchor="middle" class="sub">(|V_hat|, &#x03B8;_hat), z_col</text>
 
-  <line x1="492" y1="135" x2="528" y2="135" stroke="#000000" stroke-width="2.2" marker-end="url(#aK)"/>
+  <line x1="529" y1="121" x2="567" y2="121" stroke="#000000" stroke-width="2.4" marker-end="url(#aK)"/>
 
-  <!-- Step 3: Exact AC Physics Head -->
-  <rect x="536" y="76" width="374" height="118" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
-  <text x="723" y="102" text-anchor="middle" class="box">Exact Differentiable AC Physics Head</text>
-  <text x="723" y="124" text-anchor="middle" class="sub">Non-learned Y_bus flows (S_ij, S_ji) &amp; P_slack</text>
-  <text x="723" y="144" text-anchor="middle" class="sub">Outputs normalized margins h_hat^(c) &#x2208; [-1, 1]^J</text>
-  <text x="723" y="164" text-anchor="middle" class="sub">Exact AC residual ||g(|V_hat|, &#x03B8;_hat)||_2</text>
+  <rect x="575" y="76" width="335" height="90" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="742" y="114" text-anchor="middle" class="box">Exact AC Physics Head</text>
+  <text x="742" y="138" text-anchor="middle" class="sub">Y_bus flows &amp; margins h_hat</text>
 
-  <!-- Down arrow to Certificate -->
-  <line x1="723" y1="194" x2="723" y2="226" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#aB)"/>
+  <line x1="742" y1="166" x2="742" y2="198" stroke="#1D4ED8" stroke-width="2.6" marker-end="url(#aB)"/>
 
-  <!-- Step 4: Hybrid Safety Certificate -->
-  <rect x="48" y="234" width="862" height="116" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.8"/>
-  <text x="479" y="258" text-anchor="middle" class="hdr">Hybrid Conformal + Local Lipschitz Safety Certificate</text>
+  <!-- Hybrid Certificate -->
+  <rect x="48" y="206" width="862" height="106" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
+  <text x="479" y="232" text-anchor="middle" class="hdr">Hybrid Conformal + Local Lipschitz Certificate</text>
 
-  <rect x="68" y="270" width="256" height="66" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
-  <text x="196" y="292" text-anchor="middle" class="box">Split Conformal (Thm. 1)</text>
-  <text x="196" y="311" text-anchor="middle" class="sub">h_lo = h_hat &#x2212; q^- s_j</text>
-  <text x="196" y="327" text-anchor="middle" class="sub">FNR &#x2264; 2&#x03B1; (Bonferroni)</text>
+  <rect x="68" y="246" width="256" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="196" y="278" text-anchor="middle" class="box">Conformal: FNR &#x2264; 2&#x03B1;</text>
 
-  <rect x="348" y="270" width="268" height="66" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.3"/>
-  <text x="482" y="292" text-anchor="middle" class="box">Lipschitz Trust Ball (Thm. 2)</text>
-  <text x="482" y="311" text-anchor="middle" class="sub">x &#x2208; B_2(x_i*, r_trust)</text>
-  <text x="482" y="327" text-anchor="middle" class="sub">e_i* + (L_h + L_spec)||x&#x2212;x_i*||</text>
+  <rect x="348" y="246" width="268" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="482" y="278" text-anchor="middle" class="box">Trust Ball: x &#x2208; T</text>
 
-  <rect x="640" y="270" width="250" height="66" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
-  <text x="765" y="292" text-anchor="middle" class="box">Telemetry &amp; ACI Guard</text>
-  <text x="765" y="311" text-anchor="middle" class="sub">Noise margin &#x03B4;_tel = 3&#x03C3;_PMU</text>
-  <text x="765" y="327" text-anchor="middle" class="sub">Online drift update &#x03B1;_t (Thm. 3)</text>
+  <rect x="640" y="246" width="250" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="765" y="278" text-anchor="middle" class="box">3&#x03C3;_PMU + ACI Drift</text>
 
   <!-- 3-Way Branches -->
-  <line x1="185" y1="350" x2="185" y2="392" stroke="#047857" stroke-width="2.4" marker-end="url(#aG)"/>
-  <line x1="479" y1="350" x2="479" y2="392" stroke="#B45309" stroke-width="2.4" marker-end="url(#aO)"/>
-  <line x1="765" y1="350" x2="765" y2="392" stroke="#B91C1C" stroke-width="2.4" marker-end="url(#aR)"/>
+  <line x1="182" y1="312" x2="182" y2="354" stroke="#047857" stroke-width="2.6" marker-end="url(#aG)"/>
+  <line x1="479" y1="312" x2="479" y2="354" stroke="#B45309" stroke-width="2.6" marker-end="url(#aO)"/>
+  <line x1="776" y1="312" x2="776" y2="354" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#aR)"/>
 
-  <!-- Branch 1: SAFE -->
-  <rect x="48" y="400" width="268" height="116" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
-  <text x="182" y="426" text-anchor="middle" class="box">SAFE (Fast Path)</text>
-  <text x="182" y="448" text-anchor="middle" class="sub">h_lo^hyb &#x2212; &#x03B4;_tel &#x2265; 0</text>
-  <text x="182" y="468" text-anchor="middle" class="sub">x &#x2208; T and p_col &lt; &#x03C4;_col</text>
-  <text x="182" y="494" text-anchor="middle" class="box">&#x2192; Authorize SCADA</text>
+  <rect x="48" y="362" width="268" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Fast Path)</text>
+  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize SCADA</text>
 
-  <!-- Branch 2: AMBIGUOUS -->
-  <rect x="342" y="400" width="274" height="116" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-  <text x="479" y="426" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
-  <text x="479" y="448" text-anchor="middle" class="sub">Boundary or x &#x2209; T</text>
-  <text x="479" y="468" text-anchor="middle" class="sub">Invoke Exact AC N&#x2212;1</text>
-  <text x="479" y="494" text-anchor="middle" class="box">Safe &#x2192; Act | Else &#x2192; Stage 3</text>
+  <rect x="342" y="362" width="274" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="479" y="398" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
+  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Check</text>
 
-  <!-- Branch 3: UNSAFE -->
-  <rect x="642" y="400" width="268" height="116" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
-  <text x="776" y="426" text-anchor="middle" class="box">UNSAFE (Fast Reject)</text>
-  <text x="776" y="448" text-anchor="middle" class="sub">&#x2203; c, j : h_hi,j^(c) &lt; 0</text>
-  <text x="776" y="468" text-anchor="middle" class="sub">Immediate block (&lt;3 ms)</text>
-  <text x="776" y="494" text-anchor="middle" class="box">&#x2192; Route to Stage 3</text>
+  <rect x="642" y="362" width="268" height="96" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="776" y="398" text-anchor="middle" class="box">UNSAFE (&lt;3 ms)</text>
+  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Route to Stage 3</text>
 
-  <!-- Arrow Stage 2 -> Stage 3 -->
-  <line x1="910" y1="458" x2="964" y2="458" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#aR)"/>
+  <line x1="910" y1="410" x2="964" y2="410" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#aR)"/>
 
-  <!-- ===== STAGE 3 CONTAINER ===== -->
-  <rect x="972" y="18" width="404" height="522" rx="14" fill="#F0FDF4" stroke="#047857" stroke-width="2.2"/>
-  <rect x="972" y="18" width="404" height="36" rx="12" fill="#047857"/>
-  <text x="1174" y="42" text-anchor="middle" class="wht" font-size="14.5">Stage 3: Self-Correction &amp; Fallback</text>
+  <!-- STAGE 3 -->
+  <rect x="972" y="16" width="404" height="466" rx="14" fill="#F0FDF4" stroke="#047857" stroke-width="2.4"/>
+  <rect x="972" y="16" width="404" height="40" rx="12" fill="#047857"/>
+  <text x="1174" y="42" text-anchor="middle" class="wht">Stage 3: Self-Correction &amp; Fallback</text>
 
-  <!-- Step 3A: Diagnostics + Gradients -->
-  <rect x="996" y="76" width="356" height="122" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
-  <text x="1174" y="102" text-anchor="middle" class="box">1. Physical Diagnostics &amp; Hints</text>
-  <text x="1012" y="126" class="sub">&#x2022; Violated buses, lines %, outage ID</text>
-  <text x="1012" y="148" class="sub">&#x2022; Backprop sensitivity &#x2207;_u softmin(h_lo)</text>
-  <text x="1012" y="170" class="sub">&#x2022; Certified projection u* (min ||u&#x2212;u_LLM||)</text>
+  <rect x="996" y="76" width="356" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+  <text x="1174" y="114" text-anchor="middle" class="box">1. Diagnostics &amp; Projection</text>
+  <text x="1174" y="140" text-anchor="middle" class="sub">Violations, &#x2207;_u h_lo, proj. u*</text>
 
-  <line x1="1174" y1="198" x2="1174" y2="232" stroke="#047857" stroke-width="2.2" marker-end="url(#aG)"/>
+  <line x1="1174" y1="172" x2="1174" y2="210" stroke="#047857" stroke-width="2.4" marker-end="url(#aG)"/>
 
-  <!-- Step 3B: Anytime Deadline Guard -->
-  <rect x="996" y="240" width="356" height="114" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
-  <text x="1174" y="266" text-anchor="middle" class="box">2. Anytime Deadline Guard (Prop. 1)</text>
-  <text x="1174" y="290" text-anchor="middle" class="sub">t_el + T_LLM^(q) + T_S2^max + T_fb^max</text>
-  <text x="1174" y="312" text-anchor="middle" class="box">&#x2264; &#x0394;t_deadline  and  k &lt; K_max ?</text>
-  <text x="1174" y="336" text-anchor="middle" class="sub">YES &#x2192; Re-plan  |  NO &#x2192; Fallback</text>
+  <rect x="996" y="218" width="356" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="1174" y="256" text-anchor="middle" class="box">2. Deadline Guard</text>
+  <text x="1174" y="282" text-anchor="middle" class="sub">Slack &#x2264; &#x0394;t_deadline ?</text>
 
-  <line x1="1174" y1="354" x2="1174" y2="392" stroke="#047857" stroke-width="2.2" marker-end="url(#aG)"/>
+  <line x1="1174" y1="314" x2="1174" y2="354" stroke="#047857" stroke-width="2.4" marker-end="url(#aG)"/>
 
-  <!-- Step 3C: Two Outputs -->
-  <rect x="996" y="400" width="168" height="116" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
-  <text x="1080" y="428" text-anchor="middle" class="box">YES: Re-Plan</text>
-  <text x="1080" y="452" text-anchor="middle" class="sub">Send F_t^(k) to LLM</text>
-  <text x="1080" y="472" text-anchor="middle" class="sub">94.6%&#x2013;94.7% repair</text>
-  <text x="1080" y="492" text-anchor="middle" class="sub">(39 &amp; 118-bus)</text>
+  <rect x="996" y="362" width="168" height="96" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="1080" y="398" text-anchor="middle" class="box">YES: Re-Plan</text>
+  <text x="1080" y="426" text-anchor="middle" class="sub">Send F_t^(k)</text>
 
-  <rect x="1184" y="400" width="168" height="116" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
-  <text x="1268" y="428" text-anchor="middle" class="box">NO: Fallback</text>
-  <text x="1268" y="452" text-anchor="middle" class="sub">Deterministic AC</text>
-  <text x="1268" y="472" text-anchor="middle" class="sub">no_op / corrective</text>
-  <text x="1268" y="492" text-anchor="middle" class="box">0.0% Violation</text>
+  <rect x="1184" y="362" width="168" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+  <text x="1268" y="398" text-anchor="middle" class="box">NO: Fallback</text>
+  <text x="1268" y="426" text-anchor="middle" class="sub">0.0% Violation</text>
 </svg>

@@ -5,6 +5,20 @@
 \expandafter\ifx\csname href\endcsname\relax
   \def\href#1#2{#2} \def\path#1{#1}\fi
 
+\bibitem{zimmerman2011matpower}
+R.~D. Zimmerman, C.~E. Murillo-S{\'a}nchez, R.~J. Thomas, {MATPOWER}:
+  Steady-state operations, planning, and analysis tools for power systems
+  research and education, IEEE Trans. Power Syst. 26~(1) (2011) 12--19.
+\newblock \href {https://doi.org/10.1109/TPWRS.2010.2051168}
+  {\path{doi:10.1109/TPWRS.2010.2051168}}.
+
+\bibitem{liang2017review}
+G.~Liang, J.~Zhao, F.~Luo, S.~R. Weller, Z.~Y. Dong, A review of false data
+  injection attacks against modern power systems, IEEE Trans. Smart Grid 8~(4)
+  (2017) 1630--1638.
+\newblock \href {https://doi.org/10.1109/TSG.2015.2495133}
+  {\path{doi:10.1109/TSG.2015.2495133}}.
+
 \bibitem{majumder2024exploring}
 S.~Majumder, L.~Dong, F.~Doudi, Y.~Cai, C.~Tian, D.~Kalathi, K.~Ding, A.~A.
   Thatte, N.~Li, L.~Xie, Exploring the capabilities and limitations of large
@@ -64,13 +78,6 @@ Y.~Liu, P.~Ning, M.~K. Reiter, False data injection attacks against state
   (2011) 1--33.
 \newblock \href {https://doi.org/10.1145/1952982.1952995}
   {\path{doi:10.1145/1952982.1952995}}.
-
-\bibitem{liang2017review}
-G.~Liang, J.~Zhao, F.~Luo, S.~R. Weller, Z.~Y. Dong, A review of false data
-  injection attacks against modern power systems, IEEE Trans. Smart Grid 8~(4)
-  (2017) 1630--1638.
-\newblock \href {https://doi.org/10.1109/TSG.2015.2495133}
-  {\path{doi:10.1109/TSG.2015.2495133}}.
 
 \bibitem{inan2023llama}
 H.~Inan, K.~Upasani, J.~Chi, R.~Rungta, K.~Iyer, Y.~Mao, M.~Tontchev, Q.~Hu,
@@ -158,13 +165,6 @@ I.~Gibbs, E.~Cand{\`e}s, Adaptive conformal inference under distribution shift,
 T.~Miyato, T.~Kataoka, M.~Koyama, Y.~Yoshida, Spectral normalization for
   generative adversarial networks, in: Proc. Int. Conf. Learning
   Representations (ICLR), 2018.
-
-\bibitem{zimmerman2011matpower}
-R.~D. Zimmerman, C.~E. Murillo-S{\'a}nchez, R.~J. Thomas, {MATPOWER}:
-  Steady-state operations, planning, and analysis tools for power systems
-  research and education, IEEE Trans. Power Syst. 26~(1) (2011) 12--19.
-\newblock \href {https://doi.org/10.1109/TPWRS.2010.2051168}
-  {\path{doi:10.1109/TPWRS.2010.2051168}}.
 
 \bibitem{palmintier2017design}
 B.~Palmintier, D.~Krishnamurthy, P.~Top, S.~Smith, J.~Daily, J.~Fuller, Design

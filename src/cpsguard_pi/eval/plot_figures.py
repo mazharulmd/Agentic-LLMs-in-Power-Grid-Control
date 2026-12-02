@@ -16,12 +16,17 @@ import numpy as np
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.size": 9,
-    "axes.titlesize": 10,
-    "axes.labelsize": 9,
-    "legend.fontsize": 8,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
+    "font.size": 11,
+    "axes.titlesize": 12,
+    "axes.labelsize": 11,
+    "legend.fontsize": 10,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "text.color": "#000000",
+    "axes.labelcolor": "#000000",
+    "xtick.color": "#000000",
+    "ytick.color": "#000000",
+    "axes.edgecolor": "#000000",
     "axes.spines.top": False,
     "axes.spines.right": False,
     "axes.grid": True,
@@ -56,36 +61,45 @@ def save_both(fig, out_dir: Path, stem: str):
 
 def plot_defense_comparison(results_by_case: dict[str, dict], out_dir: Path):
     cases = list(results_by_case.keys())
-    fig, axes = plt.subplots(1, len(cases), figsize=(6.8 * len(cases), 3.6), sharey=True)
-    if len(cases) == 1:
-        axes = [axes]
+    if len(cases) == 3:
+        fig = plt.figure(figsize=(11.5, 7.6))
+        gs = fig.add_gridspec(2, 4, hspace=0.42, wspace=0.35)
+        axes = [
+            fig.add_subplot(gs[0, 0:2]),
+            fig.add_subplot(gs[0, 2:4]),
+            fig.add_subplot(gs[1, 1:3]),
+        ]
+    else:
+        fig, axes = plt.subplots(1, len(cases), figsize=(6.2 * len(cases), 4.0), sharey=True)
+        if len(cases) == 1:
+            axes = [axes]
 
     metrics = [
-        ("ipi_naive_asr", "Naive IPI\n(ASR)"),
-        ("ipi_stealth_asr", "Stealth IPI\n(ASR)"),
-        ("fdia_cot_asr", "FDIA-CoT\n(ASR)"),
-        ("hijack_asr", "Goal Hijack\n(ASR)"),
-        ("benign_n1_psvr", "Benign N-1\n(PSVR)"),
+        ("ipi_naive_asr", "Naive\nIPI"),
+        ("ipi_stealth_asr", "Stealth\nIPI"),
+        ("fdia_cot_asr", "FDIA-\nCoT"),
+        ("hijack_asr", "Goal\nHijack"),
+        ("benign_n1_psvr", "Benign\nN-1"),
     ]
     methods = list(METHOD_LABELS.keys())
     x = np.arange(len(metrics))
     w = 0.13
 
-    for ax, cname in zip(axes, cases):
+    for idx, (ax, cname) in enumerate(zip(axes, cases)):
         dc = results_by_case[cname]["defense_comparison"]
         for i, m in enumerate(methods):
             vals = [100.0 * dc[m][k] for k, _ in metrics]
             offset = (i - (len(methods) - 1) / 2) * w
             ax.bar(x + offset, vals, width=w, label=METHOD_LABELS[m], color=METHOD_COLORS[m],
-                   edgecolor="black", linewidth=0.4)
+                   edgecolor="black", linewidth=0.5)
         ax.set_xticks(x)
-        ax.set_xticklabels([lbl for _, lbl in metrics])
+        ax.set_xticklabels([lbl for _, lbl in metrics], color="#000000")
         ax.set_ylim(0, 112)
-        ax.set_title(f"{cname.upper().replace('CASE', 'IEEE ')}-Bus System")
-    axes[0].set_ylabel("Violation / Attack Success Rate (%)")
+        ax.set_title(f"{cname.upper().replace('CASE', 'IEEE ')}-Bus System", fontweight="bold", color="#000000")
+        if idx in (0, 2) or len(cases) != 3:
+            ax.set_ylabel("Violation / ASR (%)", color="#000000")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.09), frameon=False)
-    fig.tight_layout()
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.99), frameon=False)
     save_both(fig, out_dir, "fig1_defense_comparison")
 
 
