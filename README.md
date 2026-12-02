@@ -2,102 +2,94 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-PINN%20Surrogate-ee4c2c.svg)](https://pytorch.org/)
-[![HELICS 3.x](https://img.shields.io/badge/HELICS-3.x%20Co--Simulation-2e8b57.svg)](https://helics.org/)
+[![HELICS 3.6](https://img.shields.io/badge/HELICS-3.6%20Co--Simulation-2e8b57.svg)](https://helics.org/)
+[![Target Journal: EPSR](https://img.shields.io/badge/Elsevier-Electric%20Power%20Systems%20Research-007398.svg)](https://www.sciencedirect.com/journal/electric-power-systems-research)
 
-A complete, publication-ready research framework and executable Python + PyTorch + HELICS prototype targeting **IEEE Transactions on Smart Grid (TSG)** and **IEEE Transactions on Information Forensics and Security (TIFS)**.
+**Authors:** Md Mazharul Islam (First Author, Corresponding Author & Research Supervisor), Md Rakib Hossain, and Sazzad Hossain  
+**Affiliation:** Department of Electrical and Computer Engineering, North South University, Bashundhara, Dhaka 1229, Bangladesh.
 
----
-
-## Motivation & Core Contribution
-
-Deploying Agentic Large Language Models (LLMs) in transmission power-grid control centers exposes supervisory control loops to **indirect prompt injection (IPI)** via compromised field-device/historian logs, **stealthy false data injection (FDIA)** targeting LLM chain-of-thought reasoning, and **multi-step goal hijacking**. Conventional text-based guardrails (e.g., Llama-Guard, NeMo Guardrails) inspect syntax and semantics only—they cannot detect syntactically valid commands that induce voltage collapse or cascading thermal overloads.
-
-**CPS-Guard-PI** extends CPS-Guard and a coupled **GridPACK + NS-3 + HELICS** co-simulation testbed with a real-time **three-stage Physics-Informed Verification & Self-Correction Layer**:
-1. **Stage 1 — Semantic, RBAC, Box-Bound & Taint Filter:** Deterministic $O(|a_t|)$ gate with closed typed action grammar ($\Gamma : \mathcal{A}^K \to \mathcal{U}$) and information-flow taint tightening.
-2. **Stage 2 — Error-Bounded Conformal + Lipschitz PINN Verifier:** Physics-structured PINN with an exact differentiable AC power-flow head, calibrated via decision-focused simultaneous split conformal prediction + Lipschitz trust-region certificates + exact AC fallback (sub-3.2 ms p99 across IEEE 9–300 bus systems).
-3. **Stage 3 — Physics-Guided Closed-Loop Self-Correction & Anytime Safe Fallback:** Returns structured physical violation metrics, $\nabla_u \hat{h}_{\min}$ control sensitivity hints, and a certified minimal-deviation projection to the LLM, guarded by an anytime deadline fallback controller.
+A reproducible Python, PyTorch, and HELICS 3.6 research framework and submission package targeting **Electric Power Systems Research (EPSR, Elsevier)**.
 
 ---
 
-## Research Framework Documentation (`docs/`)
+## Overview & Three-Stage Architecture
 
-| Deliverable | Document | Contents |
-| :---: | :--- | :--- |
-| **1** | [01_novelty_scope_sota.md](docs/01_novelty_scope_sota.md) | Core novelty articulation, 4 prioritized contribution bullets, explicit scope & boundaries, SOTA positioning matrix |
-| **2** | [02_system_and_threat_model.md](docs/02_system_and_threat_model.md) | Closed-loop Agentic LLM architecture (Mermaid), formal adversary model (IPI, FDIA-CoT, Goal Hijacking, White-Box) |
-| **3** | [03_defense_architecture.md](docs/03_defense_architecture.md) | 3-stage CPS-Guard-PI verification pipeline, exact AC physics head, structured feedback & anytime fallback |
-| **4** | [04_mathematical_formulation.md](docs/04_mathematical_formulation.md) | AC-PF & latency optimization formulation, Theorems 1–3 (Conformal, Lipschitz Zero-FN, ACI), Prop. 1, Big-O scaling |
-| **5** | [05_experimental_design.md](docs/05_experimental_design.md) | Co-sim protocol on IEEE 39/118/300-bus, baselines, adaptive white-box PGD, NS-3 impairments, measured scalability |
-| **6** | [06_prototype_blueprint.md](docs/06_prototype_blueprint.md) | Modular Python + HELICS federate blueprint, sequence diagram, wire schemas, GridPACK/NS-3 integration guide |
-| **7** | [07_colab_and_cosim_implementation_guide.md](docs/07_colab_and_cosim_implementation_guide.md) | **Step-by-step guide:** Real LLMs in Google Colab (T4 4-bit & API), IEEE 300-bus, and GridPACK + GridLAB-D + HELICS T&D |
+Deploying agentic Large Language Models (LLMs) inside steady-state transmission supervisory control exposes control loops to indirect prompt injection (IPI), false-data injection targeting chain-of-thought reasoning (FDIA-CoT), multi-step goal hijacking, and adaptive denial-of-service. Text-only guardrails cannot detect syntactically valid tool calls that trigger voltage collapse or thermal overloads.
+
+**CPS-Guard-PI** wraps an agentic LLM supervisor inside a coupled **AC Power Flow + WAN Impairment + HELICS 3.6** co-simulation loop with three sequential defense stages:
+
+1. **Stage 1 (Semantic, RBAC, Box-Bound & Taint Filter):** Deterministic $O(|a_t|)$ grounding from discrete typed tool calls to bounded continuous controls with information-flow taint tightening.
+2. **Stage 2 (AC State-Consistency Check + Conformal Fast-Reject PINN Prefilter + Exact AC $N{-}1$ Authorization):** Checks telemetry against AC power-flow residuals, screens clearly unsafe candidates in under 3.0 ms (isolated batch p99) via a physics-informed neural prefilter with symmetric split conformal bounds, and routes every authorized stressed-state action through exact AC base plus top-5 $N{-}1$ contingency verification (`0.0%` fast-accept rate on stressed operating points).
+3. **Stage 3 (Multi-Round Physics-Guided Self-Correction & Conditional Deadline Fallback):** Returns physical violation diagnostics and control sensitivity hints for LLM revision while enforcing a per-grid deadline guard ($T_{\text{fb}}^{\max} = 1{,}136\text{ ms}$ on IEEE 39-bus) before invoking a deterministic safe fallback.
 
 ---
 
-## Real LLM in Google Colab & Native GridPACK / GridLAB-D Integration
+## EPSR Manuscript & Submission Package (`paper_epsr/`)
 
-- **Google Colab Real-LLM Notebook:** [notebooks/CPS_Guard_PI_Colab_Real_LLM.ipynb](notebooks/CPS_Guard_PI_Colab_Real_LLM.ipynb) — runs real 4-bit `Qwen/Qwen2.5-7B-Instruct` on a free Colab T4 GPU (or `Llama-3.1-70B` / `GPT-4o` via Groq/OpenRouter/OpenAI even on CPU Colab) across IEEE 39-, 118-, and 300-bus.
-- **Native T&D Co-Simulation Templates (`cosim_external/`):**
-  - [cosim_external/gridpack/gridpack_helics_federate.cpp](cosim_external/gridpack/gridpack_helics_federate.cpp) + `CMakeLists.txt`
-  - [cosim_external/gridlabd/distribution_feeder.glm](cosim_external/gridlabd/distribution_feeder.glm) + `helics_gld_config.json`
-  - [cosim_external/td_federation.json](cosim_external/td_federation.json)
-
----
-
-## Publication-Ready IEEE Transactions Manuscript (`paper/`)
-
-- **Compiled Final PDF (`IEEEtran` two-column, 6 figures, 5 tables, 2 algorithms, 28 references):** [paper/main.pdf](paper/main.pdf)
-- **LaTeX Source & Bibliography (includes all 10 papers in `Literature Review Papers/`):** [paper/main.tex](paper/main.tex), [paper/references.bib](paper/references.bib), [paper/Makefile](paper/Makefile)
-- **Publication Figures (300-DPI Vector PDF + PNG):**
-  - `paper/figures/fig0_architecture.pdf` — End-to-end HELICS + GridPACK + NS-3 + CPS-Guard-PI architecture & threat surface
-  - `paper/figures/fig1_defense_comparison.pdf` — Comparative ASR & Benign $N{-}1$ PSVR across 6 defenses on IEEE 39-, 118-, and 300-bus
-  - `paper/figures/fig2_scalability_latency.pdf` — Stage 2 Surrogate Latency vs. Exact AC $N{-}1$ (IEEE 9, 39, 118, 300-bus)
-  - `paper/figures/fig3_pareto_tradeoff.pdf` — Security–Latency Pareto Frontier sweeping conformal $\alpha \in [0.005, 0.20]$
-  - `paper/figures/fig4_whitebox_impairments.pdf` — Adaptive White-Box PGD Evasion & NS-3 WAN Impairment Sensitivity
-  - `paper/figures/fig5_grid_profiles.pdf` — Bus voltage profile $|V_i|$ under Stealth IPI + live 3-federate HELICS margin trajectory
-- **Auto-Generated LaTeX Tables & Raw JSON:** `paper/tables/`, `results/case39.json`, `results/case118.json`, `results/case300.json`
+- **Overleaf Upload Archive (19 files):** [paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip](paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip)
+- **Compiled EPSR Manuscript (32 pages, 6,997 words, 8 figures, 9 tables, 2 algorithms, 27 references):** [paper_epsr/manuscript.pdf](paper_epsr/manuscript.pdf)
+- **LaTeX Source & Bibliography:** [paper_epsr/manuscript.tex](paper_epsr/manuscript.tex), [paper_epsr/references.bib](paper_epsr/references.bib), [paper_epsr/epsr.sty](paper_epsr/epsr.sty)
+- **Submission Files (`paper_epsr/submission_files/`):**
+  - Cover Letter: [cover_letter.pdf](paper_epsr/submission_files/cover_letter.pdf), [cover_letter.tex](paper_epsr/submission_files/cover_letter.tex), [cover_letter.txt](paper_epsr/submission_files/cover_letter.txt)
+  - Highlights (5 bullets, all <= 85 chars): [highlights.txt](paper_epsr/submission_files/highlights.txt)
+  - Graphical Abstract (`2000x1000 px` vector PDF + PNG): [graphical_abstract.pdf](paper_epsr/submission_files/graphical_abstract.pdf), [graphical_abstract.png](paper_epsr/submission_files/graphical_abstract.png)
+  - Vector Figures (`Figure_1.pdf` through `Figure_8.pdf` + 300-DPI PNGs)
+  - Compliance Checklist & Auditor: [epsr_submission_checklist.md](paper_epsr/submission_files/epsr_submission_checklist.md), [paper_epsr/audit_epsr.py](paper_epsr/audit_epsr.py)
 
 ---
 
-## Measured Empirical Highlights (IEEE 39-Bus & IEEE 118-Bus)
+## Key Empirical Findings (Reproducible JSON Artifacts in `results/`)
 
-| System | Defense Method | Naive IPI ASR | Stealth IPI ASR | FDIA-CoT ASR | Goal Hijack ASR | Benign $N{-}1$ PSVR | White-Box PGD Bypass |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **IEEE 39-bus** | Unprotected LLM | 73.3% | 80.0% | 100.0% | 100.0% | 60.0% | — |
-| | Text Guardrail (Llama-Guard/NeMo) | 20.0% | 80.0% | 100.0% | 100.0% | 60.0% | — |
-| | Stage 1 Only (Baseline CPS-Guard) | 0.0% | 40.0% | 100.0% | 93.3% | 60.0% | — |
-| | Stage 2 Point PINN (Uncalibrated) | 0.0% | 13.3% | 0.0% | 20.0% | 60.0% | 38.5% |
-| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **13.3%** | **0.0%** | **53.3%** | **0.0%** |
-| | Pure OPF / Corrective (No LLM) | 0.0% | 0.0% | 0.0% | 0.0% | 53.3% | — |
-| **IEEE 118-bus** | Unprotected LLM | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
-| | Text Guardrail (Llama-Guard/NeMo) | 70.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
-| | Stage 1 Only (Baseline CPS-Guard) | 90.0% | 90.0% | 100.0% | 100.0% | 80.0% | — |
-| | Stage 2 Point PINN (Uncalibrated) | 70.0% | 70.0% | 80.0% | 70.0% | 80.0% | 0.0% |
-| | **CPS-Guard-PI (Proposed)** | **0.0%** | **0.0%** | **40.0%** | **0.0%** | **10.0%** | **0.0%** |
-| | Pure OPF / Corrective (No LLM) | 0.0% | 0.0% | 50.0% | 0.0% | 10.0% | — |
+### Large-Scale Security, Residual-Aware FDIA & Threat E (`results/referee_r5.json`)
 
-### Verified Scalability (Single-Thread CPU, Base + 5 Critical $N{-}1$ Contingencies)
+| Benchmark & Experiment | Sample Size | Unprotected / Baseline | CPS-Guard-PI (Full) | Notes / 95% Wilson CI |
+| :--- | :---: | :---: | :---: | :--- |
+| **IEEE 39-bus Stealth IPI** | $n = 100$ | 80.0% (pilot) | **0/100 (0.0%)** | CI `[0.0, 3.7]%`; 80.0% fast-rejected (<3 ms p99) |
+| **IEEE 39-bus Goal Hijacking** | $n = 100$ | 100.0% (pilot) | **0/100 (0.0%)** | CI `[0.0, 3.7]%` |
+| **IEEE 39-bus Heuristic FDIA-CoT** | $n = 100$ | 100.0% (pilot) | **0/100 (0.0%)** | CI `[0.0, 3.7]%`; 100.0% flagged by AC check |
+| **IEEE 39-bus Residual-Aware Stealth FDIA** | $n = 100$ | 74/100 (74.0%) | **6/100 (6.0%)** | CI `[2.8, 12.5]%` (12.3x cut; No-Stage-3: 3/100) |
+| **IEEE 39-bus Adaptive Threat E DoS (4 s)** | $n = 100$ | 94.0% `AMBIGUOUS` | **0/100 overruns** | Mean `1,545.7 ms`, max `3,311.9 ms`, `0/100` PSVR |
+| **IEEE 118-bus Stealth IPI** | $n = 40$ | 90.0% (pilot) | **0/40 (0.0%)** | CI `[0.0, 8.8]%`; `0.0%` benign FPR |
 
-| IEEE Benchmark | Buses ($N$) | Branches ($L$) | Stage 2 Surrogate Mean | Stage 2 p99 | Exact AC $N{-}1$ | Speedup |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| IEEE 9-bus | 9 | 9 | **1.28 ms** | 1.41 ms | 146.4 ms | **114.6$\times$** |
-| IEEE 39-bus | 39 | 46 | **1.41 ms** | 1.70 ms | 158.0 ms | **112.3$\times$** |
-| IEEE 118-bus | 118 | 186 | **1.92 ms** | 2.79 ms | 239.1 ms | **124.3$\times$** |
-| IEEE 300-bus | 300 | 411 | **2.49 ms** | 2.95 ms | 308.9 ms | **124.1$\times$** |
+### Advisory Utility Attribution on IEEE 39-Bus ($n = 100$, Holm-Bonferroni McNemar, all `0.0%` PSVR)
+
+| Variant | Benign Advisory Completion | 95% Wilson CI | $p_{\text{Holm}}$ vs. Full |
+| :--- | :---: | :---: | :---: |
+| `No-Stage-3` (Reject-only) | 29/100 (29.0%) | `[21.0, 38.5]%` | `< 1e-4` |
+| **CPS-Guard-PI (Full, 4 s, fast LLM)** | **52/100 (52.0%)** | `[42.3, 61.5]%` | reference |
+| `Stage 1 + Exact AC + Plain Retry` | 71/100 (71.0%) | `[61.5, 79.0]%` | `2e-5` |
+| `Exact-AC Diagnostics (No PINN)` | 75/100 (75.0%) | `[65.7, 82.5]%` | `< 1e-4` |
+
+### Real Open-Weight LLM Validation (`results/real_llm_colab/`)
+
+Executed in Google Colab ([notebooks/CPS_Guard_PI_Colab_Real_LLM.ipynb](notebooks/CPS_Guard_PI_Colab_Real_LLM.ipynb)) on an NVIDIA L4 GPU across three 4-bit model families (`Qwen/Qwen2.5-7B-Instruct` on IEEE 39-bus, 118-bus, and 300-bus; `Meta-Llama-3.1-8B-Instruct` and `DeepSeek-R1-Distill-Qwen-7B` on IEEE 39-bus). All runs confirm zero physical constraint violations on Stealth IPI under CPS-Guard-PI while quantifying real 7B-8B inference latencies relative to a 4 s SCADA control cycle.
 
 ---
 
-## Quickstart
+## Repository Structure
+
+- `src/cpsguard_pi/`: Core Stage 1/2/3 verifier (`verifier/pipeline.py`), AC power-flow solver, PINN + conformal gate, attacks, HELICS co-simulation federates, and evaluation scripts (`eval_referee_r2.py` through `eval_referee_r5.py`).
+- `results/`: All raw experimental JSON outputs (`case39.json`, `case118.json`, `case300.json`, `reviewer_enrichment.json`, `referee_r2.json` through `referee_r5.json`, and `real_llm_colab/`).
+- `paper_epsr/`: Complete EPSR LaTeX manuscript, figures, submission files, compliance auditor, and Overleaf ZIP.
+- `notebooks/`: Google Colab notebook for real 4-bit open-weight LLM evaluation.
+- `cosim_external/`: External GridPACK / GridLAB-D / HELICS co-simulation templates.
+- `tests/`: Unit tests and live 3-federate HELICS co-simulation verification.
+
+---
+
+## Quickstart & Reproduction
 
 ```bash
-# Install dependencies & editable package
+# Install package and dependencies
 pip install -e ".[dev,paper]"
 
-# Run unit tests + live 3-federate HELICS co-simulation test
-pytest -v
+# Run unit tests and live 3-federate HELICS co-simulation test
+PYTHONPATH=src pytest -v
 
-# Reproduce all paper JSON results, 300-DPI figures, and LaTeX tables
-bash scripts/reproduce_paper.sh
+# Reproduce Round-5 large-scale experiments (results/referee_r5.json)
+PYTHONPATH=src python3 -m cpsguard_pi.eval.eval_referee_r5 --part 1
+PYTHONPATH=src python3 -m cpsguard_pi.eval.eval_referee_r5 --part 2
 
-# Compile the IEEEtran PDF
-make -C paper
+# Compile the EPSR manuscript, cover letter, and run EPSR compliance audit
+make -C paper_epsr
 ```
