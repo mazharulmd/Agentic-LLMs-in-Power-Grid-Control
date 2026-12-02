@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 17:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 18:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -697,15 +697,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 232--232
 e in-te-grated with the live HELICS
  []
 
-[11 <./submission_files/Figure_1.pdf> <./submission_files/Figure_2.pdf
-
-pdfTeX warning: pdflatex (file ./submission_files/Figure_2.pdf): PDF inclusion:
- multiple pdfs with page group included in a single page
->] [12]
+[11 <./submission_files/Figure_1.pdf>] [12 <./submission_files/Figure_2.pdf>]
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_3.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_3.pdf, id=361, 1053.9375pt x 376.40625pt>
+<submission_files/Figure_3.pdf, id=362, 1053.9375pt x 376.40625pt>
 File: submission_files/Figure_3.pdf Graphic file (type pdf)
 <use submission_files/Figure_3.pdf>
 Package pdftex.def Info: submission_files/Figure_3.pdf  used on input line 267.
@@ -803,15 +799,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 529--529
 th IPI; (b) live HELICS safety-
  []
 
-[21]
+[21 <./submission_files/Figure_4.pdf>] [22 <./submission_files/Figure_5.pdf>]
 Underfull \hbox (badness 10000) in paragraph at lines 540--540
 []\T1/cmr/m/n/10 Table 7: |Iso-lated PINN re-jec-tion la-tency ver-sus Python N
 ewton-Raphson AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 (base p
 lus 5
  []
 
-[22]
-<submission_files/Figure_6.pdf, id=518, 379.83862pt x 276.43274pt>
+<submission_files/Figure_6.pdf, id=708, 379.83862pt x 276.43274pt>
 File: submission_files/Figure_6.pdf Graphic file (type pdf)
 <use submission_files/Figure_6.pdf>
 Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 558.
@@ -835,8 +830,8 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 563.
 
-[23 <./submission_files/Figure_4.pdf> <./submission_files/Figure_5.pdf>]
-<submission_files/Figure_7.pdf, id=717, 640.75078pt x 237.21121pt>
+[23]
+<submission_files/Figure_7.pdf, id=718, 640.75078pt x 237.21121pt>
 File: submission_files/Figure_7.pdf Graphic file (type pdf)
 <use submission_files/Figure_7.pdf>
 Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 570.
@@ -856,7 +851,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 582--582
 tes
  []
 
-<submission_files/Figure_8.pdf, id=817, 654.60379pt x 250.0393pt>
+<submission_files/Figure_8.pdf, id=818, 654.60379pt x 250.0393pt>
 File: submission_files/Figure_8.pdf Graphic file (type pdf)
 <use submission_files/Figure_8.pdf>
 Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 601.
@@ -904,12 +899,12 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 31A9FAD2C6C27B8A9B571366EBDD014F;6715.
+(rerunfilecheck)             Checksum: 65EA58B27FB3117420C2B7AA8F18DE6B;6715.
  ) 
 Here is how much of TeX's memory you used:
  14199 strings out of 476106
  222242 string characters out of 5793932
- 1958975 words of memory out of 5000000
+ 1956975 words of memory out of 5000000
  35814 multiletter control sequences out of 15000+600000
  580536 words of font info for 91 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
@@ -947,10 +942,10 @@ exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive
 dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msbm10.pfb>
-Output written on manuscript.pdf (35 pages, 695860 bytes).
+Output written on manuscript.pdf (35 pages, 696843 bytes).
 PDF statistics:
- 2027 PDF objects out of 2073 (max. 8388607)
- 787 compressed objects within 8 object streams
+ 2030 PDF objects out of 2073 (max. 8388607)
+ 788 compressed objects within 8 object streams
  171 named destinations out of 1000 (max. 500000)
  233 words of extra memory for PDF output out of 10000 (max. 10000000)
 

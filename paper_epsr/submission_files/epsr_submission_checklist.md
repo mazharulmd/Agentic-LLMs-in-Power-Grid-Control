@@ -6,7 +6,7 @@ Every requirement from the official *Electric Power Systems Research* Guide for 
 |---|---|---|
 | **Official LaTeX Template** | `elsarticle.cls` + `epsr.sty` + `elsarticle-num.bst` | **PASS** - Extracted directly from official EPSR package |
 | **Layout & Formatting** | Single-column, double spacing, 3 cm margins (A4), 12 pt font, no full justification (`\RaggedRight`), consecutive page numbers | **PASS** - Enforced by `epsr.sty` + `\RaggedRight` (35 pages) |
-| **Article Length (Feb 20, 2026)** | Full Length Article **max. 7,000 words** (incl. Abstract, tables, figures, appendices; excl. References & Acknowledgements) | **PASS** - **6,949 / 7,000 words** |
+| **Article Length (Feb 20, 2026)** | Full Length Article **max. 7,000 words** (incl. Abstract, tables, figures, appendices; excl. References & Acknowledgements) | **PASS** - **6,952 / 7,000 words** |
 | **Compulsory Cover Letter** | Must include Article Length word count | **PASS** - `submission_files/cover_letter.pdf`, `.tex`, `.txt` |
 | **Abstract** | Concise, factual, standalone, no references, **max. 250 words**, no short abbreviations | **PASS** - **244 / 250 words** |
 | **Keywords** | 1-7 English keywords, avoid "and"/"of" and unestablished abbreviations | **PASS** - **6 keywords** |
