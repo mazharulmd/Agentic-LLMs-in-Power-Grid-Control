@@ -24,7 +24,7 @@ def strip_latex_words(text: str) -> list[str]:
 
 
 def normalize_highlight(s: str) -> str:
-    return s.replace("$<$", "<").replace("$>$", ">").strip()
+    return s.replace("$<$", "<").replace("$>$", ">").replace(r"\%", "%").replace(r"\ ", " ").strip()
 
 
 def main() -> None:

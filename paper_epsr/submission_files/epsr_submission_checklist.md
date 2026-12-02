@@ -10,7 +10,7 @@ Every requirement from the official *Electric Power Systems Research* Guide for 
 | **Compulsory Cover Letter** | Must include Article Length word count | **PASS** - `submission_files/cover_letter.pdf`, `.tex`, `.txt` |
 | **Abstract** | Concise, factual, standalone, no references, **max. 250 words**, no short abbreviations | **PASS** - **244 / 250 words** |
 | **Keywords** | 1-7 English keywords, avoid "and"/"of" and unestablished abbreviations | **PASS** - **6 keywords** |
-| **Highlights (Separate File)** | 3-5 bullets, **each <= 85 characters incl. spaces**, separate file (not inside manuscript) | **PASS** - `submission_files/highlights.pdf`, `.tex`, `.txt` (5 bullets: 81, 80, 79, 82, 77 chars) |
+| **Highlights (Separate File)** | 3-5 bullets, **each <= 85 characters incl. spaces**, separate file (not inside manuscript) | **PASS** - `submission_files/highlights.pdf`, `.tex`, `.txt` (5 bullets: 74, 75, 78, 76, 74 chars) |
 | **Graphical Abstract (Separate File)** | Horizontal landscape, **>= 1328 px wide**, separate file (not inside manuscript) | **PASS** - `submission_files/graphical_abstract.pdf` & `.png` (`2000x1000 px`, programmatic vector SVG) |
 | **Separate Artwork Files** | Logical naming (`Figure_1`..`Figure_8`), vector PDF + 300-DPI PNG | **PASS** - `submission_files/Figure_1..8.{pdf,png}` |
 | **Tables & Equations** | Editable LaTeX, no vertical rules or shading (`booktabs`), italic variables, consecutive numbering | **PASS** - 9 tables (incl. Notations, DC-PF baseline, n=100 security & residual-aware FDIA, Holm-Bonferroni utility attribution, per-grid fallback budgets, PINN accuracy, and 3-LLM NVIDIA L4 validation), 2 algorithms |

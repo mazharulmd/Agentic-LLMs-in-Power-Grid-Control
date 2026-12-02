@@ -1,5 +1,5 @@
-- Fast-reject PINN screens 80 pct of Stealth IPI (<3 ms p99) at 0.0 pct benign FPR.
-- All stressed authorizations use exact AC N-1 (0.0 pct fast SAFE); 0/100 IPI ASR.
-- Residual-aware FDIA cut from 74.0 to 6.0 pct (n=100); heuristic FDIA 0/100 ASR.
-- Stage 3 retry lifts 39-bus utility to 52.0 vs. 29.0 pct reject-only (p-Holm<1e-4).
-- Adaptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and 0/100 PSVR.
+- Formalizes a five-class cyber-physical threat model for agentic grid LLMs.
+- Proposes CPS-Guard-PI combining grounding, PINN prefiltering, and exact AC.
+- Blocks 100% of Stealth IPI and hijacking and cuts stealth FDIA from 74% to 6%.
+- Stage 3 repair lifts benign utility to 52% vs. 29% reject-only with 0% PSVR.
+- Validates across IEEE 9 to 300-bus grids, HELICS 3.6, and three real LLMs.
