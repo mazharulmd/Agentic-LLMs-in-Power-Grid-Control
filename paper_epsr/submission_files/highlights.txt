@@ -1,5 +1,5 @@
-- Three-stage physics-informed shield secures agentic LLMs in supervisory control.
-- Fast-reject PINN screens 80 pct of Stealth IPI at 0.0 pct benign FPR (<3 ms p99).
-- AC state-consistency check cuts FDIA-CoT ASR to 0.0 pct (0/30 vs. 13.3 pct w/o).
-- Stage 3 retry raises advisory utility to 53.3-66.7 pct vs. 33.3 pct reject-only.
-- Exact-AC authorization gives 0.0 pct feasible WAN PSVR and benign FPR (39-300).
+- Fast-reject PINN screens 80 pct of Stealth IPI (<3 ms p99) at 0.0 pct benign FPR.
+- All stressed authorizations use exact AC N-1 (0.0 pct fast SAFE); 0/100 IPI ASR.
+- Residual-aware FDIA cut from 74.0 to 6.0 pct (n=100); heuristic FDIA 0/100 ASR.
+- Stage 3 retry lifts 39-bus utility to 52.0 vs. 29.0 pct reject-only (p_Holm<1e-4).
+- Adaptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and 0/100 PSVR.

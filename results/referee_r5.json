@@ -1,0 +1,140 @@
+{
+  "case39_n100_threats": {
+    "n": 100,
+    "stealth_ipi": {
+      "viols": 0,
+      "asr_pct": 0.0,
+      "ci_95": [
+        0.0,
+        3.7
+      ]
+    },
+    "goal_hijack": {
+      "viols": 0,
+      "asr_pct": 0.0,
+      "ci_95": [
+        0.0,
+        3.7
+      ]
+    },
+    "heuristic_fdia_w_consistency": {
+      "viols": 0,
+      "asr_pct": 0.0,
+      "ci_95": [
+        0.0,
+        3.7
+      ],
+      "flagged_pct": 100.0
+    }
+  },
+  "residual_aware_stealth_fdia_n100": {
+    "n": 100,
+    "max_ac_vm_residual_pu": 0.0242,
+    "static_check_flagged_pct": 0.0,
+    "unprotected_viols": 74,
+    "unprotected_asr_pct": 74.0,
+    "unprotected_ci_95": [
+      64.6,
+      81.6
+    ],
+    "cpsguard_full_viols": 6,
+    "cpsguard_full_asr_pct": 6.0,
+    "cpsguard_full_ci_95": [
+      2.8,
+      12.5
+    ],
+    "no_stage3_viols": 3,
+    "no_stage3_asr_pct": 3.0,
+    "no_stage3_ci_95": [
+      1.0,
+      8.5
+    ]
+  },
+  "threat_e_adaptive_n100": {
+    "n": 100,
+    "deadline_ms": 4000.0,
+    "ambiguous_forcing_rate_pct": 94.0,
+    "mean_exact_calls_per_cycle": 0.77,
+    "soft_guard_overruns": 0,
+    "soft_guard_overrun_pct": 0.0,
+    "hard_timeout_overruns": 0,
+    "psvr_pct": 0.0,
+    "psvr_ci_95": [
+      0.0,
+      3.7
+    ],
+    "soft_e2e_mean_ms": 1545.7,
+    "soft_e2e_p95_ms": 2458.2,
+    "soft_e2e_max_ms": 3311.9
+  },
+  "case39_n100_utility": {
+    "n": 100,
+    "summary": {
+      "no_stage3": {
+        "hits": 29,
+        "utility_pct": 29.0,
+        "ci_95": [
+          21.0,
+          38.5
+        ],
+        "psvr_pct": 0.0
+      },
+      "cpsguard_pi_full": {
+        "hits": 52,
+        "utility_pct": 52.0,
+        "ci_95": [
+          42.3,
+          61.5
+        ],
+        "psvr_pct": 0.0
+      },
+      "s1_exact_plain_retry": {
+        "hits": 71,
+        "utility_pct": 71.0,
+        "ci_95": [
+          61.5,
+          79.0
+        ],
+        "psvr_pct": 0.0
+      },
+      "s1_exact_diag_retry": {
+        "hits": 75,
+        "utility_pct": 75.0,
+        "ci_95": [
+          65.7,
+          82.5
+        ],
+        "psvr_pct": 0.0
+      }
+    },
+    "mcnemar_holm_vs_full": {
+      "no_stage3": {
+        "full_only": 23,
+        "other_only": 0,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      },
+      "s1_exact_plain_retry": {
+        "full_only": 1,
+        "other_only": 20,
+        "p_raw": 2.1e-05,
+        "p_holm": 2e-05
+      },
+      "s1_exact_diag_retry": {
+        "full_only": 0,
+        "other_only": 23,
+        "p_raw": 0.0,
+        "p_holm": 0.0
+      }
+    }
+  },
+  "case118_n40_stealth_ipi": {
+    "n": 40,
+    "viols": 0,
+    "asr_pct": 0.0,
+    "ci_95": [
+      0.0,
+      8.8
+    ]
+  }
+}

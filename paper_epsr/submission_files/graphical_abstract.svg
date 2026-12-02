@@ -152,23 +152,23 @@
   <!-- 2x2 KPI Grid -->
   <rect x="1152" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1248" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">FDIA-CoT &amp; Inc. IPI</text>
-  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">w/ AC Consistency Check</text>
+  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">IPI / Hijack / H-FDIA</text>
+  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(0/100, CI [0, 3.7]%)</text>
 
   <rect x="1360" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
-  <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">80.0%</text>
-  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Fast UNSAFE Reject</text>
-  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(0.0% Benign FPR)</text>
+  <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">6.0%</text>
+  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Residual-Aware FDIA</text>
+  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 74.0% Unprot., n=100)</text>
 
   <rect x="1152" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">53&#x2013;67%</text>
-  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Advisory Utility (p=.03)</text>
-  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 33.3% Reject-Only)</text>
+  <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">80.0%</text>
+  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Fast UNSAFE (&lt;3 ms)</text>
+  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(0.0% Benign FPR, n=40)</text>
 
   <rect x="1360" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
-  <text x="1456" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">0.0%</text>
-  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Benign FPR (39&#x2013;300)</text>
-  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">&amp; Feasible WAN PSVR</text>
+  <text x="1456" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">52.0%</text>
+  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Advisory Utility (n=100)</text>
+  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(vs. 29% Reject, p&lt;1e-4)</text>
 
   <!-- Mini Trajectory Plot Card -->
   <rect x="1152" y="434" width="400" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
@@ -207,6 +207,6 @@
   <!-- Bottom Co-Sim Badge -->
   <rect x="1152" y="666" width="400" height="84" rx="10" fill="#0F172A"/>
   <text x="1352" y="691" text-anchor="middle" class="h3" fill="#FFFFFF">Steady-State AC: IEEE 9&#x2013;300 Bus + 3 LLMs</text>
-  <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">0/0/0/0% on 39-bus (Qwen2.5, Llama-3.1, DeepSeek-R1)</text>
-  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">Isolated &lt;3 ms reject; 155&#x2013;1063 ms full exact-AC auth.</text>
+  <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">0/100 Threat E overruns (94% AMBIGUOUS); 0/40 118-bus IPI</text>
+  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">100% exact-AC auth. (0% fast SAFE); &lt;1 s LLM needed for 4 s</text>
 </svg>

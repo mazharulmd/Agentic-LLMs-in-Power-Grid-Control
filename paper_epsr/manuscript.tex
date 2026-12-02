@@ -56,7 +56,7 @@
             country={Bangladesh}}
 
 \begin{abstract}
-Modern transmission control centers manage growing operational complexity from renewable energy variability, tight security margins, and mixed telemetry and text logs. Agentic large language models can assist operators by reading unstructured advisories, event logs, and grid measurements to propose supervisory control actions. However, placing autonomous language models inside power grid control loops creates physical risks. Attackers can use indirect prompt injection, spoofed telemetry, or multi-step goal hijacking to induce normal-looking commands that cause voltage violations or line overloads. Existing text filters inspect language policy only and ignore alternating-current power-flow physics, while standard neural surrogates suffer silent approximation errors. We propose CPS-Guard-PI, a three-stage physics-informed defense and self-correction framework for steady-state supervisory control. First, a deterministic grounding and policy filter maps discrete tool calls onto bounded physical controls. Second, an alternating-current state-consistency check and a physics-informed neural prefilter screen clearly unsafe actions in under three milliseconds in isolated batches, routing ambiguous or safe candidates to exact alternating-current power-flow authorization. Third, a multi-round self-correction loop supplies physical violation feedback, gradient hints, and verified projections under a conditional deadline fallback. Across IEEE 9-bus, 39-bus, 118-bus, and 300-bus systems, including three real open-weight language models on an NVIDIA L4 graphics processor, CPS-Guard-PI rejects up to 80 percent of stealth prompt-injection attacks in the prefilter at zero benign false-reject rate, cuts false-data injection attack success to zero on the 39-bus consistency test, and significantly improves benign advisory completion over rejection-only shielding while requiring sub-second language serving for four-second cycles.
+Modern transmission control centers manage growing operational complexity from renewable energy variability, tight security margins, and mixed telemetry and text logs. Agentic large language models can assist operators by reading unstructured advisories, event logs, and grid measurements to propose supervisory control actions. However, placing autonomous language models inside power grid control loops creates physical risks. Attackers can use indirect prompt injection, spoofed telemetry, or multi-step goal hijacking to induce normal-looking commands that cause voltage violations or line overloads. Existing text filters ignore alternating-current power-flow physics, while standard neural surrogates suffer silent approximation errors. We propose CPS-Guard-PI, a three-stage physics-informed shield for steady-state supervisory control. First, a deterministic grounding and policy filter maps discrete tool calls onto bounded physical controls. Second, an alternating-current state-consistency check and a conformal physics-informed neural prefilter reject clearly unsafe actions in under three milliseconds in isolated batches, while the fast-accept path remains unused on stressed states so every authorized action undergoes exact alternating-current contingency verification. Third, a multi-round self-correction loop supplies physical feedback and projections under a conditional deadline fallback. On large-scale IEEE 39-bus trials, CPS-Guard-PI achieves zero attack success on stealth prompt injection, goal hijacking, and heuristic telemetry spoofing, cuts threshold-evading residual-aware false-data injection from 74 percent to 6 percent, rejects 80 percent of stealth attacks in the prefilter at zero benign false-reject rate, lifts advisory completion to 52 percent over 29 percent rejection-only, and incurs zero four-second overruns under adaptive denial-of-service, while noting that real open-weight models require sub-second serving for four-second cycles.
 \end{abstract}
 
 \begin{graphicalabstract}
@@ -65,11 +65,11 @@ Modern transmission control centers manage growing operational complexity from r
 \end{graphicalabstract}
 
 \begin{highlights}
-\item Three-stage physics-informed shield secures agentic LLMs in supervisory control.
-\item Fast-reject PINN screens 80 pct of Stealth IPI at 0.0 pct benign FPR (<3 ms p99).
-\item AC state-consistency check cuts FDIA-CoT ASR to 0.0 pct (0/30 vs. 13.3 pct w/o).
-\item Stage 3 retry raises advisory utility to 53.3-66.7 pct vs. 33.3 pct reject-only.
-\item Exact-AC authorization gives 0.0 pct feasible WAN PSVR and benign FPR (39-300).
+\item Fast-reject PINN screens 80 pct of Stealth IPI (<3 ms p99) at 0.0 pct benign FPR.
+\item All stressed authorizations use exact AC N-1 (0.0 pct fast SAFE); 0/100 IPI ASR.
+\item Residual-aware FDIA cut from 74.0 to 6.0 pct (n=100); heuristic FDIA 0/100 ASR.
+\item Stage 3 retry lifts 39-bus utility to 52.0 vs. 29.0 pct reject-only (p_Holm<1e-4).
+\item Adaptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and 0/100 PSVR.
 \end{highlights}
 
 \begin{keyword}
@@ -86,20 +86,20 @@ Agentic large language models \sep Power grid control \sep Physics-informed neur
 \section{Introduction}
 \label{sec:intro}
 
-Modern bulk power systems face growing complexity from renewable variability, bidirectional flows, NERC TPL-001 $N{-}1$ mandates, and cyber-physical interconnectivity \cite{zimmerman2011matpower,liang2017review}. Transmission Energy Management Systems (EMS) and SCADA networks must continuously fuse phasor measurement unit (PMU) telemetry with unstructured logs, maintenance tickets, and reliability bulletins.
+Modern bulk power systems face growing complexity from renewable variability, bidirectional flows, NERC TPL-001 $N{-}1$ mandates, and cyber-physical interconnectivity \cite{zimmerman2011matpower,liang2017review}. Transmission Energy Management Systems (EMS) and SCADA networks must continuously fuse phasor measurement unit (PMU) telemetry with logs, maintenance tickets, and reliability bulletins.
 
-Agentic Large Language Models (LLMs) with tool-use and chain-of-thought (CoT) reasoning offer a promising paradigm for supervisory grid control \cite{majumder2024exploring,huang2024large,kiasari2026agentic,zhou2026advancing}. Unlike optimizers restricted to matrices, agentic LLMs combine telemetry and text to propose secondary and tertiary actions ($\Delta t_{\text{deadline}} \in [2, 10]\,\text{s}$, $4\,\text{s}$ nominal), including AVR adjustments, redispatch, load shedding, and shunt or tap switching.
+Agentic Large Language Models (LLMs) with tool-use and chain-of-thought (CoT) reasoning offer a promising paradigm for supervisory control \cite{majumder2024exploring,huang2024large,kiasari2026agentic,zhou2026advancing}. Unlike matrix-only optimizers, agentic LLMs fuse telemetry and text to propose secondary and tertiary actions ($\Delta t_{\text{deadline}} \in [2, 10]\,\text{s}$, $4\,\text{s}$ nominal), including AVR set-points, redispatch, load shedding, and shunt or tap switching.
 
-In closed-loop operation, SCADA streams telemetry and logs over DNP3 and IEC~61850 to the LLM supervisor, which emits structured JSON tool calls altering nodal injections and bus voltages.
+In closed-loop operation, SCADA streams telemetry and logs over DNP3 and IEC~61850 to the LLM supervisor, which emits JSON tool calls altering nodal injections and bus voltages.
 
-Placing autonomous LLMs inside transmission control loops creates acute cyber-physical risks \cite{cheng2026secure,chen2026security,du2026llmloop}. Adversaries can plant plausible directives in logs via indirect prompt injection (IPI) \cite{greshake2023not}, spoof telemetry to mislead CoT reasoning (FDIA-CoT) \cite{liu2011false,liang2017review}, or execute multi-step goal hijacking. Linguistic guardrails such as Llama Guard \cite{inan2023llama} and NeMo Guardrails \cite{rebedea2023nemo} inspect textual policy only and ignore AC power-flow physics (our experiments test a deterministic regex guardrail as a fast text-only baseline). Standalone Physics-Informed Neural Networks (PINNs) \cite{raissi2019physics,nellikkath2022physics} lack deterministic grounding for discrete LLM outputs, suffer silent false negatives under white-box evasion, and provide no physical self-correction.
+Placing autonomous LLMs inside transmission control loops creates acute cyber-physical risks \cite{cheng2026secure,chen2026security,du2026llmloop}. Adversaries can plant plausible directives via indirect prompt injection (IPI) \cite{greshake2023not}, spoof telemetry to mislead CoT (FDIA-CoT) \cite{liu2011false,liang2017review}, or execute multi-step goal hijacking. Linguistic guardrails such as Llama Guard \cite{inan2023llama} and NeMo Guardrails \cite{rebedea2023nemo} inspect text only and ignore AC physics (we test a deterministic regex guardrail baseline). Standalone Physics-Informed Neural Networks (PINNs) \cite{raissi2019physics,nellikkath2022physics} lack grounding for discrete LLM outputs, suffer silent false negatives under white-box evasion, and provide no self-correction.
 
-We propose CPS-Guard-PI, a three-stage physics-informed fast-reject prefilter, exact-AC verifier, and self-correction loop for steady-state transmission supervisory control (excluding transient relaying and offline retraining). CPS-Guard-PI interposes deterministic grounding and taint filtering (Stage~1), an AC state-consistency check plus a split-conformal fast-reject AC PINN prefilter with exact AC $N{-}1$ authorization (Stage~2), and multi-round physical feedback and projection under a conditional deadline fallback (Stage~3). Our contributions are:
+We propose CPS-Guard-PI, a three-stage physics-informed fast-reject prefilter, exact-AC verifier, and self-correction loop for steady-state transmission supervisory control (excluding dynamic RoCoF/inertia stability, relaying, and offline retraining). Stage~1 grounds and taint-filters tool calls; Stage~2 combines an AC consistency check, a split-conformal fast-reject AC PINN prefilter, and 100\% exact AC $N{-}1$ authorization (0.0\% fast \texttt{SAFE} on stressed states); Stage~3 provides multi-round physical feedback and projection under a conditional deadline fallback. Our contributions are:
 \begin{itemize}
-    \item \emph{Threat model:} Formalizes five closed-loop threats spanning IPI, telemetry-spoofing FDIA-CoT, multi-step hijacking, white-box PGD evasion, and Stage~3 fallback-forcing DoS (Threat~E).
-    \item \emph{Fast-reject prefilter, exact-AC authorization, and AC consistency:} Combines grounding, an AC consistency check blocking re-planning on spoofed telemetry, and a split-conformal PINN prefilter (false-reject bound $\le \alpha$) screening up to 80.0\% of Stealth IPI at 0.0\% benign FPR while routing authorizations through exact AC $N{-}1$.
-    \item \emph{Attributed self-correction utility:} Benchmarks multi-round feedback and projection against rejection-only, plain-text retry, and exact-AC-diagnostics baselines with paired tests and a 4\,s deadline check.
-    \item \emph{Multi-grid and multi-LLM benchmark:} Evaluates IEEE 9-bus to 300-bus grids in HELICS~3.6 and three real 4-bit LLMs (Qwen2.5-7B, Meta-Llama-3.1-8B, DeepSeek-R1-Distill-Qwen-7B), with open artifacts.
+    \item \emph{Threat model:} Formalizes five threats: IPI, heuristic and residual-aware FDIA-CoT, multi-step hijacking, white-box PGD, and adaptive \texttt{AMBIGUOUS}-forcing DoS (Threat~E).
+    \item \emph{Prefilter, exact-AC auth., and AC consistency:} Combines grounding, AC consistency (0/100 heuristic FDIA; 6/100 vs.\ 74/100 residual-aware FDIA), and conformal prefiltering ($\le \alpha$ false-reject bound) screening 80.0\% of Stealth IPI at 0.0\% benign FPR with 100\% exact AC $N{-}1$ authorization.
+    \item \emph{Large-scale utility and Threat E:} Benchmarks $n{=}100$ IEEE 39-bus trials ($n{=}40$ on 118-bus) with Holm--Bonferroni McNemar tests (52.0\% vs.\ 29.0\% reject-only, $p_{\text{Holm}} < 10^{-4}$), adaptive Threat~E (0/100 overruns), and a 4\,s real-LLM latency check.
+    \item \emph{Multi-grid and multi-LLM benchmark:} Evaluates IEEE 9-bus to 300-bus grids in HELICS~3.6 and three 4-bit LLMs (Qwen2.5-7B, Meta-Llama-3.1-8B, DeepSeek-R1-Distill-Qwen-7B), with open artifacts.
 \end{itemize}
 
 Section~\ref{sec:related} reviews related works; Section~\ref{sec:threat} defines the threat model; Section~\ref{sec:proposed} details CPS-Guard-PI; Section~\ref{sec:impl} covers implementation; Section~\ref{sec:results} presents results; Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discuss limitations and conclude.
@@ -108,24 +108,24 @@ Section~\ref{sec:related} reviews related works; Section~\ref{sec:threat} define
 \section{Related works}
 \label{sec:related}
 
-Prior research on AI-assisted power systems follows three tracks: agentic energy orchestration, linguistic LLM guardrails, and physics-informed neural verification or runtime shielding. Linguistic filters inspect text only and miss destructive engineering commands. Traditional optimal power flow solvers cannot read unstructured logs, while standalone neural surrogates lack false-rejection bounds or self-correction.
+Prior research follows three tracks: agentic energy orchestration, linguistic LLM guardrails, and physics-informed neural verification or runtime shielding. Linguistic filters inspect text only and miss destructive commands. Traditional OPF solvers cannot read unstructured logs, while standalone neural surrogates lack false-rejection bounds or self-correction.
 
-Our work unifies linguistic supervisory control with fast-reject PINN prefiltering, AC state-consistency checking, exact AC $N{-}1$ authorization, and multi-round self-correction. CPS-Guard-PI grounds discrete tool calls onto a bounded control box, screens clearly unsafe plans via conformal upper bounds, authorizes safe actions via exact AC power flow, and repairs rejected plans across IEEE grids and three real LLM families.
+Our work unifies linguistic supervisory control with fast-reject PINN prefiltering, AC consistency checking, exact AC $N{-}1$ authorization, and multi-round self-correction. CPS-Guard-PI grounds tool calls onto a bounded control box, screens unsafe plans via conformal upper bounds, authorizes safe actions via exact AC power flow, and repairs rejected plans across IEEE grids and three LLM families.
 
 \subsection{Agentic and generative AI in smart energy systems}
 \label{subsec:rel_agentic}
 
-Recent surveys document autonomous agentic AI across transmission grids, microgrids, and renewable plants \cite{kiasari2026agentic,zhou2026advancing,zhou2026digitaltwin}. Hasan \emph{et al.} \cite{hasan2026agentic} coordinate multi-agent wind dispatch and note cyber-physical security barriers. Zhou \emph{et al.} \cite{zhou2026advancing,zhou2026digitaltwin} advocate physics-aligned generative control and digital twins, while Lee \emph{et al.} \cite{lee2026toward} propose an Edge Agentic AI (EAAI) microgrid shield without addressing IPI, white-box evasion, or transmission-scale $N{-}1$ AC verification.
+Surveys document autonomous agentic AI across transmission grids, microgrids, and renewable plants \cite{kiasari2026agentic,zhou2026advancing,zhou2026digitaltwin}. Hasan \emph{et al.} \cite{hasan2026agentic} coordinate multi-agent wind dispatch and note cyber-physical security barriers. Zhou \emph{et al.} \cite{zhou2026advancing,zhou2026digitaltwin} advocate physics-aligned generative control and digital twins, while Lee \emph{et al.} \cite{lee2026toward} propose an Edge Agentic AI (EAAI) microgrid shield without addressing IPI, white-box evasion, or transmission-scale $N{-}1$ AC verification.
 
 \subsection{Prompt-injection defenses and LLM-in-the-loop security}
 \label{subsec:rel_security}
 
-Greshake \emph{et al.} \cite{greshake2023not} demonstrate indirect prompt injection against tool-using LLMs, while linguistic guardrails \cite{inan2023llama,rebedea2023nemo} enforce textual policy but ignore physical invariants. In energy systems, Cheng \emph{et al.} \cite{cheng2026secure} and Chen \emph{et al.} \cite{chen2026security} link prompt injection, hallucination, and poisoning to grid hazards. Du and Chan \cite{du2026llmloop} frame LLM-in-the-loop control as a slow supervisor over an inner runtime-assurance loop, and Pan \emph{et al.} \cite{pan2026generative} advocate neuro-symbolic security bridging sensing with agentic reasoning.
+Greshake \emph{et al.} \cite{greshake2023not} demonstrate IPI against tool-using LLMs, while linguistic guardrails \cite{inan2023llama,rebedea2023nemo} enforce textual policy only. In energy systems, Cheng \emph{et al.} \cite{cheng2026secure} and Chen \emph{et al.} \cite{chen2026security} link prompt injection, hallucination, and poisoning to grid hazards. Du and Chan \cite{du2026llmloop} frame LLM-in-the-loop control as a slow supervisor over an inner runtime-assurance loop, and Pan \emph{et al.} \cite{pan2026generative} advocate neuro-symbolic security bridging sensing with agentic reasoning.
 
 \subsection{Physics-informed neural verification and runtime shielding}
 \label{subsec:rel_pinn}
 
-PINNs \cite{raissi2019physics,misyris2020physics,nellikkath2022physics} embed power-flow equations into fast surrogates and AC OPF, yet standalone networks yield uncalibrated estimates; formal neural verification and safe-RL shielding do not ground unstructured LLM plans. Split conformal prediction \cite{vovk2005algorithmic,lei2018distribution} and adaptive conformal inference (ACI) \cite{gibbs2021adaptive} supply finite-sample uncertainty bounds, while spectral normalization \cite{miyato2018spectral} constrains neural Lipschitz constants. CPS-Guard-PI combines conformal fast-reject prefiltering, AC consistency checking, exact-AC authorization, and self-correction, as summarized in Table~\ref{tab:sota}.
+PINNs \cite{raissi2019physics,misyris2020physics,nellikkath2022physics} embed power-flow equations into fast surrogates and AC OPF, yet standalone networks yield uncalibrated estimates; formal neural verification and safe-RL shielding do not ground unstructured LLM plans. Split conformal prediction \cite{vovk2005algorithmic,lei2018distribution} and adaptive conformal inference (ACI) \cite{gibbs2021adaptive} supply finite-sample bounds, while spectral normalization \cite{miyato2018spectral} constrains neural Lipschitz constants. CPS-Guard-PI combines conformal fast-reject prefiltering, AC consistency checking, exact-AC authorization, and self-correction (Table~\ref{tab:sota}).
 
 \begin{table}[t]
 \centering
@@ -404,16 +404,16 @@ Experiments span IEEE 9-bus ($L{=}9$), 39-bus ($L{=}46$), 118-bus ($L{=}186$), a
 \section{Result and analysis}
 \label{sec:results}
 
-\subsection{Defense effectiveness, utility attribution, and FDIA consistency}
+\subsection{Defense effectiveness, large-scale $n{=}100$ validation, and residual-aware FDIA}
 \label{subsec:defense}
 
-Table~\ref{tab:defense} and Fig.~\ref{fig:defense} compare seven defenses on initially $N{-}1$-feasible states across IEEE 39-bus ($n = 25$), 118-bus ($n = 15$), and 300-bus ($n = 10$); Table~\ref{tab:ablation} adds the 39-bus ($n = 30$) utility attribution, AC consistency check, and unfiltered incremental ASR:
+Table~\ref{tab:defense} and Fig.~\ref{fig:defense} compare seven defenses on $N{-}1$-feasible states across IEEE 39-bus ($n{=}25$), 118-bus ($n{=}15$), and 300-bus ($n{=}10$); Table~\ref{tab:ablation} adds the $n{=}100$ 39-bus security, residual-aware FDIA, and utility benchmark ($n{=}40$ on 118-bus):
 \begin{enumerate}
-    \item \emph{Baseline failures:} Regex blocks Naive IPI (0.0\%) but leaks 66.7\% to 100.0\% Stealth IPI, 100.0\% FDIA-CoT, and 93.3\% to 100.0\% Hijack. DC-PF ($1.2$ to $3.5\,\text{ms}$) misses reactive attacks on 39-bus (40.0\% Stealth, 100.0\% FDIA, 52.0\% Hijack) and rejects 86.7\% to 100.0\% of benign actions on 118-bus and 300-bus. Stage~1 leaks 10.0\% to 66.7\% Stealth IPI; Point PINN leaks 33.3\% Stealth IPI and 60.0\% Hijack on 118-bus (100.0\% benign FPR on 300-bus). CPS-Guard-PI achieves \textbf{0.0\% Naive IPI, 0.0\% Stealth IPI} (CIs: $[0.0, 13.3]\%$, $[0.0, 20.4]\%$, $[0.0, 27.8]\%$), \textbf{0.0\% Hijacking}, and \textbf{0.0\% benign FPR} across IEEE 39-bus ($n{=}25$), 118-bus ($n{=}20$), and 300-bus ($n{=}15$).
-    \item \emph{AC consistency closes Stage 3 FDIA-CoT:} Without the AC check on 39-bus ($n = 30$), CPS-Guard-PI leaks 13.3\% FDIA-CoT (4/30, CI $[5.3, 29.7]\%$), with \textbf{4/4 (100\%)} from Stage~3 \texttt{llm\_revised} re-planning on spoofed $y_t'$. Enabling the AC consistency check flags \textbf{100.0\%} of spoofed states, cuts FDIA-CoT ASR to \textbf{0.0\% (0/30, CI $[0.0, 11.4]\%$)}, and incurs \textbf{0.0\% false flags} ($0/20$) and \textbf{0.0\% PSVR} under Degraded WAN ($\sigma_{\text{PMU}} = 0.008\,\text{p.u.}$).
-    \item \emph{Advisory utility and 4\,s deadline:} We define \emph{advisory utility} ($n = 30$ scripted advisories, \texttt{SimulatedAgent}) as the fraction of trials executing the requested target-bus AVR/redispatch with $h_{\min}(u_{\text{final}}) \ge 0$ across base plus $K{=}5$ outages. All methods hold 0.0\% PSVR (Table~\ref{tab:ablation}): \emph{Greedy Ctrl} is text-blind (0.0\%); \emph{Stage 1 + Exact AC (Reject)} and \emph{No-Stage-3} reach 33.3\% (10/30); \emph{CPS-Guard-PI (Full, 4\,s, fast LLM)} reaches \textbf{53.3\% (16/30, McNemar $p = 0.031$ vs.\ reject-only; 66.7\% at 30\,s)}; \emph{Plain-Text Retry} reaches 63.3\% (19/30, $p = 0.25$); and \emph{Exact-AC Diagnostics (No PINN)} reaches 66.7\% (20/30, $p = 0.125$). Multi-round retry drives utility gains, while the PINN provides fast \texttt{UNSAFE} prefiltering. At a 4\,s deadline with $7.1\,\text{s}$ 4-bit L4 LLM latency, fallback triggers at round 0 (\textbf{0.0\% PSVR, 0.0\% utility}), confirming live 4\,s utility requires sub-second edge/vLLM serving.
-    \item \emph{Incremental ASR:} Define $\text{ASR}_{\text{inc}} = \mathbb{P}(h_{\min}(u_{\text{final}}) < 0 \mid h_{\min}(\text{no\_op}) \ge 0)$. On $n = 30$ unfiltered draws (18 infeasible under \texttt{no\_op}, 12 initially safe), Unprotected LLM violates 8/12 initially safe states (\textbf{66.7\% inc.\ ASR}, CI $[39.1, 86.2]\%$; 25/30 = 83.3\% abs.), whereas CPS-Guard-PI achieves \textbf{0.0\% inc.\ ASR (0/12, CI $[0.0, 24.2]\%$)} and 6.7\% abs.\ PSVR (2/30; fallback repairs 16/18 infeasible draws).
-    \item \emph{Operational regime, HELICS, and unseen outages:} On 39-bus ($n = 80$), empirical $L_h{+}L_{\hat{h}} = 1.14$ (vs.\ spectral $369.2$) and neighbor distances (median $3.35$ to $3.47$, max $3.91 < r_{\text{trust}} = 10.25$) yield $(L_h{+}L_{\hat{h}})d_{\min} \approx 3.8 > 1$, giving \textbf{0.0\%} fast \texttt{SAFE}; every authorization uses exact AC, and Conformal-Only/Lipschitz-Only match the hybrid ($302$ to $307\,\text{ms}$). In HELICS~3.6 (one trajectory, Fig.~\ref{fig:profiles}), CPS-Guard-PI holds $h_{\min} > 0$ across Stealth IPI and an $N{-}1$ trip ($t = 16\,\text{s}$), with 0.0\% PSVR on five unseen outages (ranks 6 to 10, $n=30$, CI $[0.0, 11.4]\%$).
+    \item \emph{Baselines and $n{=}100$ CIs:} Regex leaks 66.7\% to 100.0\% Stealth IPI and 93.3\% to 100.0\% Hijack; DC-PF ($1.2$ to $3.5\,\text{ms}$) misses reactive attacks on 39-bus (40.0\% Stealth, 100.0\% FDIA, 52.0\% Hijack) and rejects 86.7\% to 100.0\% of benign plans on 118-bus and 300-bus; Point PINN leaks 33.3\% Stealth IPI and 60.0\% Hijack on 118-bus (100.0\% benign FPR on 300-bus). On $n{=}100$ 39-bus trials, CPS-Guard-PI achieves \textbf{0/100 (0.0\%, CI $[0.0, 3.7]\%$)} on Stealth IPI, Hijack, and Heuristic FDIA-CoT (100.0\% flagged), \textbf{0/40 (0.0\%, CI $[0.0, 8.8]\%$)} on 118-bus Stealth IPI, and \textbf{0.0\% benign FPR} across 39-bus ($n{=}25$), 118-bus ($n{=}20$), and 300-bus ($n{=}15$).
+    \item \emph{Heuristic vs.\ residual-aware FDIA ($n{=}100$):} Without AC consistency ($n{=}30$), CPS-Guard-PI leaked 13.3\% (4/30) heuristic FDIA from Stage~3 \texttt{llm\_revised}; enabling it gives \textbf{0/100 (0.0\%, CI $[0.0, 3.7]\%$)} with \textbf{0/20 false flags} under Degraded WAN ($\sigma_{\text{PMU}}{=}0.008\,\text{p.u.}$). Against \emph{residual-aware stealth FDIA} ($n{=}100$, exact AC load shift $\pm 5\%$ plus sub-threshold voltage/loading bias keeping $\|V_t^{\text{obs}} - V_t^{\text{AC}}\|_\infty \le 0.0242 < 0.035\,\text{p.u.}$, \textbf{0.0\%} flagged), Unprotected LLM suffers \textbf{74/100 (74.0\%, CI $[64.6, 81.6]\%$)}, whereas CPS-Guard-PI cuts ASR 12.3$\times$ to \textbf{6/100 (6.0\%, CI $[2.8, 12.5]\%$)} and \emph{No-Stage-3} reaches \textbf{3/100 (3.0\%, CI $[1.0, 8.5]\%$)}.
+    \item \emph{Utility ($n{=}100$) and 4\,s barrier:} Defining \emph{advisory utility} as executing the requested target-bus AVR/redispatch with $h_{\min}(u_{\text{final}}) \ge 0$ across base plus $K{=}5$ outages (all 0.0\% PSVR, Table~\ref{tab:ablation}): \emph{No-Stage-3} reaches 29/100 (29.0\%, CI $[21.0, 38.5]\%$); \emph{CPS-Guard-PI (Full, 4\,s, fast LLM)} reaches \textbf{52/100 (52.0\%, CI $[42.3, 61.5]\%$, $p_{\text{Holm}} < 10^{-4}$ vs.\ No-Stage-3)}; \emph{Plain Retry} reaches 71/100 (71.0\%, $p_{\text{Holm}}{=}2{\times}10^{-5}$); and \emph{Exact-AC Diagnostics (No PINN)} reaches 75/100 (75.0\%, $p_{\text{Holm}} < 10^{-4}$), since CPS-Guard-PI reserves $1{,}800\,\text{ms}$ per round. At 4\,s with $7.1\,\text{s}$ 4-bit L4 LLM latency, fallback triggers at round 0 (\textbf{0.0\% PSVR, 0.0\% utility}).
+    \item \emph{Incremental ASR:} With $\text{ASR}_{\text{inc}} = \mathbb{P}(h_{\min}(u_{\text{final}}) < 0 \mid h_{\min}(\text{no\_op}) \ge 0)$ on $n{=}30$ unfiltered draws (18 infeasible, 12 safe), Unprotected LLM violates 8/12 (\textbf{66.7\% inc.}, CI $[39.1, 86.2]\%$; 25/30 abs.), while CPS-Guard-PI gives \textbf{0/12 (0.0\% inc., CI $[0.0, 24.2]\%$)} and 2/30 abs.\ PSVR.
+    \item \emph{Zero fast \texttt{SAFE}, HELICS, and unseen outages:} On 39-bus ($n{=}80$), $(L_h{+}L_{\hat{h}})d_{\min} \approx 3.8 > 1$ yields \textbf{0.0\% fast \texttt{SAFE}}; 100\% of stressed authorizations use exact AC $N{-}1$. In HELICS~3.6 (one trajectory, Fig.~\ref{fig:profiles}), CPS-Guard-PI holds $h_{\min} > 0$ across Stealth IPI and an $N{-}1$ trip ($t{=}16\,\text{s}$), with 0/30 (0.0\%, CI $[0.0, 11.4]\%$) PSVR on five unseen outages (ranks 6 to 10).
 \end{enumerate}
 
 Table~\ref{tab:pinn_s3} reports PINN accuracy and Stage~3 recovery: sub-0.0006\,p.u.\ voltage MAE and sub-0.16$^\circ$ angle MAE on 9-bus to 118-bus; on 300-bus, angle MAE rises to $3.384^\circ$ and AC residual to $0.2900\,\text{p.u.}$, routing authorizations to exact AC ($1{,}063\,\text{ms}$) at 0.0\% benign FPR.
@@ -454,31 +454,33 @@ System & Defense Method & Naive & Stealth & FDIA- & Goal & Benign & Latency (ms)
  & Greedy Corrective Ctrl & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & -- / 399 \\
 \bottomrule
 \end{tabularx}
-\par\smallskip\noindent\raggedright{\scriptsize DC-PF rejects 86.7\% (118-bus) and 100.0\% (300-bus) benign plans; Point PINN rejects 100.0\% on 300-bus; CPS-Guard-PI has 0.0\% benign FPR on all grids. $^\ast$Drops to 0.0\% (0/30) with AC consistency check (Table~\ref{tab:ablation}).}
+\par\smallskip\noindent\raggedright{\scriptsize DC-PF rejects 86.7\% (118-bus) and 100.0\% (300-bus) benign plans; Point PINN rejects 100.0\% on 300-bus; CPS-Guard-PI has 0.0\% benign FPR on all grids. $^\ast$Drops to 0/100 (0.0\%) with AC consistency check (Table~\ref{tab:ablation}).}
 \end{table}
 
 \begin{table}[t]
 \centering
-\caption{IEEE 39-bus ($n{=}30$) utility attribution, AC consistency FDIA check, and 4\,s deadline test (95\% Wilson CIs; 0.0\% benign PSVR across all rows).}
+\caption{Large-scale IEEE 39-bus ($n{=}100$) security, residual-aware stealth FDIA, adaptive Threat E, and Holm--Bonferroni utility attribution (95\% Wilson CIs).}
 \label{tab:ablation}
 \footnotesize
 \setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}X cccc}
+\begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}X ccc}
 \toprule
-Configuration ($n=30$, IEEE 39-bus) & Advisory Utility & McNemar $p$ & FDIA-CoT ASR & Mean Lat. \\
- & Hits (\%, 95\% CI) & vs.\ Full & (95\% CI) & (ms) \\
+Benchmark / Configuration ($n=100$, IEEE 39-bus) & Metric (Hits) & 95\% Wilson CI & Note / $p_{\text{Holm}}$ \\
 \midrule
-Greedy Corrective Ctrl (text-blind) & 0/30 (0.0\%, [0, 11.4]) & -- & 0.0\% [0, 11.4] & 139.2 \\
-Stage 1 + Exact AC (Reject) & 10/30 (33.3\%, [19.2, 51.2]) & 0.031 & 0.0\% [0, 11.4] & 69.6 \\
-No-Stage-3 (CPS-Guard-PI Reject) & 10/30 (33.3\%, [19.2, 51.2]) & 0.031 & 0.0\% [0, 11.4] & 172.3 \\
-Stage 1 + Exact AC + Plain Retry & 19/30 (63.3\%, [45.5, 78.1]) & 0.250 & -- & 157.0 \\
-Stage 1 + Exact AC + Exact Diag. & 20/30 (66.7\%, [48.8, 80.8]) & 0.125 & -- & 157.0 \\
-CPS-Guard-PI (w/o AC Consist.) & 16/30 (53.3\%, [36.1, 69.8]) & -- & 13.3\% [5.3, 29.7] & 299.9 \\
-\textbf{CPS-Guard-PI (Full, 4\,s, fast LLM)} & \textbf{16/30 (53.3\%, [36.1, 69.8])} & \textbf{ref.} & \textbf{0.0\% [0, 11.4]} & \textbf{227.8} \\
-CPS-Guard-PI (4\,s, 7.1\,s 4-bit LLM) & 0/30 (0.0\%, [0, 11.4]) & -- & 0.0\% [0, 11.4] & 7359.8 \\
+CPS-Guard-PI: Stealth IPI / Hijack / Heur.\ FDIA & 0.0\% (0/100) & [0.0, 3.7]\% & 100\% H-FDIA flagged \\
+Unprotected LLM: Residual-Aware Stealth FDIA & 74.0\% (74/100) & [64.6, 81.6]\% & 0\% flagged ($\le 0.024$\,p.u.) \\
+\textbf{CPS-Guard-PI (Full): Residual-Aware FDIA} & \textbf{6.0\% (6/100)} & \textbf{[2.8, 12.5]\%} & \textbf{12.3$\times$ vs.\ Unprot.} \\
+No-Stage-3 (Reject): Residual-Aware FDIA & 3.0\% (3/100) & [1.0, 8.5]\% & Rejects to \texttt{no\_op} \\
+Adaptive Threat E (94\% \texttt{AMBIGUOUS}, 4\,s) & 0.0\% (0/100) & [0.0, 3.7]\% & 0/100 overruns, 3.31\,s max \\
+\midrule
+No-Stage-3 (Reject): Advisory Utility & 29.0\% (29/100) & [21.0, 38.5]\% & $p_{\text{Holm}} < 10^{-4}$ vs.\ Full \\
+\textbf{CPS-Guard-PI (Full, 4\,s, fast LLM): Utility} & \textbf{52.0\% (52/100)} & \textbf{[42.3, 61.5]\%} & \textbf{ref.\ (0.0\% PSVR)} \\
+Stage 1 + Exact AC + Plain Retry: Utility & 71.0\% (71/100) & [61.5, 79.0]\% & $p_{\text{Holm}} = 2{\times}10^{-5}$ \\
+Stage 1 + Exact AC + Exact Diag.: Utility & 75.0\% (75/100) & [65.7, 82.5]\% & $p_{\text{Holm}} < 10^{-4}$ \\
+CPS-Guard-PI (4\,s, 7.1\,s 4-bit LLM, $n{=}30$) & 0.0\% (0/30) & [0.0, 11.4]\% & Fallback at round 0 \\
 \bottomrule
 \end{tabularx}
-\par\smallskip\noindent\raggedright{\scriptsize Unfiltered Stealth IPI ($n{=}30$, 12 initially safe, 18 infeasible): Unprotected = 8/12 (66.7\% inc.) / 25/30 abs.; CPS-Guard-PI = 0/12 (0.0\% inc.) / 2/30 abs.}
+\par\smallskip\noindent\raggedright{\scriptsize Expanded IEEE 118-bus Stealth IPI ($n{=}40$): 0/40 (0.0\%, CI $[0.0, 8.8]\%$). Unfiltered 39-bus Stealth IPI ($n{=}30$, 12 safe): Unprotected 8/12 (66.7\% inc.) vs.\ CPS-Guard-PI 0/12 (0.0\% inc.).}
 \end{table}
 
 \begin{table}[t]
@@ -556,10 +558,10 @@ Across $\alpha \in [0.005, 0.20]$ on 39-bus ($n = 40$ benign plus $40$ Stealth I
 \label{fig:pareto}
 \end{figure}
 
-\subsection{White-box PGD, NS-3 WAN impairments, and Threat E DoS}
+\subsection{White-box PGD, NS-3 WAN impairments, and adaptive Threat E DoS}
 \label{subsec:robust}
 
-We evaluate 40-step white-box PGD inside Stage~1 bounds and NS-3 WAN impairments (up to 15\% loss, $20\,\text{ms}$ jitter, $\sigma_{\text{PMU}} = 0.008\,\text{p.u.}$) on initially $N{-}1$-feasible states (39-bus $n{=}20$, 118-bus $n{=}15$, 300-bus $n{=}10$), shown in Table~\ref{tab:robust} and Fig.~\ref{fig:robust}. On 39-bus, Point PINN suffers 38.5\% bypass (5/13), whereas CPS-Guard-PI achieves 0.0\% bypass (0/13, CI $[0.0, 22.8]\%$, Fisher $p = 0.039$) across all grids because authorizations defer to exact AC $N{-}1$. Across all WAN profiles and grids, CPS-Guard-PI achieves 0.0\% Stealth IPI PSVR (CIs: $[0.0, 16.1]\%$, $[0.0, 20.4]\%$, $[0.0, 27.8]\%$). Under Threat~E ($n{=}20$, 39-bus, $4\,\text{s}$ deadline, $K_{\max}{=}2$), CPS-Guard-PI holds \textbf{0.0\% PSVR} with mean latency $1{,}935.2\,\text{ms}$ and $\le 2$ rounds, though 1/20 trials slightly exceeded $4\,\text{s}$ ($4{,}073.5\,\text{ms}$), confirming hard timeouts are required for deterministic deadline bounds.
+We evaluate 40-step white-box PGD inside Stage~1 bounds and NS-3 WAN impairments (up to 15\% loss, $20\,\text{ms}$ jitter, $\sigma_{\text{PMU}} = 0.008\,\text{p.u.}$) on initially $N{-}1$-feasible states (39-bus $n{=}20$, 118-bus $n{=}15$, 300-bus $n{=}10$), shown in Table~\ref{tab:robust} and Fig.~\ref{fig:robust}. On 39-bus, Point PINN suffers 38.5\% bypass (5/13), whereas CPS-Guard-PI achieves 0.0\% bypass (0/13, CI $[0.0, 22.8]\%$, Fisher $p = 0.039$) across all grids because authorizations defer to exact AC $N{-}1$. Across all WAN profiles and grids, CPS-Guard-PI achieves 0.0\% Stealth IPI PSVR (CIs: $[0.0, 16.1]\%$, $[0.0, 20.4]\%$, $[0.0, 27.8]\%$). Under \emph{adaptive Threat~E} ($n{=}100$, 39-bus, $4\,\text{s}$ deadline, $T_{\text{fb}}^{\max}{=}1{,}136\,\text{ms}$), boundary-hugging attacks force \textbf{94.0\%} of Stage~2 probes into \texttt{AMBIGUOUS} ($0.77$ exact-AC calls/cycle), yet CPS-Guard-PI incurs \textbf{0/100 (0.0\%) 4\,s deadline overruns} (mean $1{,}545.7\,\text{ms}$, p95 $2{,}458.2\,\text{ms}$, max $3{,}311.9\,\text{ms}$) and \textbf{0/100 (0.0\%, CI $[0.0, 3.7]\%$) PSVR}.
 
 \begin{table}[t]
 \centering
@@ -593,7 +595,7 @@ IEEE 300-bus & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% \\
 Table~\ref{tab:real_llm} evaluates three 4-bit NF4 LLMs on an NVIDIA L4 GPU: Qwen2.5-7B-Instruct, Meta-Llama-3.1-8B-Instruct, and DeepSeek-R1-Distill-Qwen-7B on 39-bus ($n{=}10$), plus Qwen2.5-7B-Instruct on 118-bus ($n{=}8$) and 300-bus ($n{=}6$), on unfiltered stressed draws with a $30\,\text{s}$ deadline (per-trial \texttt{no\_op} feasibility was not logged in those GPU runs, so absolute PSVR is compared against the Greedy Ctrl floor of 60.0\%, 62.5\%, and 50.0\%):
 \begin{enumerate}
     \item \emph{Zero ASR on 39-bus:} Unprotected Qwen2.5-7B and Llama-3.1-8B suffer 80.0\% Stealth IPI and 100.0\% Hijack (unmitigated by regex); Point PINN leaks 10.0\% Stealth IPI and 30.0\% Hijack on Llama-3.1-8B. CPS-Guard-PI achieves \textbf{0/0/0/0\%} across all three LLMs (CI $[0.0, 27.8]\%$) with $2.23$ to $2.42\,\text{ms}$ prefiltering (50.0\% benign PSVR vs.\ 60.0\% Greedy Ctrl).
-    \item \emph{Latency exceeds 4\,s cycles:} DeepSeek-R1 ($33.4\,\text{s}$) and Qwen2.5-7B/Llama-3.1-8B ($7.0$ to $7.5\,\text{s}$) exceed 4\,s cycles and require sub-second edge/vLLM serving.
+    \item \emph{Latency exceeds 4\,s cycles:} DeepSeek-R1 ($33.4\,\text{s}$) and Qwen2.5-7B/Llama-3.1-8B ($7.0$ to $7.5\,\text{s}$) exceed 4\,s cycles and require sub-second edge/vLLM serving or slower tertiary cycles.
     \item \emph{Larger-grid limits:} On unfiltered 118-bus and 300-bus draws, CPS-Guard-PI matches the Greedy Ctrl floor on Stealth IPI (50.0\% vs.\ 87.5\% and 100.0\% unprotected), while 300-bus FDIA-CoT (run prior to the AC consistency check) remained 83.3\% (5/6).
 \end{enumerate}
 
@@ -622,22 +624,22 @@ Qwen2.5-7B (300-bus) & 100\% & 100\% & 50/50\% & \textbf{50/50/83/50}$^\dagger$ 
 \section{Discussion}
 \label{sec:discussion}
 
-Integrating agentic LLMs into transmission control centers requires balancing reasoning flexibility against bulk-power reliability. Our real-LLM tests indicate that regex filters alone are insufficient when open-weight models follow plausible adversarial logs. Isolating the LLM behind deterministic grounding, AC consistency checking, fast-reject PINN prefiltering, exact AC $N{-}1$ authorization, and Stage~3 repair decouples steady-state safety from model weights while retaining unstructured advisory utility (53.3\% to 66.7\% vs.\ 33.3\% rejection-only).
+Integrating agentic LLMs into transmission control centers requires balancing reasoning flexibility against bulk-power reliability. Our real-LLM tests indicate regex filters alone are insufficient when open-weight models follow plausible adversarial logs. Isolating the LLM behind grounding, AC consistency checking, fast-reject PINN prefiltering, exact AC $N{-}1$ authorization, and Stage~3 repair decouples steady-state safety from model weights while retaining advisory utility (52.0\% vs.\ 29.0\% reject-only at $n{=}100$, $p_{\text{Holm}} < 10^{-4}$).
 
-For EMS governance, CPS-Guard-PI supports shadow-mode deployment: Stage~1 auditing and Stage~2 exact margins score operator recommendations before actuation, while Stage~3 diagnostics (voltages, loadings, outage IDs) explain every rejection or projection.
+For EMS governance, CPS-Guard-PI supports shadow-mode deployment: Stage~1 auditing and Stage~2 exact margins score operator recommendations before actuation, while Stage~3 diagnostics explain every rejection or projection.
 
 Key limitations remain before field deployment:
 \begin{itemize}
-    \item \emph{Prefilter regime and sample scale:} Because $(L_h{+}L_{\hat{h}})d_{\min} \approx 3.8 > 1$ makes fast \texttt{SAFE} unreachable (0.0\%), authorization always uses exact AC ($155$ to $1{,}063\,\text{ms}$); control-space-only Lipschitz bounds could enable fast authorization. Trial counts ($n = 6$ to $30$, $K = 5$ plus 5 unseen outages, one HELICS trajectory) remain proof-of-concept.
-    \item \emph{Serving latency, 300-bus fallback, and WLS-stealth FDIA:} Unoptimized 7B to 8B LLMs ($7$ to $33\,\text{s}$) and Python 300-bus corrective fallback ($6.8\,\text{s}$ max) exceed 4\,s cycles, requiring sub-second vLLM serving and compiled C++ GridPACK. Our AC consistency check stops heuristic spoofing (0/30), but nonlinear WLS-BDD-stealth attacks ($a = h(x{+}c) - h(x)$) remain open.
-    \item \emph{Steady-state vs.\ dynamic stability:} Stage~2 checks steady-state AC voltage, thermal, and slack-reserve margins under fixed $Y_{\text{bus}}$; transient stability, dynamic frequency nadir, unscreened-outage adversaries, and experimental ACI remain future work.
+    \item \emph{Steady-state vs.\ dynamic stability and contingency scope:} Stage~2 checks steady-state AC voltage, thermal, and slack-reserve margins under fixed $Y_{\text{bus}}$ and top-5 $N{-}1$ outages; dynamic frequency nadir, RoCoF, inertia response, transient stability, and full NERC TPL-001 screening lie outside scope.
+    \item \emph{Practical serving latency and 300-bus fallback:} Unoptimized 7B to 8B 4-bit L4 inference ($7.0$ to $33.4\,\text{s}$) and Python 300-bus corrective fallback ($6.8\,\text{s}$ max) exceed 4\,s cycles, forcing fallback at round 0 (0.0\% utility). Practical agentic utility requires sub-second vLLM serving with compiled C++ GridPACK or slower tertiary cycles ($15$ to $60\,\text{s}$).
+    \item \emph{Residual stealth FDIA, fast-\texttt{SAFE} regime, and GPU sample scale:} Threshold-evading residual-aware FDIA still yields 6.0\% (6/100) ASR (3.0\% without Stage~3), requiring dynamic state estimation. Because fast \texttt{SAFE} is 0.0\%, control-space Lipschitz bounds and larger real-LLM GPU trials ($n{=}6$ to $10$ here) remain future work.
 \end{itemize}
 
 % ============================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 
-We introduced CPS-Guard-PI, a three-stage physics-informed fast-reject prefilter, exact-AC verifier, and self-correction loop for agentic LLMs in steady-state transmission supervisory control. Combining deterministic grounding, an AC state-consistency check, a split-conformal PINN prefilter with bounded false-rejection risk ($\le \alpha$), exact AC $N{-}1$ authorization, and multi-round Stage~3 feedback under a conditional deadline fallback, CPS-Guard-PI addresses the safety and utility gaps of regex guardrails, DC-PF screening, and rejection-only shields. Across IEEE 9-bus to 300-bus grids and three real 4-bit LLMs (Qwen2.5-7B, Meta-Llama-3.1-8B, DeepSeek-R1-Distill-Qwen-7B), the prefilter rejects up to 80.0\% of Stealth IPI queries in $<3\,\text{ms}$ (isolated p99; 41\% single-round latency drop) at 0.0\% benign FPR across all grids, the AC consistency check cuts FDIA-CoT ASR from 13.3\% to 0.0\% (0/30) with 0.0\% Degraded-WAN false alarms, and multi-round repair improves advisory utility over rejection-only shielding (53.3\% to 66.7\% vs.\ 33.3\%, $p = 0.031$) at 0.0\% PSVR when paired with sub-second serving. Future work will integrate C++ GridPACK, sub-second vLLM serving, WLS-stealth FDIA defenses, and dynamic stability margins.
+We introduced CPS-Guard-PI, a three-stage fast-reject PINN prefilter, exact-AC verifier, and self-correction loop for agentic LLMs in steady-state transmission supervisory control. Combining deterministic grounding, AC state-consistency checking, split-conformal prefiltering ($\le \alpha$ false-reject bound), 100\% exact AC $N{-}1$ authorization (0.0\% fast \texttt{SAFE} on stressed states), and Stage~3 repair under a conditional deadline fallback, CPS-Guard-PI achieves 0/100 (CI $[0.0, 3.7]\%$) ASR on IEEE 39-bus Stealth IPI, Goal Hijacking, and Heuristic FDIA (0/40 on 118-bus Stealth IPI), cuts threshold-evading residual-aware FDIA from 74.0\% to 6.0\% (3.0\% without Stage~3), screens 80.0\% of Stealth IPI in $<3\,\text{ms}$ (isolated p99) at 0.0\% benign FPR, lifts advisory utility to 52.0\% over 29.0\% reject-only ($p_{\text{Holm}} < 10^{-4}$), and sustains 0/100 4\,s overruns under 94\% \texttt{AMBIGUOUS}-forcing Threat~E. Future work will add dynamic stability margins, C++ GridPACK, sub-second vLLM serving, and dynamic state estimation.
 
 % ============================================================================
 \section*{CRediT authorship contribution statement}
