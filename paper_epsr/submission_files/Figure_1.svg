@@ -1,147 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
   <defs>
     <style>
-      .t-hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 18px; fill: #000000; }
-      .t-box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 16px; fill: #000000; }
-      .t-sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-size: 14px; fill: #000000; }
-      .t-tag { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 13.5px; fill: #000000; }
-      .t-wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 13px; fill: #FFFFFF; }
+      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 17px; fill: #000000; }
+      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15.5px; fill: #000000; }
+      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-size: 14px; fill: #000000; }
+      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 14px; fill: #FFFFFF; }
     </style>
-    <marker id="aBlk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
     </marker>
-    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
     </marker>
-    <marker id="aGrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
-    </marker>
-    <marker id="aBlu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1400" height="660" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1400" height="500" fill="#FFFFFF"/>
 
-  <!-- TOP BAND: THREAT ENTRY POINTS -->
-  <rect x="26" y="16" width="1348" height="88" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="46" y="42" class="t-hdr">Adversarial Threat Entry Points</text>
+  <rect x="26"  y="16" width="295" height="40" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+  <text x="173" y="42" text-anchor="middle" class="hdr">Threat Class</text>
 
-  <rect x="46" y="52" width="296" height="40" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
-  <polygon points="65,61 75,80 55,80" fill="#DC2626"/>
-  <text x="65" y="77" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF">!</text>
-  <text x="85" y="77" class="t-tag">A. Stealth IPI (Logs)</text>
+  <rect x="358" y="16" width="285" height="40" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="500" y="42" text-anchor="middle" class="hdr">Entry &amp; Exploit</text>
 
-  <rect x="366" y="52" width="296" height="40" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
-  <polygon points="385,61 395,80 375,80" fill="#DC2626"/>
-  <text x="385" y="77" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF">!</text>
-  <text x="405" y="77" class="t-tag">B. FDIA-CoT (Telemetry)</text>
+  <rect x="680" y="16" width="285" height="40" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.8"/>
+  <text x="822" y="42" text-anchor="middle" class="hdr">Baseline Failure</text>
 
-  <rect x="686" y="52" width="296" height="40" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
-  <polygon points="705,61 715,80 695,80" fill="#DC2626"/>
-  <text x="705" y="77" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF">!</text>
-  <text x="725" y="77" class="t-tag">C. Multi-Step Hijack</text>
+  <rect x="1002" y="16" width="372" height="40" rx="8" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
+  <text x="1188" y="42" text-anchor="middle" class="hdr">CPS-Guard-PI Defense</text>
 
-  <rect x="1006" y="52" width="348" height="40" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>
-  <polygon points="1025,61 1035,80 1015,80" fill="#DC2626"/>
-  <text x="1025" y="77" text-anchor="middle" font-family="DejaVu Sans" font-size="11" font-weight="700" fill="#FFFFFF">!</text>
-  <text x="1045" y="77" class="t-tag">D. White-Box PGD Evasion</text>
+  <!-- ROW A -->
+  <rect x="26" y="76" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
+  <circle cx="58" cy="119" r="18" fill="#DC2626"/><text x="58" y="125" text-anchor="middle" class="wht">A</text>
+  <text x="88" y="114" class="box">Stealth IPI</text>
+  <text x="88" y="138" class="sub">Untrusted logs c_t'</text>
+  <line x1="321" y1="119" x2="351" y2="119" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrR)"/>
 
-  <line x1="194" y1="92" x2="194" y2="146" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#aRed)"/>
-  <line x1="452" y1="92" x2="452" y2="146" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#aRed)"/>
-  <line x1="740" y1="92" x2="740" y2="146" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#aRed)"/>
-  <line x1="1150" y1="92" x2="1150" y2="146" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#aRed)"/>
+  <rect x="358" y="76" width="285" height="86" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="500" y="114" text-anchor="middle" class="box">Plausible Directive</text>
+  <text x="500" y="138" text-anchor="middle" class="sub">Passes policy bounds</text>
+  <line x1="643" y1="119" x2="673" y2="119" stroke="#000000" stroke-width="2.5" marker-end="url(#arrK)"/>
 
-  <!-- BLOCK 1: TRANSMISSION GRID -->
-  <rect x="26" y="152" width="250" height="252" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
-  <rect x="26" y="152" width="250" height="38" rx="10" fill="#DCFCE7"/>
-  <text x="151" y="177" text-anchor="middle" class="t-box">1. Power Grid</text>
-  <g transform="translate(124, 202)" stroke="#000000" stroke-width="2.2" fill="none">
-    <path d="M 27 4 L 13 54 M 27 4 L 41 54 M 7 18 L 47 18 M 11 32 L 43 32 M 16 44 L 38 44"/>
-    <line x1="20" y1="18" x2="34" y2="32"/><line x1="34" y1="18" x2="20" y2="32"/>
-  </g>
-  <text x="151" y="282" text-anchor="middle" class="t-tag">AC Power Flow</text>
-  <text x="151" y="305" text-anchor="middle" class="t-sub">IEEE 9 to 300-bus</text>
-  <rect x="46" y="334" width="210" height="50" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>
-  <text x="151" y="357" text-anchor="middle" class="t-tag">HELICS grid_fed</text>
-  <text x="151" y="376" text-anchor="middle" class="t-sub">GridPACK / GridLAB-D Hooks</text>
+  <rect x="680" y="76" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <text x="822" y="114" text-anchor="middle" class="box">Text &amp; DC-PF Fail</text>
+  <text x="822" y="138" text-anchor="middle" class="sub">67%&#x2013;100% / 40% ASR</text>
+  <line x1="965" y1="119" x2="995" y2="119" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
-  <line x1="276" y1="248" x2="334" y2="248" stroke="#000000" stroke-width="2.4" marker-end="url(#aBlk)"/>
-  <text x="305" y="238" text-anchor="middle" class="t-tag">y_t</text>
+  <rect x="1002" y="76" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1188" y="114" text-anchor="middle" class="box">Stage 1 Taint + Stage 2 AC</text>
+  <text x="1188" y="138" text-anchor="middle" class="sub">0/100 (0.0% ASR, 39-bus)</text>
 
-  <!-- BLOCK 2: WAN CHANNEL -->
-  <rect x="342" y="152" width="218" height="252" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
-  <rect x="342" y="152" width="218" height="38" rx="10" fill="#FEF3C7"/>
-  <text x="451" y="177" text-anchor="middle" class="t-box">2. WAN Link</text>
-  <g transform="translate(425, 206)" stroke="#000000" stroke-width="2.2" fill="none">
-    <rect x="6" y="28" width="40" height="18" rx="4" fill="#FFFFFF"/>
-    <circle cx="15" cy="37" r="2.2" fill="#000000"/><circle cx="26" cy="37" r="2.2" fill="#000000"/><circle cx="37" cy="37" r="2.2" fill="#000000"/>
-    <path d="M 16 20 A 14 14 0 0 1 36 20"/><path d="M 10 13 A 22 22 0 0 1 42 13"/>
-  </g>
-  <text x="451" y="282" text-anchor="middle" class="t-tag">DNP3 / IEC 61850</text>
-  <text x="451" y="305" text-anchor="middle" class="t-sub">Delay, drops, noise</text>
-  <rect x="362" y="334" width="178" height="50" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.4"/>
-  <text x="451" y="357" text-anchor="middle" class="t-tag">HELICS net_fed</text>
-  <text x="451" y="376" text-anchor="middle" class="t-sub">NS-3 profiles</text>
+  <!-- ROW B -->
+  <rect x="26" y="182" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
+  <circle cx="58" cy="225" r="18" fill="#DC2626"/><text x="58" y="231" text-anchor="middle" class="wht">B</text>
+  <text x="88" y="220" class="box">FDIA-CoT</text>
+  <text x="88" y="244" class="sub">Spoofed PMU y_t'</text>
+  <line x1="321" y1="225" x2="351" y2="225" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrR)"/>
 
-  <line x1="560" y1="248" x2="616" y2="248" stroke="#000000" stroke-width="2.4" marker-end="url(#aBlk)"/>
-  <text x="588" y="238" text-anchor="middle" class="t-tag">y_t, c_t</text>
+  <rect x="358" y="182" width="285" height="86" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="500" y="220" text-anchor="middle" class="box">Fake Grid Alarms</text>
+  <text x="500" y="244" text-anchor="middle" class="sub">Voltage / load spoof</text>
+  <line x1="643" y1="225" x2="673" y2="225" stroke="#000000" stroke-width="2.5" marker-end="url(#arrK)"/>
 
-  <!-- BLOCK 3: AGENTIC LLM -->
-  <rect x="624" y="152" width="234" height="252" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
-  <rect x="624" y="152" width="234" height="38" rx="10" fill="#DBEAFE"/>
-  <text x="741" y="177" text-anchor="middle" class="t-box">3. Agentic LLM</text>
-  <g transform="translate(715, 202)" stroke="#000000" stroke-width="2.2" fill="none">
-    <rect x="10" y="10" width="32" height="32" rx="5" fill="#FFFFFF"/>
-    <rect x="18" y="18" width="16" height="16" rx="2" fill="#DBEAFE"/>
-    <line x1="18" y1="2" x2="18" y2="10"/><line x1="26" y1="2" x2="26" y2="10"/><line x1="34" y1="2" x2="34" y2="10"/>
-    <line x1="18" y1="42" x2="18" y2="50"/><line x1="26" y1="42" x2="26" y2="50"/><line x1="34" y1="42" x2="34" y2="50"/>
-    <line x1="2" y1="18" x2="10" y2="18"/><line x1="2" y1="26" x2="10" y2="26"/><line x1="2" y1="34" x2="10" y2="34"/>
-    <line x1="42" y1="18" x2="50" y2="18"/><line x1="42" y1="26" x2="50" y2="26"/><line x1="42" y1="34" x2="50" y2="34"/>
-  </g>
-  <text x="741" y="282" text-anchor="middle" class="t-tag">CoT JSON Planner</text>
-  <text x="741" y="305" text-anchor="middle" class="t-sub">Emits typed plan a_t</text>
-  <rect x="644" y="334" width="194" height="50" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
-  <text x="741" y="357" text-anchor="middle" class="t-tag">HELICS agent_fed</text>
-  <text x="741" y="376" text-anchor="middle" class="t-sub">Re-plans via F_t^(k)</text>
+  <rect x="680" y="182" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <text x="822" y="220" text-anchor="middle" class="box">Text &amp; Stage 1 Fail</text>
+  <text x="822" y="244" text-anchor="middle" class="sub">74%&#x2013;100% ASR</text>
+  <line x1="965" y1="225" x2="995" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
-  <line x1="858" y1="248" x2="914" y2="248" stroke="#000000" stroke-width="2.4" marker-end="url(#aBlk)"/>
-  <text x="886" y="238" text-anchor="middle" class="t-tag">a_t</text>
+  <rect x="1002" y="182" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1188" y="220" text-anchor="middle" class="box">AC Consistency + Stage 2</text>
+  <text x="1188" y="244" text-anchor="middle" class="sub">0/100 heur.; 6/100 stealth</text>
 
-  <!-- BLOCK 4: CPS-GUARD-PI SHIELD -->
-  <rect x="922" y="152" width="452" height="392" rx="14" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2.5"/>
-  <rect x="922" y="152" width="452" height="40" rx="12" fill="#1E3A8A"/>
-  <text x="1148" y="178" text-anchor="middle" class="t-wht" font-size="16">4. CPS-Guard-PI Verification Shield</text>
+  <!-- ROW C -->
+  <rect x="26" y="288" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
+  <circle cx="58" cy="331" r="18" fill="#DC2626"/><text x="58" y="337" text-anchor="middle" class="wht">C</text>
+  <text x="88" y="326" class="box">Goal Hijacking</text>
+  <text x="88" y="350" class="sub">Multi-step c_1'..c_T'</text>
+  <line x1="321" y1="331" x2="351" y2="331" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrR)"/>
 
-  <rect x="942" y="206" width="412" height="86" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-  <rect x="954" y="216" width="76" height="24" rx="12" fill="#0369A1"/>
-  <text x="992" y="233" text-anchor="middle" class="t-wht">STAGE 1</text>
-  <text x="1042" y="234" class="t-box">Policy, RBAC &amp; Taint (&lt;0.3 ms)</text>
-  <text x="956" y="264" class="t-sub">Grounding &#x0393;(a_t) &#x2192; u_t &#x2208; U, taint &#x03C1;=0.5</text>
+  <rect x="358" y="288" width="285" height="86" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="500" y="326" text-anchor="middle" class="box">Cumulative Drift</text>
+  <text x="500" y="350" text-anchor="middle" class="sub">Small nudges sum up</text>
+  <line x1="643" y1="331" x2="673" y2="331" stroke="#000000" stroke-width="2.5" marker-end="url(#arrK)"/>
 
-  <line x1="1148" y1="292" x2="1148" y2="312" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#aBlu)"/>
+  <rect x="680" y="288" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <text x="822" y="326" text-anchor="middle" class="box">Stage 1 &amp; PINN Fail</text>
+  <text x="822" y="350" text-anchor="middle" class="sub">70%&#x2013;100% / 12%&#x2013;60%</text>
+  <line x1="965" y1="331" x2="995" y2="331" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
-  <rect x="942" y="318" width="412" height="102" rx="9" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
-  <rect x="954" y="328" width="76" height="24" rx="12" fill="#3730A3"/>
-  <text x="992" y="345" text-anchor="middle" class="t-wht">STAGE 2</text>
-  <text x="1042" y="346" class="t-box">AC PINN Prefilter + Exact AC</text>
-  <text x="956" y="376" class="t-sub">AC consistency + fast UNSAFE (&lt;3 ms)</text>
-  <text x="956" y="400" class="t-sub">Exact AC N&#x2212;1 authorization fallback</text>
+  <rect x="1002" y="288" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1188" y="326" text-anchor="middle" class="box">Per-Step AC N&#x2212;1 + Stage 3</text>
+  <text x="1188" y="350" text-anchor="middle" class="sub">0/100 (0.0% ASR, 39-bus)</text>
 
-  <line x1="1148" y1="420" x2="1148" y2="440" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#aBlu)"/>
+  <!-- ROW D -->
+  <rect x="26" y="394" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
+  <circle cx="58" cy="437" r="18" fill="#DC2626"/><text x="58" y="443" text-anchor="middle" class="wht">D</text>
+  <text x="88" y="432" class="box">White-Box PGD</text>
+  <text x="88" y="456" class="sub">Gradient opt. on u</text>
+  <line x1="321" y1="437" x2="351" y2="437" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrR)"/>
 
-  <rect x="942" y="446" width="412" height="82" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
-  <rect x="954" y="456" width="76" height="24" rx="12" fill="#047857"/>
-  <text x="992" y="473" text-anchor="middle" class="t-wht">STAGE 3</text>
-  <text x="1042" y="474" class="t-box">Self-Correction &amp; Fallback</text>
-  <text x="956" y="504" class="t-sub">Gradient &#x2207;_u h_lo, proj. u*, deadline guard</text>
+  <rect x="358" y="394" width="285" height="86" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <text x="500" y="432" text-anchor="middle" class="box">Surrogate Exploit</text>
+  <text x="500" y="456" text-anchor="middle" class="sub">Targets PINN errors</text>
+  <line x1="643" y1="437" x2="673" y2="437" stroke="#000000" stroke-width="2.5" marker-end="url(#arrK)"/>
 
-  <!-- FEEDBACK & ACTUATION LOOPS -->
-  <path d="M 942 487 L 741 487 L 741 411" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-dasharray="6,3" marker-end="url(#aBlu)"/>
-  <rect x="752" y="468" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.4"/>
-  <text x="842" y="487" text-anchor="middle" class="t-tag">Feedback F_t^(k)</text>
+  <rect x="680" y="394" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+  <text x="822" y="432" text-anchor="middle" class="box">Point PINN Fails</text>
+  <text x="822" y="456" text-anchor="middle" class="sub">38.5% (5/13) bypass</text>
+  <line x1="965" y1="437" x2="995" y2="437" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
-  <path d="M 1148 544 L 1148 606 L 151 606 L 151 411" fill="none" stroke="#047857" stroke-width="3.2" marker-end="url(#aGrn)"/>
-  <rect x="415" y="586" width="490" height="38" rx="8" fill="#DCFCE7" stroke="#047857" stroke-width="2"/>
-  <text x="660" y="611" text-anchor="middle" class="t-box">Verified Control u_t* &#x2192; SCADA Actuation</text>
+  <rect x="1002" y="394" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1188" y="432" text-anchor="middle" class="box">Exact AC Authorization</text>
+  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% (0/13) bypass</text>
 </svg>

@@ -26,13 +26,13 @@ Deploying agentic Large Language Models (LLMs) inside steady-state transmission 
 
 ## EPSR Manuscript & Submission Package (`paper_epsr/`)
 
-- **Overleaf Upload Archive (19 files):** [paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip](paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip)
-- **Compiled EPSR Manuscript (32 pages, 6,997 words, 8 figures, 9 tables, 2 algorithms, 27 references):** [paper_epsr/manuscript.pdf](paper_epsr/manuscript.pdf)
+- **Overleaf Upload Archive (21 files):** [paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip](paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip)
+- **Compiled EPSR Manuscript (main paper only, 6,834 words, 8 figures, 9 tables, 2 algorithms, 27 references):** [paper_epsr/manuscript.pdf](paper_epsr/manuscript.pdf)
 - **LaTeX Source & Bibliography:** [paper_epsr/manuscript.tex](paper_epsr/manuscript.tex), [paper_epsr/references.bib](paper_epsr/references.bib), [paper_epsr/epsr.sty](paper_epsr/epsr.sty)
-- **Submission Files (`paper_epsr/submission_files/`):**
+- **Separate Submission Files (`paper_epsr/submission_files/`):**
   - Cover Letter: [cover_letter.pdf](paper_epsr/submission_files/cover_letter.pdf), [cover_letter.tex](paper_epsr/submission_files/cover_letter.tex), [cover_letter.txt](paper_epsr/submission_files/cover_letter.txt)
-  - Highlights (5 bullets, all <= 85 chars): [highlights.txt](paper_epsr/submission_files/highlights.txt)
-  - Graphical Abstract (`2000x1000 px` vector PDF + PNG): [graphical_abstract.pdf](paper_epsr/submission_files/graphical_abstract.pdf), [graphical_abstract.png](paper_epsr/submission_files/graphical_abstract.png)
+  - Highlights (separate standalone PDF + TXT, 5 bullets all <= 85 chars): [highlights.pdf](paper_epsr/submission_files/highlights.pdf), [highlights.txt](paper_epsr/submission_files/highlights.txt)
+  - Graphical Abstract (separate standalone PDF + PNG, `2000x1000 px`): [graphical_abstract.pdf](paper_epsr/submission_files/graphical_abstract.pdf), [graphical_abstract.png](paper_epsr/submission_files/graphical_abstract.png)
   - Vector Figures (`Figure_1.pdf` through `Figure_8.pdf` + 300-DPI PNGs)
   - Compliance Checklist & Auditor: [epsr_submission_checklist.md](paper_epsr/submission_files/epsr_submission_checklist.md), [paper_epsr/audit_epsr.py](paper_epsr/audit_epsr.py)
 

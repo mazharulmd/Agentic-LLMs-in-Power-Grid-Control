@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 10:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 17:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -578,315 +578,290 @@ Package hyperref Info: Link coloring ON on input line 34.
 \@outlinefile=\write4
 \openout4 = `manuscript.out'.
 
-
-
-pdfTeX warning: pdflatex (file ./submission_files/graphical_abstract.pdf): PDF 
-inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/graphical_abstract.pdf, id=100, 1204.5pt x 602.25pt>
-File: submission_files/graphical_abstract.pdf Graphic file (type pdf)
-<use submission_files/graphical_abstract.pdf>
-Package pdftex.def Info: submission_files/graphical_abstract.pdf  used on input
- line 64.
-(pdftex.def)             Requested size: 426.79134pt x 213.4005pt.
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\cnotenum' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@corref' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\comma' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@fnmark' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<let>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\comma' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 79.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@fnmark' on input line 79.
-
-[1
-
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./submission_files/graphic
-al_abstract.pdf>] [2
-
-]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 66.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 79.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 66.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 7
-9.
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 6
+6.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.79 \end{frontmatter}
-                       [1
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 66.
 
 
-]
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.95 P
-      lacing autonomous LLMs inside transmission control loops creates acute...
-[2] [3] [4]
-Underfull \hbox (badness 10000) in paragraph at lines 132--132
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\cnotenum' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@corref' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<let>-command' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\comma' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@fnmark' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<let>-command' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\comma' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 66.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@fnmark' on input line 66.
+
+[1
+
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4] [5] [6]
+Underfull \hbox (badness 10000) in paragraph at lines 127--127
 []\T1/cmr/m/n/10 Table 1: |Qual-i-ta-tive po-si-tion-ing ma-trix com-par-ing CP
 S-Guard-PI against con-cep-tual paradigms
  []
 
-[5]
+[7] [8] [9]
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_1.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_1.pdf, id=302, 1053.9375pt x 496.85625pt>
+<submission_files/Figure_1.pdf, id=288, 1053.9375pt x 376.40625pt>
 File: submission_files/Figure_1.pdf Graphic file (type pdf)
 <use submission_files/Figure_1.pdf>
-Package pdftex.def Info: submission_files/Figure_1.pdf  used on input line 198.
-
-(pdftex.def)             Requested size: 426.79134pt x 201.20293pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 199--199
-[]\T1/cmr/m/n/10 Figure 1: |Closed-loop CPS-Guard-PI ar-chi-tec-ture in-te-grat
-ed with the live HELICS co-simulation
- []
-
-[6] [7 <./submission_files/Figure_1.pdf>]
-
-pdfTeX warning: pdflatex (file ./submission_files/Figure_2.pdf): PDF inclusion:
- found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_2.pdf, id=357, 1053.9375pt x 376.40625pt>
-File: submission_files/Figure_2.pdf Graphic file (type pdf)
-<use submission_files/Figure_2.pdf>
-Package pdftex.def Info: submission_files/Figure_2.pdf  used on input line 217.
+Package pdftex.def Info: submission_files/Figure_1.pdf  used on input line 213.
 
 (pdftex.def)             Requested size: 426.79134pt x 152.42645pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 218--218
-[]\T1/cmr/m/n/10 Figure 2: |Cyber-physical at-tack vec-tors (Threats A to D), b
+Underfull \hbox (badness 10000) in paragraph at lines 214--214
+[]\T1/cmr/m/n/10 Figure 1: |Cyber-physical at-tack vec-tors (Threats A to D), b
 ase-line fail-ures, and CPS-Guard-PI
  []
 
-[8 <./submission_files/Figure_2.pdf>] [9]
+[10]
+
+pdfTeX warning: pdflatex (file ./submission_files/Figure_2.pdf): PDF inclusion:
+ found PDF version <1.7>, but at most version <1.5> allowed
+<submission_files/Figure_2.pdf, id=297, 1053.9375pt x 496.85625pt>
+File: submission_files/Figure_2.pdf Graphic file (type pdf)
+<use submission_files/Figure_2.pdf>
+Package pdftex.def Info: submission_files/Figure_2.pdf  used on input line 226.
+
+(pdftex.def)             Requested size: 426.79134pt x 201.20293pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 227--227
+[]\T1/cmr/m/n/10 Figure 2: |Closed-loop CPS-Guard-PI three-stage ar-chi-tec-tur
+e in-te-grated with the live HELICS
+ []
+
+[11 <./submission_files/Figure_1.pdf> <./submission_files/Figure_2.pdf
+
+pdfTeX warning: pdflatex (file ./submission_files/Figure_2.pdf): PDF inclusion:
+ multiple pdfs with page group included in a single page
+>] [12]
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_3.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_3.pdf, id=393, 1053.9375pt x 376.40625pt>
+<submission_files/Figure_3.pdf, id=361, 1053.9375pt x 376.40625pt>
 File: submission_files/Figure_3.pdf Graphic file (type pdf)
 <use submission_files/Figure_3.pdf>
-Package pdftex.def Info: submission_files/Figure_3.pdf  used on input line 259.
+Package pdftex.def Info: submission_files/Figure_3.pdf  used on input line 262.
 
 (pdftex.def)             Requested size: 426.79134pt x 152.42645pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 260--260
+Underfull \hbox (badness 10000) in paragraph at lines 263--263
 []\T1/cmr/m/n/10 Figure 3: |Stage 2 fast-reject PINN pre-filter, AC con-sis-ten
 cy check, exact-AC au-tho-riza-tion, and
  []
 
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 265.
-[10] [11 <./submission_files/Figure_3.pdf>]
-Overfull \hbox (22.96416pt too wide) detected at line 335
+put line 268.
+[13 <./submission_files/Figure_3.pdf>] [14]
+Overfull \hbox (22.96416pt too wide) detected at line 338
 [][][]\OML/cmm/m/it/12 r[] \OT1/cmr/m/n/12 = [] []\OML/cmm/m/it/12 ;  r[] \OT1/
 cmr/m/n/12 = [] []\OML/cmm/m/it/12 :
  []
 
-[12] [13] [14]
-Underfull \hbox (badness 1297) in paragraph at lines 401--402
+[15] [16] [17]
+Underfull \hbox (badness 1297) in paragraph at lines 406--407
 []\T1/cmr/m/n/12 Experiments span IEEE 9-bus ($\OML/cmm/m/it/12 L[]\OT1/cmr/m/n
 /12 9$\T1/cmr/m/n/12 ), 39-bus ($\OML/cmm/m/it/12 L[]\OT1/cmr/m/n/12 46$\T1/cmr
 /m/n/12 ), 118-bus ($\OML/cmm/m/it/12 L[]\OT1/cmr/m/n/12 186$\T1/cmr/m/n/12 ), 
 
  []
 
-[15]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 407.
+(hyperref)                removing `math shift' on input line 412.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 407.
+(hyperref)                removing `math shift' on input line 412.
 
-[16]
+[18] [19]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 416.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 421.
 
-Underfull \hbox (badness 1502) in paragraph at lines 416--417
+Underfull \hbox (badness 1502) in paragraph at lines 421--422
 []\T1/cmr/m/it/12 Zero fast \T1/cmtt/m/it/12 SAFE\T1/cmr/m/it/12 , HELICS, and 
 un-seen out-ages: \T1/cmr/m/n/12 On 39-bus ($\OML/cmm/m/it/12 n[]\OT1/cmr/m/n/1
 2 80$\T1/cmr/m/n/12 ), 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 423--423
+Underfull \hbox (badness 10000) in paragraph at lines 428--428
 []\T1/cmr/m/n/10 Table 4: |De-fense com-par-i-son on ini-tially $\OML/cmm/m/it/
 10 N[]\OT1/cmr/m/n/10 1$\T1/cmr/m/n/10 -feasible states across IEEE 39-bus ($\O
 ML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 25$\T1/cmr/m/n/10 ), 118-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 423--423
+Underfull \hbox (badness 10000) in paragraph at lines 428--428
 \T1/cmr/m/n/10 bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 15$\T1/cmr/m/n/10 ), a
 nd 300-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 10$\T1/cmr/m/n/10 ), sep-a-rat
 -ing sur-ro-gate pre-filter time (Surr.) from to-tal la-tency
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 462--462
+Underfull \hbox (badness 10000) in paragraph at lines 467--467
 []\T1/cmr/m/n/10 Table 5: |Large-scale IEEE 39-bus ($\OML/cmm/m/it/10 n[]\OT1/c
 mr/m/n/10 100$\T1/cmr/m/n/10 ) se-cu-rity, residual-aware stealth FDIA, adap-ti
 ve
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 488--488
+Underfull \hbox (badness 10000) in paragraph at lines 493--493
 []\T1/cmr/m/n/10 Table 6: |Stage 2 PINN ac-cu-racy (100 con-verged test states)
 , spec-tral bound $\OML/cmm/m/it/10 L[]$\T1/cmr/m/n/10 , and Stage 3
  []
 
-<submission_files/Figure_4.pdf, id=525, 716.5973pt x 536.61667pt>
+<submission_files/Figure_4.pdf, id=493, 716.5973pt x 536.61667pt>
 File: submission_files/Figure_4.pdf Graphic file (type pdf)
 <use submission_files/Figure_4.pdf>
-Package pdftex.def Info: submission_files/Figure_4.pdf  used on input line 507.
+Package pdftex.def Info: submission_files/Figure_4.pdf  used on input line 512.
 
 (pdftex.def)             Requested size: 426.79134pt x 319.59792pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 508--508
+Underfull \hbox (badness 10000) in paragraph at lines 513--513
 []\T1/cmr/m/n/10 Figure 4: |ASR and be-nign $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/1
 0 1$ \T1/cmr/m/n/10 PSVR across seven de-fenses on IEEE 39-bus, 118-bus, and
  []
 
-<submission_files/Figure_5.pdf, id=526, 674.47902pt x 233.74527pt>
+<submission_files/Figure_5.pdf, id=494, 674.47902pt x 233.74527pt>
 File: submission_files/Figure_5.pdf Graphic file (type pdf)
 <use submission_files/Figure_5.pdf>
-Package pdftex.def Info: submission_files/Figure_5.pdf  used on input line 514.
+Package pdftex.def Info: submission_files/Figure_5.pdf  used on input line 519.
 
 (pdftex.def)             Requested size: 426.79134pt x 147.90585pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 515--515
+Underfull \hbox (badness 10000) in paragraph at lines 520--520
 []\T1/cmr/m/n/10 Figure 5: |IEEE 39-bus im-pact: (a) bus volt-ages un-der Steal
 th IPI; (b) live HELICS safety-
  []
 
-[17]
-Underfull \hbox (badness 10000) in paragraph at lines 526--526
+[20]
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 []\T1/cmr/m/n/10 Table 7: |Iso-lated PINN re-jec-tion la-tency ver-sus Python N
 ewton-Raphson AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 (base p
 lus 5
  []
 
-<submission_files/Figure_6.pdf, id=540, 379.83862pt x 276.43274pt>
+<submission_files/Figure_6.pdf, id=507, 379.83862pt x 276.43274pt>
 File: submission_files/Figure_6.pdf Graphic file (type pdf)
 <use submission_files/Figure_6.pdf>
-Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 544.
+Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 549.
 
 (pdftex.def)             Requested size: 349.97202pt x 254.71347pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 545--545
+Underfull \hbox (badness 10000) in paragraph at lines 550--550
 []\T1/cmr/m/n/10 Figure 6: |Iso-lated Stage 2 PINN re-jec-tion la-tency ver-sus
  Python Newton-Raphson AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 549.
+(hyperref)                removing `math shift' on input line 554.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 549.
+(hyperref)                removing `\alpha' on input line 554.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 549.
+(hyperref)                removing `math shift' on input line 554.
 
-[18] [19]
-<submission_files/Figure_7.pdf, id=554, 640.75078pt x 237.21121pt>
+[21] [22]
+<submission_files/Figure_7.pdf, id=521, 640.75078pt x 237.21121pt>
 File: submission_files/Figure_7.pdf Graphic file (type pdf)
 <use submission_files/Figure_7.pdf>
-Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 556.
+Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 561.
 
 (pdftex.def)             Requested size: 392.64725pt x 145.36462pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 557--557
+Underfull \hbox (badness 10000) in paragraph at lines 562--562
 []\T1/cmr/m/n/10 Figure 7: |Fast-reject pre-filter trade-off on IEEE 39-bus acr
 oss $\OML/cmm/m/it/10 $\T1/cmr/m/n/10 : (a) at-tack fast-\T1/cmtt/m/n/10 UNSAF
 E\T1/cmr/m/n/10 , exact-
  []
 
-[20 <./submission_files/Figure_4.pdf> <./submission_files/Figure_5.pdf>]
-[21 <./submission_files/Figure_6.pdf> <./submission_files/Figure_7.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 568--568
+[23 <./submission_files/Figure_4.pdf> <./submission_files/Figure_5.pdf>]
+[24 <./submission_files/Figure_6.pdf> <./submission_files/Figure_7.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 573--573
 []\T1/cmr/m/n/10 Table 8: |White-box PGD by-pass and NS-3 WAN sen-si-tiv-ity on
  ini-tially $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$\T1/cmr/m/n/10 -feasible sta
 tes
  []
 
-<submission_files/Figure_8.pdf, id=964, 636.41609pt x 241.58757pt>
+<submission_files/Figure_8.pdf, id=931, 636.41609pt x 241.58757pt>
 File: submission_files/Figure_8.pdf Graphic file (type pdf)
 <use submission_files/Figure_8.pdf>
-Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 587.
+Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 592.
 
 (pdftex.def)             Requested size: 392.64725pt x 149.05284pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 588--588
+Underfull \hbox (badness 10000) in paragraph at lines 593--593
 []\T1/cmr/m/n/10 Figure 8: |Ro-bust-ness: (a) em-pir-i-cal white-box PGD by-pas
 s; (b) Stealth IPI PSVR un-der WAN
  []
 
-[22 <./submission_files/Figure_8.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 604--604
+[25 <./submission_files/Figure_8.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 609--609
 []\T1/cmr/m/n/10 Table 9: |Real 4-bit LLM val-i-da-tion on NVIDIA L4 GPU across
  three LLM fam-i-lies (39-bus) and
  []
 
-[23] [24] [25] [26] (./manuscript.bbl [27]
+[26] [27] [28] [29] (./manuscript.bbl [30] [31]
 Underfull \hbox (badness 1418) in paragraph at lines 83--87
 \T1/cmr/m/n/12 input-output safe-guard for human-AI con-ver-sa-tions, arXiv pre
 print 
@@ -898,7 +873,7 @@ Underfull \hbox (badness 1253) in paragraph at lines 89--95
  NeMo 
  []
 
-[28] [29]) [30] (./manuscript.aux)
+[32] [33]) [34] (./manuscript.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -907,13 +882,13 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: 31A9FAD2C6C27B8A9B571366EBDD014F;6715.
  ) 
 Here is how much of TeX's memory you used:
- 14175 strings out of 476106
- 221917 string characters out of 5793932
+ 14168 strings out of 476106
+ 221458 string characters out of 5793932
  1962975 words of memory out of 5000000
- 35799 multiletter control sequences out of 15000+600000
+ 35788 multiletter control sequences out of 15000+600000
  580536 words of font info for 91 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,15n,79p,1996b,784s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,15n,79p,2008b,784s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx08
 00.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec
 /ecit1200.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
@@ -921,18 +896,18 @@ ppen/ec/ecti0600.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfo
 ur/jknappen/ec/ecti0800.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/
 pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/antigravity/.texlive2023/texmf-var
 /fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home/antigravity/.texlive2023/te
-xmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/antigravity/.texlive
-2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/antigravity/.
-texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk> </home/antigr
-avity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home
-/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk>
- </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000
+xmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk> </home/antigravity/.texlive
+2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/antigravity/.
+texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/antigr
+avity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk> </home
+/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk>
+ </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000
 .600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-cti0700.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknapp
-en/ec/ecrm0800.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour
-/jknappen/ec/tcrm1200.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk
-/ljfour/jknappen/ec/ecrm1200.600pk> </home/antigravity/.texlive2023/texmf-var/f
-onts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/antigravity/.texlive2023/texm
+cbx1200.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknapp
+en/ec/ecti1000.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour
+/jknappen/ec/ecti0700.600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk
+/ljfour/jknappen/ec/ecrm0800.600pk> </home/antigravity/.texlive2023/texmf-var/f
+onts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </home/antigravity/.texlive2023/texm
 f-var/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk></usr/share/texlive/texmf-dist
 /fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1
@@ -947,10 +922,10 @@ exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive
 dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msbm10.pfb>
-Output written on manuscript.pdf (32 pages, 721995 bytes).
+Output written on manuscript.pdf (34 pages, 682307 bytes).
 PDF statistics:
- 1987 PDF objects out of 2073 (max. 8388607)
- 755 compressed objects within 8 object streams
- 167 named destinations out of 1000 (max. 500000)
- 238 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1951 PDF objects out of 2073 (max. 8388607)
+ 737 compressed objects within 8 object streams
+ 171 named destinations out of 1000 (max. 500000)
+ 233 words of extra memory for PDF output out of 10000 (max. 10000000)
 

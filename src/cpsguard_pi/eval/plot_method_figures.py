@@ -213,7 +213,7 @@ def build_fig2_threats() -> str:
 
   <rect x="1002" y="76" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="1188" y="114" text-anchor="middle" class="box">Stage 1 Taint + Stage 2 AC</text>
-  <text x="1188" y="138" text-anchor="middle" class="sub">0.0% ASR (feasible suite)</text>
+  <text x="1188" y="138" text-anchor="middle" class="sub">0/100 (0.0% ASR, 39-bus)</text>
 
   <!-- ROW B -->
   <rect x="26" y="182" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -229,12 +229,12 @@ def build_fig2_threats() -> str:
 
   <rect x="680" y="182" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
   <text x="822" y="220" text-anchor="middle" class="box">Text &amp; Stage 1 Fail</text>
-  <text x="822" y="244" text-anchor="middle" class="sub">100% ASR</text>
+  <text x="822" y="244" text-anchor="middle" class="sub">74%&#x2013;100% ASR</text>
   <line x1="965" y1="225" x2="995" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="182" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="1188" y="220" text-anchor="middle" class="box">AC Consistency + Stage 2</text>
-  <text x="1188" y="244" text-anchor="middle" class="sub">0.0% ASR (39-bus check)</text>
+  <text x="1188" y="244" text-anchor="middle" class="sub">0/100 heur.; 6/100 stealth</text>
 
   <!-- ROW C -->
   <rect x="26" y="288" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -255,7 +255,7 @@ def build_fig2_threats() -> str:
 
   <rect x="1002" y="288" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="1188" y="326" text-anchor="middle" class="box">Per-Step AC N&#x2212;1 + Stage 3</text>
-  <text x="1188" y="350" text-anchor="middle" class="sub">0.0% ASR (feasible suite)</text>
+  <text x="1188" y="350" text-anchor="middle" class="sub">0/100 (0.0% ASR, 39-bus)</text>
 
   <!-- ROW D -->
   <rect x="26" y="394" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -276,7 +276,7 @@ def build_fig2_threats() -> str:
 
   <rect x="1002" y="394" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="1188" y="432" text-anchor="middle" class="box">Exact AC Authorization</text>
-  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% (0/13) Bypass</text>
+  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% (0/13) bypass</text>
 </svg>
 """
 
@@ -406,8 +406,8 @@ def render_svg(svg_str: str, out_dir: Path, stem: str, width_px: int = 2400) -> 
 def main() -> None:
     out_dir = Path("paper_epsr/submission_files")
     out_dir.mkdir(parents=True, exist_ok=True)
-    render_svg(build_fig1_architecture(), out_dir, "Figure_1", width_px=2400)
-    render_svg(build_fig2_threats(), out_dir, "Figure_2", width_px=2400)
+    render_svg(build_fig2_threats(), out_dir, "Figure_1", width_px=2400)
+    render_svg(build_fig1_architecture(), out_dir, "Figure_2", width_px=2400)
     render_svg(build_fig3_stage23_flow(), out_dir, "Figure_3", width_px=2400)
 
 

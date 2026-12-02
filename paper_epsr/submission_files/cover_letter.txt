@@ -13,8 +13,8 @@ On behalf of my co-authors (Md Rakib Hossain and Sazzad Hossain), I am pleased t
 
 Compulsory Article Length Information (per February 20, 2026 EPSR Guidelines):
 - Article Type: Full Length Article (Original Research Paper)
-- Total Article Length: 6,997 words (strictly below the 7,000-word maximum; includes Abstract, main text, tables, figure captions, and algorithms; excludes References and Acknowledgements)
-- Abstract Length: 249 words (within the 250-word maximum)
+- Total Article Length: 6,834 words (strictly below the 7,000-word maximum; includes Abstract, main text, tables, figure captions, and algorithms; excludes References and Acknowledgements)
+- Abstract Length: 244 words (within the 250-word maximum)
 - Figures / Tables / Algorithms: 8 figures (submitted as separate vector PDF and 300-DPI PNG files), 9 tables (including notations, DC-PF baseline, large-scale n=100 security/residual-aware FDIA/Holm-Bonferroni utility attribution, per-grid fallback budgets, PINN accuracy, and 3-LLM NVIDIA L4 validation), 2 algorithms, and 27 references
 
 Scope Fit and Technical Contribution to Power System Operation:

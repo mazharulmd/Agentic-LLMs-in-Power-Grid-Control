@@ -107,17 +107,17 @@ R.~Nellikkath, S.~Chatzivasileiadis, Physics-informed neural networks for {AC}
 \newblock \href {https://doi.org/10.1016/j.epsr.2022.108412}
   {\path{doi:10.1016/j.epsr.2022.108412}}.
 
-\bibitem{zhou2026digitaltwin}
-R.~Zhou, D.~Chen, Z.~Jia, Y.~Su, Y.~Liu, Y.~Lu, D.~Shi, Y.~Huang, T.~Xu,
-  L.~Sun, L.~He, Digital twin {AI}: Opportunities and challenges from large
-  language models to world models, arXiv preprint arXiv:2601.01321 (2026).
-
 \bibitem{hasan2026agentic}
 A.~Hasan, E.~Kandemir, D.~Mordasov, D.~T. Nguyen, Agentic {AI} in wind energy
   systems: Multi-agent architectures for optimization and resilience, IEEE
   Access 14 (2026).
 \newblock \href {https://doi.org/10.1109/ACCESS.2026.3654529}
   {\path{doi:10.1109/ACCESS.2026.3654529}}.
+
+\bibitem{zhou2026digitaltwin}
+R.~Zhou, D.~Chen, Z.~Jia, Y.~Su, Y.~Liu, Y.~Lu, D.~Shi, Y.~Huang, T.~Xu,
+  L.~Sun, L.~He, Digital twin {AI}: Opportunities and challenges from large
+  language models to world models, arXiv preprint arXiv:2601.01321 (2026).
 
 \bibitem{lee2026toward}
 S.~Lee, J.~Seon, B.~Hwang, Y.~G. Sun, S.~H. Kim, H.~Kim, D.~I. Kim, J.~Y. Kim,

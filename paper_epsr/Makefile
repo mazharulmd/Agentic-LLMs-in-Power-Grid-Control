@@ -1,6 +1,6 @@
-.PHONY: all manuscript cover audit clean
+.PHONY: all manuscript cover highlights audit clean
 
-all: manuscript cover audit
+all: manuscript cover highlights audit
 
 manuscript:
 	pdflatex -interaction=nonstopmode manuscript.tex
@@ -10,6 +10,9 @@ manuscript:
 
 cover:
 	cd submission_files && pdflatex -interaction=nonstopmode cover_letter.tex && pdflatex -interaction=nonstopmode cover_letter.tex
+
+highlights:
+	cd submission_files && pdflatex -interaction=nonstopmode highlights.tex && pdflatex -interaction=nonstopmode highlights.tex
 
 audit:
 	cd .. && python3 paper_epsr/audit_epsr.py
