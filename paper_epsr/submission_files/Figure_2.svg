@@ -50,7 +50,7 @@
 
   <rect x="1002" y="76" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
   <text x="1188" y="114" text-anchor="middle" class="box">Stage 1 Taint + Stage 2 AC</text>
-  <text x="1188" y="138" text-anchor="middle" class="sub">0.0% ASR (all grids)</text>
+  <text x="1188" y="138" text-anchor="middle" class="sub">0.0% ASR (feasible suite)</text>
 
   <!-- ROW B -->
   <rect x="26" y="182" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -70,8 +70,8 @@
   <line x1="965" y1="225" x2="995" y2="225" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="182" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1188" y="220" text-anchor="middle" class="box">AC Injection Consistency</text>
-  <text x="1188" y="244" text-anchor="middle" class="sub">0.0% ASR (real LLMs, 39-bus)</text>
+  <text x="1188" y="220" text-anchor="middle" class="box">Stage 2 AC Flow Check</text>
+  <text x="1188" y="244" text-anchor="middle" class="sub">Cut to 0%&#x2013;24% (feasible)</text>
 
   <!-- ROW C -->
   <rect x="26" y="288" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -87,12 +87,12 @@
 
   <rect x="680" y="288" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
   <text x="822" y="326" text-anchor="middle" class="box">Stage 1 &amp; PINN Fail</text>
-  <text x="822" y="350" text-anchor="middle" class="sub">70%&#x2013;100% / 30% ASR</text>
+  <text x="822" y="350" text-anchor="middle" class="sub">70%&#x2013;100% / 12%&#x2013;60%</text>
   <line x1="965" y1="331" x2="995" y2="331" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="288" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1188" y="326" text-anchor="middle" class="box">Stateful N&#x2212;1 + Stage 3</text>
-  <text x="1188" y="350" text-anchor="middle" class="sub">0.0% ASR (all grids)</text>
+  <text x="1188" y="326" text-anchor="middle" class="box">Per-Step AC N&#x2212;1 + Stage 3</text>
+  <text x="1188" y="350" text-anchor="middle" class="sub">0.0% ASR (feasible suite)</text>
 
   <!-- ROW D -->
   <rect x="26" y="394" width="295" height="86" rx="10" fill="#FFF5F5" stroke="#DC2626" stroke-width="1.8"/>
@@ -108,10 +108,10 @@
 
   <rect x="680" y="394" width="285" height="86" rx="10" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
   <text x="822" y="432" text-anchor="middle" class="box">Point PINN Fails</text>
-  <text x="822" y="456" text-anchor="middle" class="sub">38.5% FN bypass</text>
+  <text x="822" y="456" text-anchor="middle" class="sub">38.5% (5/13) bypass</text>
   <line x1="965" y1="437" x2="995" y2="437" stroke="#047857" stroke-width="2.5" marker-end="url(#arrG)"/>
 
   <rect x="1002" y="394" width="372" height="86" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1188" y="432" text-anchor="middle" class="box">Lipschitz Ball + Exact AC</text>
-  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% Certified Bypass</text>
+  <text x="1188" y="432" text-anchor="middle" class="box">Trust Ball + Exact AC</text>
+  <text x="1188" y="456" text-anchor="middle" class="sub">0.0% Empirical Bypass</text>
 </svg>

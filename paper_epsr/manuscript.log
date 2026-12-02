@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 07:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 09:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -742,41 +742,42 @@ Package pdftex.def Info: submission_files/Figure_3.pdf  used on input line 256.
 (pdftex.def)             Requested size: 426.79134pt x 152.42645pt.
 
 Underfull \hbox (badness 10000) in paragraph at lines 257--257
-[]\T1/cmr/m/n/10 Figure 3: |Stage 2 hy-brid con-for-mal and Lip-s-chitz ver-i-f
-i-ca-tion gate and Stage 3 self-correction
+[]\T1/cmr/m/n/10 Figure 3: |Stage 2 hy-brid con-for-mal and con-di-tional Lip-s
+-chitz gate and Stage 3 self-correction
  []
 
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 262.
 [11 <./submission_files/Figure_3.pdf>] [12]
-Overfull \hbox (20.58466pt too wide) in paragraph at lines 339--340
-[]\T1/cmr/m/n/12 By split con-for-mal va-lid-ity [[], []], for each sce-nario $
-\OML/cmm/m/it/12 c$\T1/cmr/m/n/12 , $\U/msb/m/n/12 P\OT1/cmr/m/n/12 (\OMS/cmsy/
-m/n/12 8\OML/cmm/m/it/12 j; []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 h[]; \OMS/cmsy/
-m/n/12 ^^@\OML/cmm/m/it/12 c[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^U 
+Overfull \hbox (5.31267pt too wide) in paragraph at lines 336--337
+[]\T1/cmr/m/n/12 Since $\OML/cmm/m/it/12 q[] \OMS/cmsy/m/n/12 ^^U []$\T1/cmr/m/
+n/12 , split con-for-mal va-lid-ity [[], []] gives $\U/msb/m/n/12 P\OT1/cmr/m/n
+/12 (\OMS/cmsy/m/n/12 8\OML/cmm/m/it/12 j; []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 
+h[]; \OMS/cmsy/m/n/12 ^^@\OML/cmm/m/it/12 c[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12
+ ^^U 
  []
 
 [13] [14]
-Underfull \hbox (badness 10000) in paragraph at lines 369--369
+Underfull \hbox (badness 10000) in paragraph at lines 366--366
 []\T1/cmr/m/n/10 Table 3: |On-line time and space com-plex-ity scal-ing of CPS-
 Guard-PI ver-i-fi-ca-tion com-po-nents
  []
 
 
-Underfull \hbox (badness 1082) in paragraph at lines 393--394
+Underfull \hbox (badness 1082) in paragraph at lines 390--391
 \T1/cmr/m/n/12 The net-work fed-er-ate mod-els NS-3-parameterized DNP3/IEC 6185
 0 pro- 
  []
 
 [15] [16] [17]
-Underfull \hbox (badness 10000) in paragraph at lines 420--420
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
 []\T1/cmr/m/n/10 Table 4: |Com-par-a-tive de-fense per-for-mance on ini-tially 
 $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$\T1/cmr/m/n/10 -feasible stressed op-er-
 at-ing points
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 420--420
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
 \T1/cmr/m/n/10 across IEEE 39-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 25$\T1/
 cmr/m/n/10 ), 118-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 15$\T1/cmr/m/n/10 )
 , and 300-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 10$\T1/cmr/m/n/10 ), sep-a-
@@ -784,100 +785,106 @@ rat-ing closed-loop sur-ro-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 459--459
+Underfull \hbox (badness 10000) in paragraph at lines 456--456
 []\T1/cmr/m/n/10 Table 5: |Stage 2 PINN phys-i-cal ap-prox-i-ma-tion ac-cu-racy
  (100 con-verged test states), spectral-
  []
 
-<submission_files/Figure_4.pdf, id=517, 716.5973pt x 536.61667pt>
+<submission_files/Figure_4.pdf, id=520, 716.5973pt x 536.61667pt>
 File: submission_files/Figure_4.pdf Graphic file (type pdf)
 <use submission_files/Figure_4.pdf>
-Package pdftex.def Info: submission_files/Figure_4.pdf  used on input line 478.
+Package pdftex.def Info: submission_files/Figure_4.pdf  used on input line 475.
 
 (pdftex.def)             Requested size: 426.79134pt x 319.59792pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 479--479
+Underfull \hbox (badness 10000) in paragraph at lines 476--476
 []\T1/cmr/m/n/10 Figure 4: |At-tack suc-cess rate (ASR) and be-nign $\OML/cmm/m
 /it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 PSVR across all seven de-fenses on 
 IEEE
  []
 
-<submission_files/Figure_5.pdf, id=518, 674.47902pt x 233.74527pt>
+<submission_files/Figure_5.pdf, id=521, 674.47902pt x 233.74527pt>
 File: submission_files/Figure_5.pdf Graphic file (type pdf)
 <use submission_files/Figure_5.pdf>
-Package pdftex.def Info: submission_files/Figure_5.pdf  used on input line 485.
+Package pdftex.def Info: submission_files/Figure_5.pdf  used on input line 482.
 
 (pdftex.def)             Requested size: 426.79134pt x 147.90585pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 486--486
+Underfull \hbox (badness 10000) in paragraph at lines 483--483
 []\T1/cmr/m/n/10 Figure 5: |IEEE 39-bus op-er-a-tional im-pact: (a) bus volt-ag
 es un-der Stealth IPI; (b) live HELICS
  []
 
-[18 <./submission_files/Figure_4.pdf>] [19]
-Underfull \hbox (badness 10000) in paragraph at lines 497--497
+[18] [19 <./submission_files/Figure_4.pdf> <./submission_files/Figure_5.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 494--494
 []\T1/cmr/m/n/10 Table 6: |Iso-lated Stage 2 surrogate-only batch la-tency ver-
-sus ex-act AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 power flow
- (single-
+sus Python Newton-Raphson AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 497--497
-\T1/cmr/m/n/10 thread CPU, base case plus 5 crit-i-cal con-tin-gen-cies; see Ta
--ble [][]4[][] for full Stage 2 la-tency in-clud-ing
+Underfull \hbox (badness 10000) in paragraph at lines 494--494
+\T1/cmr/m/n/10 power flow (single-thread CPU, base case plus 5 con-tin-gen-cies
+; see Ta-ble [][]4[][] for full Stage 2 la-
  []
 
-<submission_files/Figure_6.pdf, id=624, 379.83862pt x 276.43274pt>
+<submission_files/Figure_6.pdf, id=730, 379.83862pt x 276.43274pt>
 File: submission_files/Figure_6.pdf Graphic file (type pdf)
 <use submission_files/Figure_6.pdf>
-Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 515.
+Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 512.
 
 (pdftex.def)             Requested size: 349.97202pt x 254.71347pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 516--516
+Underfull \hbox (badness 10000) in paragraph at lines 513--513
 []\T1/cmr/m/n/10 Figure 6: |Iso-lated Stage 2 PINN sur-ro-gate la-tency (mean, 
 p99) ver-sus ex-act AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 s
 olv-ing
  []
 
-<submission_files/Figure_7.pdf, id=626, 597.63033pt x 222.75722pt>
+<submission_files/Figure_7.pdf, id=732, 597.63033pt x 222.75722pt>
 File: submission_files/Figure_7.pdf Graphic file (type pdf)
 <use submission_files/Figure_7.pdf>
-Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 527.
+Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 524.
 
 (pdftex.def)             Requested size: 392.64725pt x 146.3506pt.
-[20 <./submission_files/Figure_5.pdf>] [21 <./submission_files/Figure_6.pdf> <.
-/submission_files/Figure_7.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 539--539
-[]\T1/cmr/m/n/10 Table 7: |Adap-tive white-box PGD eva-sion and NS-3 WAN im-pai
-r-ment sen-si-tiv-ity across IEEE
+[20 <./submission_files/Figure_6.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 536--536
+[]\T1/cmr/m/n/10 Table 7: |Adap-tive white-box PGD eva-sion and NS-3-parameteri
+zed WAN im-pair-ment sen-si-tiv-
  []
 
-<submission_files/Figure_8.pdf, id=909, 614.82162pt x 228.74585pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 536--536
+\T1/cmr/m/n/10 ity on ini-tially $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$\T1/cmr
+/m/n/10 -feasible states across IEEE 39-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/
+10 20$\T1/cmr/m/n/10 ), 118-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 15$\T1/cm
+r/m/n/10 ), and 300-bus
+ []
+
+<submission_files/Figure_8.pdf, id=833, 636.41609pt x 241.58757pt>
 File: submission_files/Figure_8.pdf Graphic file (type pdf)
 <use submission_files/Figure_8.pdf>
-Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 558.
+Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 555.
 
-(pdftex.def)             Requested size: 392.64725pt x 146.0862pt.
+(pdftex.def)             Requested size: 392.64725pt x 149.05284pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 559--559
+Underfull \hbox (badness 10000) in paragraph at lines 556--556
 []\T1/cmr/m/n/10 Figure 8: |Ro-bust-ness eval-u-a-tion: (a) em-pir-i-cal white-
 box PGD by-pass rate; (b) Stealth IPI
  []
 
-[22 <./submission_files/Figure_8.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 575--575
+[21 <./submission_files/Figure_7.pdf>] [22 <./submission_files/Figure_8.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 572--572
 []\T1/cmr/m/n/10 Table 8: |Real 4-bit open-weight LLM val-i-da-tion on NVIDIA L
 4 GPU across three LLM fam-i-lies
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 575--575
+Underfull \hbox (badness 10000) in paragraph at lines 572--572
 \T1/cmr/m/n/10 (IEEE 39-bus) and multi-topology scal-ing (un-fil-tered stressed
  draws on IEEE 118-bus and 300-
  []
 
-[23] [24] [25] [26] (./manuscript.bbl [27] [28]
+[23] [24] [25] (./manuscript.bbl [26] [27]
 Underfull \hbox (badness 1418) in paragraph at lines 83--87
 \T1/cmr/m/n/12 input-output safe-guard for human-AI con-ver-sa-tions, arXiv pre
 print 
@@ -889,19 +896,19 @@ Underfull \hbox (badness 1253) in paragraph at lines 89--95
  NeMo 
  []
 
-[29] [30]) [31] (./manuscript.aux)
+[28] [29]) [30] (./manuscript.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `manuscript.out' has not changed.
-(rerunfilecheck)             Checksum: 8B42AE92B95DD0A5D448F0D5211BCF52;6263.
+(rerunfilecheck)             Checksum: EA5752A2D3F348131351F704FE7E905C;6278.
  ) 
 Here is how much of TeX's memory you used:
- 14166 strings out of 476106
- 221831 string characters out of 5793932
- 1954975 words of memory out of 5000000
- 35796 multiletter control sequences out of 15000+600000
+ 14163 strings out of 476106
+ 221766 string characters out of 5793932
+ 1955975 words of memory out of 5000000
+ 35794 multiletter control sequences out of 15000+600000
  578979 words of font info for 89 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,15n,79p,1890b,776s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -937,10 +944,10 @@ dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
 ic/amsfonts/symbols/msbm10.pfb>
-Output written on manuscript.pdf (33 pages, 690094 bytes).
+Output written on manuscript.pdf (32 pages, 699926 bytes).
 PDF statistics:
- 1865 PDF objects out of 2073 (max. 8388607)
- 742 compressed objects within 8 object streams
- 163 named destinations out of 1000 (max. 500000)
+ 1893 PDF objects out of 2073 (max. 8388607)
+ 733 compressed objects within 8 object streams
+ 162 named destinations out of 1000 (max. 500000)
  238 words of extra memory for PDF output out of 10000 (max. 10000000)
 

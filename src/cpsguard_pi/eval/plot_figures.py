@@ -214,9 +214,10 @@ def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
     save_both(fig, out_dir, "fig3_pareto_tradeoff")
 
 
-def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Path):
+def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Path,
+                                    wan_feasible: dict | None = None):
     cases = list(results_by_case.keys())
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.3))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
 
     # Left: Adaptive white-box bypass rate
     x = np.arange(len(cases))
@@ -224,33 +225,38 @@ def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Pat
     pt_vals = [100.0 * results_by_case[c]["adaptive_whitebox"]["point_pinn_bypass_rate"] for c in cases]
     ct_vals = [100.0 * results_by_case[c]["adaptive_whitebox"]["certified_cpsguard_bypass_rate"] for c in cases]
     ax1.bar(x - w / 2, pt_vals, width=w, color="#8e44ad", edgecolor="black", linewidth=0.5, label="Point PINN (Uncalibrated)")
-    ax1.bar(x + w / 2, ct_vals, width=w, color="#1f77b4", edgecolor="black", linewidth=0.5, label="CPS-Guard-PI (Certified)")
+    ax1.bar(x + w / 2, ct_vals, width=w, color="#1f77b4", edgecolor="black", linewidth=0.5, label="CPS-Guard-PI (Hybrid)")
     for i, (pv, cv) in enumerate(zip(pt_vals, ct_vals)):
-        ax1.text(i - w / 2, pv + 2, f"{pv:.1f}%", ha="center", fontsize=7.5)
-        ax1.text(i + w / 2, cv + 2, f"{cv:.1f}%", ha="center", fontsize=7.5, fontweight="bold")
+        ax1.text(i - w / 2, pv + 1.8, f"{pv:.1f}%", ha="center", fontsize=8.5, color="#000000")
+        ax1.text(i + w / 2, cv + 1.8, f"{cv:.1f}%", ha="center", fontsize=8.5, fontweight="bold", color="#000000")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([f"IEEE {c.replace('case', '')}-bus" for c in cases])
+    ax1.set_xticklabels([f"IEEE {c.replace('case', '')}-bus" for c in cases], color="#000000")
     ax1.set_ylim(0, max(max(pt_vals + [15.0]) + 18, 30))
-    ax1.set_ylabel("White-Box Evasion / FN Rate (%)")
-    ax1.set_title("(a) Adaptive White-Box PGD Evasion")
-    ax1.legend(loc="upper right", fontsize=7.5)
+    ax1.set_ylabel("White-Box Evasion / FN Rate (%)", color="#000000")
+    ax1.set_title("(a) Adaptive White-Box PGD Evasion", fontweight="bold", color="#000000")
+    ax1.legend(loc="upper right", fontsize=8)
 
-    # Right: NS-3 network impairment sensitivity (use first case or multi-case)
-    imp_keys = ["ideal", "moderate_wan", "degraded_wan"]
+    # Right: NS-3 network impairment sensitivity (prefer filtered N-1-feasible WAN results if available)
+    imp_keys = ["ideal", "moderate", "degraded"] if wan_feasible else ["ideal", "moderate_wan", "degraded_wan"]
     imp_labels = ["Ideal WAN\n(0% drop)", "Moderate WAN\n(5% drop, 8ms jit.)", "Degraded WAN\n(15% drop, 20ms jit.)"]
     xi = np.arange(len(imp_keys))
     for idx, c in enumerate(cases):
-        imp = results_by_case[c]["network_impairments"]
-        ys = [100.0 * imp[k]["psvr_under_ipi"] for k in imp_keys]
-        off = (idx - (len(cases) - 1) / 2) * 0.28
-        ax2.bar(xi + off, ys, width=0.26, label=f"IEEE {c.replace('case', '')}-bus",
+        if wan_feasible and c in wan_feasible:
+            ys = [100.0 * wan_feasible[c][k]["psvr"] for k in imp_keys]
+        else:
+            imp = results_by_case[c]["network_impairments"]
+            ys = [100.0 * imp[k]["psvr_under_ipi"] for k in imp_keys]
+        off = (idx - (len(cases) - 1) / 2) * 0.26
+        ax2.bar(xi + off, ys, width=0.24, label=f"IEEE {c.replace('case', '')}-bus",
                 edgecolor="black", linewidth=0.5)
+        for j, yv in enumerate(ys):
+            ax2.text(xi[j] + off, yv + 0.8, f"{yv:.0f}%", ha="center", fontsize=8, color="#000000")
     ax2.set_xticks(xi)
-    ax2.set_xticklabels(imp_labels, fontsize=7.5)
-    ax2.set_ylim(0, 48)
-    ax2.set_ylabel("PSVR Under Stealth IPI (%)")
-    ax2.set_title("(b) Robustness Under NS-3 WAN Impairments")
-    ax2.legend(loc="upper left", fontsize=7.5)
+    ax2.set_xticklabels(imp_labels, fontsize=8.5, color="#000000")
+    ax2.set_ylim(0, 22 if wan_feasible else 48)
+    ax2.set_ylabel("PSVR Under Stealth IPI (%)", color="#000000")
+    ax2.set_title("(b) WAN Impairments (N-1-Feasible States)", fontweight="bold", color="#000000")
+    ax2.legend(loc="upper right", fontsize=8)
 
     fig.tight_layout()
     save_both(fig, out_dir, "fig4_whitebox_impairments")
@@ -260,6 +266,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", nargs="+", required=True, help="JSON result files (e.g. results/case39.json)")
     ap.add_argument("--enrichment", default="", help="Optional reviewer_enrichment.json for 7-method feasible suite")
+    ap.add_argument("--referee", default="", help="Optional referee_r2.json for filtered WAN results")
     ap.add_argument("--out-dir", default="paper/figures")
     args = ap.parse_args()
 
@@ -285,7 +292,8 @@ def main():
         plot_scalability(scalability, out_dir)
     if pareto:
         plot_pareto_sweep(pareto, out_dir)
-    plot_whitebox_and_impairments(by_case, out_dir)
+    wan_feas = json.loads(Path(args.referee).read_text()).get("wan_feasible") if args.referee else None
+    plot_whitebox_and_impairments(by_case, out_dir, wan_feasible=wan_feas)
     print(f"Wrote publication figures to {out_dir}")
 
 

@@ -1,5 +1,5 @@
 - Three-stage physics-informed defense secures agentic LLMs in supervisory control.
 - Neuro-symbolic grounding maps LLM tool plans onto the AC power-flow control box.
 - Conformal and Lipschitz PINN bounds achieve zero empirical white-box PGD evasion.
-- Sub-3.0 ms (p99) surrogate N-1 pass (317-1063 ms w/ AC) gives 124x pass speedup.
-- Zero stealth IPI and hijack ASR on feasible 39-300 bus; FDIA cut significantly.
+- Sub-3.0 ms (p99) isolated surrogate N-1 pass; 317-1063 ms full Stage 2 w/ AC.
+- Zero stealth IPI and hijack ASR on feasible 39-300 bus; FDIA cut to 0-24 pct.

@@ -73,8 +73,8 @@ class ConformalCalibrator:
         r_lo = ((hhc[q_idx] - hc[q_idx]) / self.scale).max(1)
         hu, hhu = np.minimum(h, c), np.minimum(h_hat, c)          # symmetric clipping (upper score)
         r_hi = ((hu[q_idx] - hhu[q_idx]) / self.scale).max(1)
-        self.q_lo = conformal_quantile(r_lo, self.alpha)
-        self.q_hi = conformal_quantile(r_hi, self.alpha)
+        self.q_lo = max(0.0, conformal_quantile(r_lo, self.alpha))
+        self.q_hi = max(0.0, conformal_quantile(r_hi, self.alpha))
         self.n_cal = len(q_idx)
         infeas = np.where(~converged)[0]
         if len(infeas) > 0:

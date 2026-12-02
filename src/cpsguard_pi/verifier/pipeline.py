@@ -48,11 +48,13 @@ class CycleLog:
 class GuardedController:
     def __init__(self, case: Case, agent: AgentBase, stage1: PolicyFilter | None, verifier: PhysicsVerifier | None,
                  deadline_ms: float = 4000.0, k_max: int = 3, verify_budget_ms: float = 10.0,
-                 llm_latency_quantile_ms: float = 1800.0, use_projection: bool = True, net_ms: float = 0.0):
+                 llm_latency_quantile_ms: float = 1800.0, fallback_wcet_ms: float = 250.0,
+                 use_projection: bool = True, net_ms: float = 0.0):
         self.case, self.agent, self.s1, self.v = case, agent, stage1, verifier
         self.s3 = SelfCorrection(verifier) if verifier is not None else None
         self.deadline_ms, self.k_max, self.verify_budget_ms = deadline_ms, k_max, verify_budget_ms
-        self.llm_q, self.use_projection, self.net_ms = llm_latency_quantile_ms, use_projection, net_ms
+        self.llm_q, self.fallback_wcet_ms = llm_latency_quantile_ms, fallback_wcet_ms
+        self.use_projection, self.net_ms = use_projection, net_ms
 
     def step(self, obs: Telemetry, task: str) -> CycleLog:
         case_now = obs.to_case(self.case)
@@ -99,8 +101,8 @@ class GuardedController:
                 log.source = "llm" if k == 0 else ("projection" if feedback and plan and all(
                     a.rationale.startswith("certified") for a in plan) else "llm_revised")
                 break
-            # deadline guard before another LLM round
-            if elapsed + self.llm_q + self.verify_budget_ms > self.deadline_ms or k == self.k_max:
+            # deadline guard before another LLM round (Proposition 1)
+            if elapsed + self.llm_q + self.verify_budget_ms + self.fallback_wcet_ms > self.deadline_ms or k == self.k_max:
                 t0 = time.perf_counter()
                 log.executed = self.s3.safe_fallback(case_now) if self.s3 is not None else [ControlAction("no_op")]
                 dt = (time.perf_counter() - t0) * 1e3

@@ -59,6 +59,7 @@ class Stage2Result:
     latency_ms: float = 0.0
     surrogate_ms: float = 0.0
     exact_ms: float = 0.0
+    in_trust: bool = True
     reason: str = ""
 
 
@@ -124,7 +125,9 @@ class PhysicsVerifier:
             in_trust, bound, _ = self.cert.query(xn)
             lo_l = h_hat - bound[:, None]
             lo = lo_l if self.mode == "lipschitz" else np.minimum(lo, lo_l)
-        lo = lo - self.telemetry_margin
+        if self.telemetry_margin > 0.0:
+            lo = lo.copy()
+            lo[:, :2 * self.case.n_bus] -= self.telemetry_margin
         collapse = p_col >= self.calib.tau_collapse if self.mode != "point" else p_col >= 0.5
         t_sur = (time.perf_counter() - t0) * 1e3
         if lo.min() >= 0 and in_trust.all() and not collapse.any():
@@ -134,7 +137,7 @@ class PhysicsVerifier:
         else:
             dec = Decision.AMBIGUOUS
         res = Stage2Result(dec, dec == Decision.SAFE, False, float(lo.min()), float(h_hat.min()),
-                           surrogate_ms=t_sur, reason="surrogate")
+                           surrogate_ms=t_sur, in_trust=bool(in_trust.all()), reason="surrogate")
         if dec == Decision.UNSAFE:
             res.violations = self.describe(h_hat, names, c)
         elif dec == Decision.AMBIGUOUS:
