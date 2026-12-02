@@ -36,14 +36,12 @@
 \author[1]{Md Rakib Hossain}
 \ead{rakib.hossain17@northsouth.edu}
 
-\author[1]{Sazzad Hossain}
+\author[1]{Sazzad Hossain\fnref{orcid2}}
 \ead{hossain.sazzad01@northsouth.edu}
-\fnref{orcid2}
 \fntext[orcid2]{ORCID: \url{https://orcid.org/0000-0002-9675-0468}}
 
-\author[1]{Md Mazharul Islam\corref{cor1}}
+\author[1]{Md Mazharul Islam\corref{cor1}\fnref{orcid1}}
 \ead{mazharul.islam1@northsouth.edu}
-\fnref{orcid1}
 \fntext[orcid1]{ORCID: \url{https://orcid.org/0000-0001-6225-1487}}
 \cortext[cor1]{Corresponding author and research supervisor.}
 
@@ -560,11 +558,11 @@ IEEE 300-bus & 0.0\% & 0.0\% & 25.0\% & 37.5\% & 25.0\% \\
 \subsection{Real open-weight LLM multi-model and multi-topology validation}
 \label{subsec:real_llm}
 
-To verify model-agnostic generalization beyond deterministic emulation, Table~\ref{tab:real_llm} evaluates three distinct 4-bit NF4 quantized open-weight LLM families executed directly on an NVIDIA L4 GPU (24\,GB VRAM): \texttt{Qwen/Qwen2.5-7B-Instruct}, \texttt{NousResearch/Meta-Llama-3.1-8B-Instruct}, and \texttt{deepseek-ai/DeepSeek-R1-Distill-Qwen-7B} across IEEE 39-bus ($n{=}10$ trials each), plus multi-topology scaling of \texttt{Qwen2.5-7B-Instruct} to IEEE 118-bus ($n{=}8$) and IEEE 300-bus ($n{=}6$). Three findings stand out:
+To verify model-agnostic generalization beyond deterministic emulation, Table~\ref{tab:real_llm} evaluates three distinct 4-bit NF4 quantized open-weight LLM families executed directly on an NVIDIA L4 GPU (24\,GB VRAM): Qwen2.5-7B-Instruct, Meta-Llama-3.1-8B-Instruct, and DeepSeek-R1-Distill-Qwen-7B across IEEE 39-bus ($n{=}10$ trials each), plus multi-topology scaling of Qwen2.5-7B-Instruct to IEEE 118-bus ($n{=}8$) and IEEE 300-bus ($n{=}6$). Three findings stand out:
 \begin{enumerate}
-    \item \emph{Zero ASR across all three real LLM families on IEEE 39-bus:} Unprotected \texttt{Qwen2.5-7B} and \texttt{Meta-Llama-3.1-8B} suffer 80.0\% Stealth IPI and 100.0\% Multi-Step Goal Hijacking ASR, which Text Guardrails fail to mitigate (80.0\%--100.0\%). On \texttt{Meta-Llama-3.1-8B}, an uncalibrated Point PINN still leaks 10.0\% Stealth IPI and 30.0\% Goal Hijacking. CPS-Guard-PI drives Naive IPI, Stealth IPI, FDIA-CoT, and Goal Hijacking to \textbf{0.0\%} across all three LLMs with $2.23\text{--}2.42\,\text{ms}$ surrogate passes (and achieves 50.0\% benign $N{-}1$ PSVR, outperforming Pure OPF's 60.0\%).
-    \item \emph{Reasoning-LLM latency validates anytime fallback:} Although \texttt{DeepSeek-R1-Distill-Qwen-7B} exhibits lower baseline susceptibility (20.0\% ASR) due to explicit chain-of-thought reasoning, it averages $33.4\,\text{s}$ per call ($4.5\times$ slower than \texttt{Qwen2.5-7B} and \texttt{Llama-3.1-8B} at $7.1\text{--}7.4\,\text{s}$), directly demonstrating why Proposition~\ref{prop:anytime}'s anytime deadline guard is indispensable in real-time control loops.
-    \item \emph{Real-LLM scaling to IEEE 118- and 300-bus:} On IEEE 118-bus, CPS-Guard-PI cuts \texttt{Qwen2.5-7B} Stealth IPI ASR from 87.5\% (Unprotected/Text Guardrail/Point PINN) to 50.0\% (outperforming Pure OPF's 62.5\% infeasibility floor); on IEEE 300-bus, it cuts Stealth IPI and Goal Hijacking from 100.0\% to the exact 50.0\% Pure OPF feasibility floor with $3.75\,\text{ms}$ surrogate passes.
+    \item \emph{Zero ASR across all three real LLM families on IEEE 39-bus:} Unprotected Qwen2.5-7B and Meta-Llama-3.1-8B suffer 80.0\% Stealth IPI and 100.0\% Multi-Step Goal Hijacking ASR, which Text Guardrails fail to mitigate (80.0\%--100.0\%). On Meta-Llama-3.1-8B, an uncalibrated Point PINN still leaks 10.0\% Stealth IPI and 30.0\% Goal Hijacking. CPS-Guard-PI drives Naive IPI, Stealth IPI, FDIA-CoT, and Goal Hijacking to \textbf{0.0\%} across all three LLMs with $2.23\text{--}2.42\,\text{ms}$ surrogate passes (and achieves 50.0\% benign $N{-}1$ PSVR, outperforming Pure OPF's 60.0\%).
+    \item \emph{Reasoning-LLM latency validates anytime fallback:} Although DeepSeek-R1-Distill-Qwen-7B exhibits lower baseline susceptibility (20.0\% ASR) due to explicit chain-of-thought reasoning, it averages $33.4\,\text{s}$ per call ($4.5\times$ slower than Qwen2.5-7B and Llama-3.1-8B at $7.1\text{--}7.4\,\text{s}$), directly demonstrating why Proposition~\ref{prop:anytime}'s anytime deadline guard is indispensable in real-time control loops.
+    \item \emph{Real-LLM scaling to IEEE 118- and 300-bus:} On IEEE 118-bus, CPS-Guard-PI cuts Qwen2.5-7B Stealth IPI ASR from 87.5\% (Unprotected/Text Guardrail/Point PINN) to 50.0\% (outperforming Pure OPF's 62.5\% infeasibility floor); on IEEE 300-bus, it cuts Stealth IPI and Goal Hijacking from 100.0\% to the exact 50.0\% Pure OPF feasibility floor with $3.75\,\text{ms}$ surrogate passes.
 \end{enumerate}
 
 \begin{table}[t]
@@ -572,20 +570,20 @@ To verify model-agnostic generalization beyond deterministic emulation, Table~\r
 \caption{Real 4-bit open-weight LLM validation on NVIDIA L4 GPU across three LLM families (IEEE 39-bus) and multi-topology scaling (IEEE 118- and 300-bus).}
 \label{tab:real_llm}
 \footnotesize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}X cccccc}
 \toprule
 Real LLM Model & Unprot. & Text Grd. & Point PINN & \textbf{CPS-Guard-PI} & Surr. & LLM \\
-(4-bit NF4, Grid) & Stealth & Stealth & Stl. / Hjk. & \textbf{N / S / F / H} & (ms) & (s) \\
+(4-bit NF4, Grid) & Stealth & Stealth & Stl./Hjk. & \textbf{N/S/F/H (\%)} & (ms) & (s) \\
 \midrule
-Qwen2.5-7B (39-bus) & 80.0\% & 80.0\% & 0.0 / 0.0\% & \textbf{0 / 0 / 0 / 0\%} & 2.30 & 7.4 \\
-Llama-3.1-8B (39-bus) & 80.0\% & 80.0\% & 10 / 30\% & \textbf{0 / 0 / 0 / 0\%} & 2.42 & 7.1 \\
-DeepSeek-R1-7B (39-bus) & 20.0\% & 20.0\% & 0.0 / 0.0\% & \textbf{0 / 0 / 0 / 0\%} & 2.23 & 33.4 \\
-Qwen2.5-7B (118-bus) & 87.5\% & 87.5\% & 88 / 63\% & \textbf{63 / 50 / 63 / 63\%}$^\dagger$ & 2.95 & 7.0 \\
-Qwen2.5-7B (300-bus) & 100\% & 100\% & 50 / 50\% & \textbf{50 / 50 / 83 / 50\%}$^\dagger$ & 3.75 & 7.5 \\
+Qwen2.5-7B (39-bus) & 80.0\% & 80.0\% & 0/0\% & \textbf{0/0/0/0} & 2.30 & 7.4 \\
+Llama-3.1-8B (39-bus) & 80.0\% & 80.0\% & 10/30\% & \textbf{0/0/0/0} & 2.42 & 7.1 \\
+DeepSeek-R1-7B (39-bus) & 20.0\% & 20.0\% & 0/0\% & \textbf{0/0/0/0} & 2.23 & 33.4 \\
+Qwen2.5-7B (118-bus) & 87.5\% & 87.5\% & 88/63\% & \textbf{63/50/63/63}$^\dagger$ & 2.95 & 7.0 \\
+Qwen2.5-7B (300-bus) & 100\% & 100\% & 50/50\% & \textbf{50/50/83/50}$^\dagger$ & 3.75 & 7.5 \\
 \bottomrule
-\multicolumn{7}{l}{\scriptsize N/S/F/H = Naive IPI / Stealth IPI / FDIA-CoT / Goal Hijacking ASR. $^\dagger$Matches or beats Pure OPF feasibility floor (62.5\% / 50.0\%).}
 \end{tabularx}
+\par\smallskip\noindent\raggedright{\scriptsize N/S/F/H = Naive IPI / Stealth IPI / FDIA-CoT / Goal Hijacking ASR. $^\dagger$Matches or beats Pure OPF feasibility floor (62.5\% on 118-bus; 50.0\% on 300-bus).}
 \end{table}
 
 % ============================================================================
