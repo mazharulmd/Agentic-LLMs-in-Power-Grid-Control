@@ -139,13 +139,6 @@ G.~S. Misyris, A.~Venzke, S.~Chatzivasileiadis, Physics-informed neural
 \newblock \href {https://doi.org/10.1109/PESGM41954.2020.9282004}
   {\path{doi:10.1109/PESGM41954.2020.9282004}}.
 
-\bibitem{sopegno2026transformer}
-L.~Sopegno, S.~Martini, A.~Fagiolini, P.~Livreri, G.~Cirrincione, K.~P.
-  Valavanis, Transformer-enhanced physics informed deep reinforcement learning
-  for quadrotor navigation, J. Intell. Robot. Syst. (2026).
-\newblock \href {https://doi.org/10.1007/s10846-026-02479-6}
-  {\path{doi:10.1007/s10846-026-02479-6}}.
-
 \bibitem{vovk2005algorithmic}
 V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic Learning in a Random World,
   Springer, New York, 2005.

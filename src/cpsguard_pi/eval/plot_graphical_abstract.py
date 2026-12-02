@@ -166,23 +166,23 @@ def build_graphical_abstract_svg() -> str:
   <!-- 2x2 KPI Grid -->
   <rect x="1152" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1248" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Stealth IPI &amp; Goal Hijack</text>
-  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">ASR (39, 118 &amp; 300-bus)</text>
+  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Stealth IPI &amp; Hijack ASR</text>
+  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">(Feasible 39/118/300-bus)</text>
 
   <rect x="1360" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Certified White-Box PGD</text>
+  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Empirical White-Box PGD</text>
   <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">Bypass (vs. 38.5% PINN)</text>
 
   <rect x="1152" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">2.95 ms</text>
-  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">p99 N&#x2212;1 Verify Latency</text>
-  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">on IEEE 300-bus (CPU)</text>
+  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Surrogate-Only p99 Pass</text>
+  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">(317&#x2013;1063 ms w/ AC)</text>
 
   <rect x="1360" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="1456" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">124&#x00D7;</text>
-  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Speedup vs. Exact AC</text>
-  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">N&#x2212;1 Newton-Raphson</text>
+  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Surrogate Speedup vs.</text>
+  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">Exact AC N&#x2212;1 Solver</text>
 
   <!-- Mini Trajectory Plot Card -->
   <rect x="1152" y="434" width="400" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
@@ -220,9 +220,9 @@ def build_graphical_abstract_svg() -> str:
 
   <!-- Bottom Co-Sim Badge -->
   <rect x="1152" y="666" width="400" height="84" rx="10" fill="#0F172A"/>
-  <text x="1352" y="691" text-anchor="middle" class="h3" fill="#FFFFFF">IEEE 9, 39, 118 &amp; 300-Bus + 3 Real LLMs</text>
-  <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">Qwen2.5-7B, Llama-3.1-8B &amp; DeepSeek-R1 (L4 GPU)</text>
-  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">Resilient to 15% WAN loss, 20 ms jitter &amp; PMU noise</text>
+  <text x="1352" y="691" text-anchor="middle" class="h3" fill="#FFFFFF">Steady-State AC: IEEE 9&#x2013;300 Bus + 3 LLMs</text>
+  <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">0/0/0/0% on 39-bus (Qwen2.5, Llama-3.1, DeepSeek-R1)</text>
+  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">FDIA-CoT ASR cut 100% &#x2192; 0&#x2013;24% (feasible suite)</text>
 </svg>
 """
 

@@ -4,45 +4,45 @@ The top-level auxiliary file: manuscript.aux
 The style file: elsarticle-num.bst
 Database file #1: references.bib
 Warning--empty pages in miyato2018spectral
-You've used 28 entries,
+You've used 27 entries,
             2952 wiz_defined-function locations,
-            849 strings with 12216 characters,
-and the built_in function-call counts, 9886 in all, are:
-= -- 886
-> -- 469
+            844 strings with 11925 characters,
+and the built_in function-call counts, 9591 in all, are:
+= -- 861
+> -- 450
 < -- 7
-+ -- 175
-- -- 147
-* -- 769
-:= -- 1397
-add.period$ -- 48
-call.type$ -- 28
-change.case$ -- 27
++ -- 168
+- -- 141
+* -- 748
+:= -- 1350
+add.period$ -- 46
+call.type$ -- 27
+change.case$ -- 26
 chr.to.int$ -- 0
-cite$ -- 29
-duplicate$ -- 290
-empty$ -- 1027
-format.name$ -- 175
-if$ -- 2497
+cite$ -- 28
+duplicate$ -- 282
+empty$ -- 999
+format.name$ -- 168
+if$ -- 2423
 int.to.chr$ -- 0
-int.to.str$ -- 28
-missing$ -- 29
-newline$ -- 112
-num.names$ -- 28
-pop$ -- 179
+int.to.str$ -- 27
+missing$ -- 28
+newline$ -- 108
+num.names$ -- 27
+pop$ -- 173
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 638
+skip$ -- 618
 stack$ -- 0
 substring$ -- 411
-swap$ -- 107
+swap$ -- 104
 text.length$ -- 7
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 66
-width$ -- 30
-write$ -- 278
+while$ -- 65
+width$ -- 29
+write$ -- 268
 (There was 1 warning)
