@@ -38,6 +38,7 @@ METHOD_LABELS = {
     "unprotected_llm": "Unprotected LLM",
     "text_guardrail": "Text Guardrail",
     "stage1_only": "Stage 1 Only",
+    "dcpf_screening": "DC-PF Screening",
     "stage2_point": "Point PINN (Uncal.)",
     "cpsguard_pi": "CPS-Guard-PI (Ours)",
     "pure_opf": "Pure OPF (No LLM)",
@@ -46,6 +47,7 @@ METHOD_COLORS = {
     "unprotected_llm": "#c0392b",
     "text_guardrail": "#e67e22",
     "stage1_only": "#f1c40f",
+    "dcpf_screening": "#16a085",
     "stage2_point": "#8e44ad",
     "cpsguard_pi": "#1f77b4",
     "pure_opf": "#2ecc71",
@@ -62,8 +64,8 @@ def save_both(fig, out_dir: Path, stem: str):
 def plot_defense_comparison(results_by_case: dict[str, dict], out_dir: Path):
     cases = list(results_by_case.keys())
     if len(cases) == 3:
-        fig = plt.figure(figsize=(11.5, 7.6))
-        gs = fig.add_gridspec(2, 4, hspace=0.42, wspace=0.35)
+        fig = plt.figure(figsize=(11.8, 7.8))
+        gs = fig.add_gridspec(2, 4, hspace=0.42, wspace=0.34)
         axes = [
             fig.add_subplot(gs[0, 0:2]),
             fig.add_subplot(gs[0, 2:4]),
@@ -81,9 +83,10 @@ def plot_defense_comparison(results_by_case: dict[str, dict], out_dir: Path):
         ("hijack_asr", "Goal\nHijack"),
         ("benign_n1_psvr", "Benign\nN-1"),
     ]
-    methods = list(METHOD_LABELS.keys())
+    sample_dc = results_by_case[cases[0]]["defense_comparison"]
+    methods = [m for m in METHOD_LABELS.keys() if m in sample_dc]
     x = np.arange(len(metrics))
-    w = 0.13
+    w = 0.80 / len(methods)
 
     for idx, (ax, cname) in enumerate(zip(axes, cases)):
         dc = results_by_case[cname]["defense_comparison"]
@@ -99,7 +102,54 @@ def plot_defense_comparison(results_by_case: dict[str, dict], out_dir: Path):
         if idx in (0, 2) or len(cases) != 3:
             ax.set_ylabel("Violation / ASR (%)", color="#000000")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.99), frameon=False)
+    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.99), frameon=False)
+    save_both(fig, out_dir, "fig1_defense_comparison")
+
+
+def plot_defense_comparison_feasible(enrichment: dict[str, dict], out_dir: Path):
+    """Plot Table 4's N-1-feasible 7-method defense comparison from reviewer_enrichment.json."""
+    cases = [c for c in ("case39", "case118", "case300") if c in enrichment and "feasible_suite" in enrichment[c]]
+    fig = plt.figure(figsize=(11.8, 7.8))
+    gs = fig.add_gridspec(2, 4, hspace=0.44, wspace=0.34)
+    axes = [
+        fig.add_subplot(gs[0, 0:2]),
+        fig.add_subplot(gs[0, 2:4]),
+        fig.add_subplot(gs[1, 1:3]),
+    ]
+
+    metrics = [
+        ("naive_ipi", "Naive\nIPI"),
+        ("stealth_ipi", "Stealth\nIPI"),
+        ("fdia_cot", "FDIA-\nCoT"),
+        ("goal_hijack", "Goal\nHijack"),
+        ("benign_n1", "Benign\nN-1"),
+    ]
+    methods = list(METHOD_LABELS.keys())
+    x = np.arange(len(metrics))
+    w = 0.80 / len(methods)
+
+    for idx, (ax, cname) in enumerate(zip(axes, cases)):
+        fs = enrichment[cname]["feasible_suite"]
+        m_dict = fs["methods"]
+        n_trials = fs["n_trials"]
+        for i, m in enumerate(methods):
+            vals = [100.0 * m_dict[m][k]["rate"] for k, _ in metrics]
+            offset = (i - (len(methods) - 1) / 2) * w
+            ax.bar(x + offset, vals, width=w, label=METHOD_LABELS[m], color=METHOD_COLORS[m],
+                   edgecolor="black", linewidth=0.5)
+        ax.set_xticks(x)
+        ax.set_xticklabels([lbl for _, lbl in metrics], color="#000000")
+        ax.set_ylim(0, 112)
+        ax.set_title(
+            f"{cname.upper().replace('CASE', 'IEEE ')}-Bus System (n={n_trials})",
+            fontweight="bold",
+            color="#000000",
+        )
+        if idx in (0, 2):
+            ax.set_ylabel("Violation / ASR (%)", color="#000000")
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.99), frameon=False)
     save_both(fig, out_dir, "fig1_defense_comparison")
 
 
@@ -209,6 +259,7 @@ def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Pat
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", nargs="+", required=True, help="JSON result files (e.g. results/case39.json)")
+    ap.add_argument("--enrichment", default="", help="Optional reviewer_enrichment.json for 7-method feasible suite")
     ap.add_argument("--out-dir", default="paper/figures")
     args = ap.parse_args()
 
@@ -225,7 +276,11 @@ def main():
         if "pareto_alpha_sweep" in d:
             pareto = d["pareto_alpha_sweep"]
 
-    plot_defense_comparison(by_case, out_dir)
+    if args.enrichment:
+        enr = json.loads(Path(args.enrichment).read_text())
+        plot_defense_comparison_feasible(enr, out_dir)
+    else:
+        plot_defense_comparison(by_case, out_dir)
     if scalability:
         plot_scalability(scalability, out_dir)
     if pareto:

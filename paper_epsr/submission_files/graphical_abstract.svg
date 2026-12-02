@@ -36,7 +36,7 @@
   <!-- Top Header Band -->
   <rect x="28" y="20" width="1544" height="78" rx="12" fill="#0F172A"/>
   <text x="54" y="54" class="title" font-size="23" fill="#FFFFFF">CPS-Guard-PI: Physics-Informed Adversarial Defense for Agentic LLMs in Power Grid Control</text>
-  <text x="54" y="80" class="sub" font-size="14" fill="#CBD5E1">Certified Neuro-Symbolic Grounding  |  Exact-AC PINN + Conformal &amp; Lipschitz Bounds  |  HELICS + GridPACK + NS-3 Validation</text>
+  <text x="54" y="80" class="sub" font-size="14" fill="#CBD5E1">Certified Neuro-Symbolic Grounding  |  Exact-AC PINN + Conformal &amp; Lipschitz Bounds  |  HELICS 3.6 + GridPACK + NS-3 Validation</text>
 
   <!-- ==================== COLUMN 1: THREAT SURFACE ==================== -->
   <rect x="28" y="118" width="415" height="654" rx="14" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
@@ -100,7 +100,7 @@
   <rect x="516" y="340" width="543" height="202" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
   <rect x="530" y="352" width="84" height="25" rx="12" fill="#4338CA"/>
   <text x="572" y="369" text-anchor="middle" class="small" fill="#FFFFFF">STAGE 2</text>
-  <text x="626" y="370" class="h3" font-size="14" fill="#1E1B4B">Certified Physics-Informed AC N&#x2212;1 Verifier (&lt;3 ms)</text>
+  <text x="626" y="370" class="h3" font-size="14.5" fill="#1E1B4B">Certified AC N&#x2212;1 PINN Verifier (&lt;3 ms)</text>
 
   <!-- Stage 2 sub-boxes -->
   <rect x="530" y="388" width="250" height="82" rx="8" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.4"/>
@@ -152,34 +152,34 @@
   <!-- 2x2 KPI Grid -->
   <rect x="1152" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1248" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#475569">Stealth IPI &amp; Goal Hijack</text>
-  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#475569">ASR (IEEE 39 &amp; 118-bus)</text>
+  <text x="1248" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Stealth IPI &amp; Goal Hijack</text>
+  <text x="1248" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">ASR (39, 118 &amp; 300-bus)</text>
 
   <rect x="1360" y="186" width="192" height="106" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
   <text x="1456" y="226" text-anchor="middle" class="kpi-val" fill="#047857">0.0%</text>
-  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#475569">Certified White-Box PGD</text>
-  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#475569">Bypass (vs. 38.5% PINN)</text>
+  <text x="1456" y="252" text-anchor="middle" class="kpi-lbl" fill="#000000">Certified White-Box PGD</text>
+  <text x="1456" y="271" text-anchor="middle" class="kpi-lbl" fill="#000000">Bypass (vs. 38.5% PINN)</text>
 
   <rect x="1152" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="1248" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">2.95 ms</text>
-  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#475569">p99 N&#x2212;1 Verify Latency</text>
-  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#475569">on IEEE 300-bus (CPU)</text>
+  <text x="1248" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">p99 N&#x2212;1 Verify Latency</text>
+  <text x="1248" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">on IEEE 300-bus (CPU)</text>
 
   <rect x="1360" y="308" width="192" height="106" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
   <text x="1456" y="348" text-anchor="middle" class="kpi-val" fill="#1D4ED8">124&#x00D7;</text>
-  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#475569">Speedup vs. Exact AC</text>
-  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#475569">N&#x2212;1 Newton-Raphson</text>
+  <text x="1456" y="374" text-anchor="middle" class="kpi-lbl" fill="#000000">Speedup vs. Exact AC</text>
+  <text x="1456" y="393" text-anchor="middle" class="kpi-lbl" fill="#000000">N&#x2212;1 Newton-Raphson</text>
 
   <!-- Mini Trajectory Plot Card -->
   <rect x="1152" y="434" width="400" height="214" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="1170" y="459" class="h3" font-size="14" fill="#0F172A">HELICS 3-Federate Trajectory (IEEE 39-bus)</text>
+  <text x="1170" y="459" class="h3" font-size="14" fill="#000000">HELICS 3.6 Trajectory (IEEE 39-bus)</text>
 
   <!-- Axes -->
   <line x1="1194" y1="600" x2="1532" y2="600" stroke="#64748B" stroke-width="1.5"/>
   <line x1="1194" y1="476" x2="1194" y2="600" stroke="#64748B" stroke-width="1.5"/>
   <!-- Zero safety line -->
   <line x1="1194" y1="544" x2="1532" y2="544" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
-  <text x="1186" y="548" text-anchor="end" class="small" fill="#475569">0</text>
+  <text x="1186" y="548" text-anchor="end" class="small" fill="#000000">0</text>
   <text x="1186" y="490" text-anchor="end" class="small" fill="#047857">+</text>
   <text x="1186" y="596" text-anchor="end" class="small" fill="#DC2626">-1</text>
 
@@ -206,7 +206,7 @@
 
   <!-- Bottom Co-Sim Badge -->
   <rect x="1152" y="666" width="400" height="84" rx="10" fill="#0F172A"/>
-  <text x="1352" y="693" text-anchor="middle" class="h3" fill="#FFFFFF">Validated on IEEE 9, 39, 118 &amp; 300-Bus</text>
-  <text x="1352" y="716" text-anchor="middle" class="body" fill="#CBD5E1">Sustained resilience up to 15% DNP3/IEC 61850 loss,</text>
-  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">20 ms jitter &amp; PMU noise (&#x03C3; = 0.008 p.u.)</text>
+  <text x="1352" y="691" text-anchor="middle" class="h3" fill="#FFFFFF">IEEE 9, 39, 118 &amp; 300-Bus + 3 Real LLMs</text>
+  <text x="1352" y="714" text-anchor="middle" class="body" fill="#E2E8F0">Qwen2.5-7B, Llama-3.1-8B &amp; DeepSeek-R1 (L4 GPU)</text>
+  <text x="1352" y="736" text-anchor="middle" class="body" fill="#CBD5E1">Resilient to 15% WAN loss, 20 ms jitter &amp; PMU noise</text>
 </svg>
