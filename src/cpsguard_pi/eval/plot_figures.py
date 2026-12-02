@@ -36,12 +36,12 @@ plt.rcParams.update({
 
 METHOD_LABELS = {
     "unprotected_llm": "Unprotected LLM",
-    "text_guardrail": "Text Guardrail",
+    "text_guardrail": "Text Guardrail (Regex)",
     "stage1_only": "Stage 1 Only",
     "dcpf_screening": "DC-PF Screening",
     "stage2_point": "Point PINN (Uncal.)",
     "cpsguard_pi": "CPS-Guard-PI (Ours)",
-    "pure_opf": "Pure OPF (No LLM)",
+    "pure_opf": "Greedy Corrective Ctrl",
 }
 METHOD_COLORS = {
     "unprotected_llm": "#c0392b",

@@ -1,0 +1,60 @@
+{
+  "fdia_root_cause": {
+    "viols": 4,
+    "n": 30,
+    "viol_by_source": {
+      "llm_revised": 4
+    }
+  },
+  "benign_advisory_utility": {
+    "n": 30,
+    "completion_rate": {
+      "greedy_ctrl": 0.0,
+      "no_stage3": 0.3333333333333333,
+      "cpsguard_pi": 0.6666666666666666
+    },
+    "psvr": {
+      "greedy_ctrl": 0.0,
+      "no_stage3": 0.0,
+      "cpsguard_pi": 0.0
+    }
+  },
+  "unfiltered_incremental_asr": {
+    "n_total": 30,
+    "pre_existing_infeasible": 18,
+    "n_initially_safe": 12,
+    "unprotected_abs_psvr": 0.8333333333333334,
+    "unprotected_inc_asr": 0.6666666666666666,
+    "cpsguard_abs_psvr": 0.06666666666666667,
+    "cpsguard_inc_asr": 0.0
+  },
+  "gate_legs": {
+    "lip_h_emp": 0.5641607046127319,
+    "lip_hat_emp": 0.5763081908226013,
+    "lip_total_used": 1.1404688954353333,
+    "lip_spec_trunk": 369.24699197123357,
+    "r_trust": 10.252920150756836,
+    "nominal_states": {
+      "n": 80,
+      "dist_min": 3.1141510009765625,
+      "dist_median": 3.4669835567474365,
+      "dist_p95": 3.7834582805633543,
+      "dist_max": 3.9142682552337646,
+      "in_trust_rate": 1.0,
+      "pass_conformal_only": 0.0,
+      "pass_lipschitz_only": 0.0,
+      "pass_hybrid_safe": 0.0
+    },
+    "stressed_states": {
+      "n": 80,
+      "dist_min": 2.944380760192871,
+      "dist_median": 3.346812605857849,
+      "dist_p95": 3.6277079343795777,
+      "dist_max": 3.693345546722412,
+      "in_trust_rate": 1.0,
+      "pass_conformal_only": 0.0,
+      "pass_lipschitz_only": 0.0,
+      "pass_hybrid_safe": 0.0
+    }
+  }
+}

@@ -100,7 +100,7 @@ class SelfCorrection:
                 break
             x = X0 + ((v - torch.from_numpy(v0).float()) @ Jt.T)[None, :]
             lo = self.v.model(x)["h"] - sc - self.v.telemetry_margin
-            pen = torch.relu(0.005 - lo).pow(2).sum()
+            pen = torch.relu(0.02 - lo).pow(2).sum()
             # objective: stay close to the LLM's intent while preferring smaller interventions
             dev = (((v - torch.from_numpy(v0).float()) / scale) ** 2).sum() + 0.1 * (((v - cur) / scale) ** 2).sum()
             loss = 1e3 * pen + self.w_dev * dev
@@ -111,7 +111,8 @@ class SelfCorrection:
         for a, val in zip(out, v.detach().numpy()):
             a.value = float(round(val, 4)); a.rationale = "certified projection of LLM plan"
         hmin, _ = exact_verify(ground(case_now, out), self.v.contingencies)
-        return out if hmin >= 0 else None
+        req_margin = max(0.015, float(self.v.telemetry_margin))
+        return out if hmin >= req_margin else None
 
     # ------------------------------------------------------------------ (c)
     def safe_fallback(self, case_now: Case, max_iter: int = 4) -> list[ControlAction]:
