@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 10:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  2 DEC 2026 10:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -89,7 +89,7 @@ File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
 \@sep=\skip50
 \@@sep=\skip51
 
-(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
+(./manuscript.spl) (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip52
 \bibsep=\skip53
@@ -100,8 +100,7 @@ LaTeX Info: Redefining \cite on input line 694.
 \openout3 = `manuscript.spl'.
 
 \appnamewidth=\dimen147
-) (./epsr.sty
-(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
+) (./epsr.sty (/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
 )
 (/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
@@ -490,7 +489,7 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 26.
 \c@proposition=\count311
 \c@assumption=\count312
 
-No file manuscript.aux.
+(./manuscript.aux)
 \openout1 = `manuscript.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
@@ -511,6 +510,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
 LaTeX Font Info:    ... okay on input line 34.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
 LaTeX Font Info:    ... okay on input line 34.
+
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count313
@@ -574,6 +574,7 @@ Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring ON on input line 34.
+(./manuscript.out) (./manuscript.out)
 \@outlinefile=\write4
 \openout4 = `manuscript.out'.
 
@@ -581,125 +582,12 @@ Package hyperref Info: Link coloring ON on input line 34.
 
 pdfTeX warning: pdflatex (file ./submission_files/graphical_abstract.pdf): PDF 
 inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/graphical_abstract.pdf, id=4, 1204.5pt x 602.25pt>
+<submission_files/graphical_abstract.pdf, id=100, 1204.5pt x 602.25pt>
 File: submission_files/graphical_abstract.pdf Graphic file (type pdf)
 <use submission_files/graphical_abstract.pdf>
 Package pdftex.def Info: submission_files/graphical_abstract.pdf  used on input
  line 64.
 (pdftex.def)             Requested size: 426.79134pt x 213.4005pt.
-! Missing $ inserted.
-<inserted text> 
-                $
-l.71 ...ility to 52.0 vs. 29.0 pct reject-only (p_
-                                                  Holm<1e-4).
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-LaTeX Font Info:    Trying to load font information for U+msa on input line 71.
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 71.
-
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-
-! LaTeX Error: Command \item invalid in math mode.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.72 \item
-           Adaptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and...
-
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: Something's wrong--perhaps a missing \item.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.72 \item A
-            daptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and...
-
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: Something's wrong--perhaps a missing \item.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.72 \item A
-            daptive Threat E (94 pct AMBIGUOUS) yields 0/100 4s overruns and...
-
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: Command \end{itemize} invalid in math mode.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.73 \end{highlights}
-                     
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: Something's wrong--perhaps a missing \item.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.73 \end{highlights}
-                     
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-! LaTeX Error: Something's wrong--perhaps a missing \item.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.73 \end{highlights}
-                     
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.73 \end{highlights}
-                     
-I've inserted something that you may have forgotten.
-(See the <inserted text> above.)
-With luck, this will get me unwedged. But if you
-really didn't forget anything, try typing `2' now; then
-my insertion and my current dilemma will both disappear.
-
-
-Overfull \hbox (5.05055pt too wide) in paragraph at lines 71--73
-\OT1/cmr/m/n/12 4)\OML/cmm/m/it/12 :AdaptiveThreatE\OT1/cmr/m/n/12 (94\OML/cmm/
-m/it/12 pctAMBIGUOUS\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 yields\OT1/cmr/m/n/12 0\O
-ML/cmm/m/it/12 =\OT1/cmr/m/n/12 1004\OML/cmm/m/it/12 soverrunsand\OT1/cmr/m/n/1
-2 0\OML/cmm/m/it/12 =\OT1/cmr/m/n/12 100\OML/cmm/m/it/12 PSVR:$ 
- []
-
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\<def>-command' on input line 79.
@@ -754,9 +642,22 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 al_abstract.pdf>] [2
 
 ]
+LaTeX Font Info:    Trying to load font information for U+msa on input line 79.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 79.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 7
 9.
- (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
@@ -768,263 +669,23 @@ l.79 \end{frontmatter}
 
 
 ]
-
-Package natbib Warning: Citation `zimmerman2011matpower' on page 2 undefined on
- input line 89.
-
-
-Package natbib Warning: Citation `liang2017review' on page 2 undefined on input
- line 89.
-
-
-Package natbib Warning: Citation `majumder2024exploring' on page 2 undefined on
- input line 91.
-
-
-Package natbib Warning: Citation `huang2024large' on page 2 undefined on input 
-line 91.
-
-
-Package natbib Warning: Citation `kiasari2026agentic' on page 2 undefined on in
-put line 91.
-
-
-Package natbib Warning: Citation `zhou2026advancing' on page 2 undefined on inp
-ut line 91.
-
-
-Package natbib Warning: Citation `cheng2026secure' on page 2 undefined on input
- line 95.
-
-
-Package natbib Warning: Citation `chen2026security' on page 2 undefined on inpu
-t line 95.
-
-
-Package natbib Warning: Citation `du2026llmloop' on page 2 undefined on input l
-ine 95.
-
-
-Package natbib Warning: Citation `greshake2023not' on page 2 undefined on input
- line 95.
-
-
-Package natbib Warning: Citation `liu2011false' on page 2 undefined on input li
-ne 95.
-
-
-Package natbib Warning: Citation `liang2017review' on page 2 undefined on input
- line 95.
-
-
-Package natbib Warning: Citation `inan2023llama' on page 2 undefined on input l
-ine 95.
-
-
-Package natbib Warning: Citation `rebedea2023nemo' on page 2 undefined on input
- line 95.
-
-
-Package natbib Warning: Citation `raissi2019physics' on page 2 undefined on inp
-ut line 95.
-
-
-Package natbib Warning: Citation `nellikkath2022physics' on page 2 undefined on
- input line 95.
-
-
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.96 
-      [2] [3]
-
-LaTeX Warning: Reference `sec:related' on page 4 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:threat' on page 4 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:proposed' on page 4 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:impl' on page 4 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:results' on page 4 undefined on input line 105.
-
-
-LaTeX Warning: Reference `sec:discussion' on page 4 undefined on input line 105
-.
-
-
-LaTeX Warning: Reference `sec:conclusion' on page 4 undefined on input line 105
-.
-
-
-Package natbib Warning: Citation `kiasari2026agentic' on page 4 undefined on in
-put line 118.
-
-
-Package natbib Warning: Citation `zhou2026advancing' on page 4 undefined on inp
-ut line 118.
-
-
-Package natbib Warning: Citation `zhou2026digitaltwin' on page 4 undefined on i
-nput line 118.
-
-
-Package natbib Warning: Citation `hasan2026agentic' on page 4 undefined on inpu
-t line 118.
-
-
-Package natbib Warning: Citation `zhou2026advancing' on page 4 undefined on inp
-ut line 118.
-
-
-Package natbib Warning: Citation `zhou2026digitaltwin' on page 4 undefined on i
-nput line 118.
-
-
-Package natbib Warning: Citation `lee2026toward' on page 4 undefined on input l
-ine 118.
-
-[4]
-
-Package natbib Warning: Citation `greshake2023not' on page 5 undefined on input
- line 123.
-
-
-Package natbib Warning: Citation `inan2023llama' on page 5 undefined on input l
-ine 123.
-
-
-Package natbib Warning: Citation `rebedea2023nemo' on page 5 undefined on input
- line 123.
-
-
-Package natbib Warning: Citation `cheng2026secure' on page 5 undefined on input
- line 123.
-
-
-Package natbib Warning: Citation `chen2026security' on page 5 undefined on inpu
-t line 123.
-
-
-Package natbib Warning: Citation `du2026llmloop' on page 5 undefined on input l
-ine 123.
-
-
-Package natbib Warning: Citation `pan2026generative' on page 5 undefined on inp
-ut line 123.
-
-
-Package natbib Warning: Citation `raissi2019physics' on page 5 undefined on inp
-ut line 128.
-
-
-Package natbib Warning: Citation `misyris2020physics' on page 5 undefined on in
-put line 128.
-
-
-Package natbib Warning: Citation `nellikkath2022physics' on page 5 undefined on
- input line 128.
-
-
-Package natbib Warning: Citation `vovk2005algorithmic' on page 5 undefined on i
-nput line 128.
-
-
-Package natbib Warning: Citation `lei2018distribution' on page 5 undefined on i
-nput line 128.
-
-
-Package natbib Warning: Citation `gibbs2021adaptive' on page 5 undefined on inp
-ut line 128.
-
-
-Package natbib Warning: Citation `miyato2018spectral' on page 5 undefined on in
-put line 128.
-
-
-LaTeX Warning: Reference `tab:sota' on page 5 undefined on input line 128.
-
-
+l.95 P
+      lacing autonomous LLMs inside transmission control loops creates acute...
+[2] [3] [4]
 Underfull \hbox (badness 10000) in paragraph at lines 132--132
 []\T1/cmr/m/n/10 Table 1: |Qual-i-ta-tive po-si-tion-ing ma-trix com-par-ing CP
 S-Guard-PI against con-cep-tual paradigms
  []
 
-
-Package natbib Warning: Citation `majumder2024exploring' on page 5 undefined on
- input line 149.
-
-
-Package natbib Warning: Citation `kiasari2026agentic' on page 5 undefined on in
-put line 149.
-
-
-Package natbib Warning: Citation `inan2023llama' on page 5 undefined on input l
-ine 149.
-
-
-Package natbib Warning: Citation `rebedea2023nemo' on page 5 undefined on input
- line 149.
-
-
-Package natbib Warning: Citation `zimmerman2011matpower' on page 5 undefined on
- input line 149.
-
-
-Package natbib Warning: Citation `liu2011false' on page 5 undefined on input li
-ne 149.
-
-
-Package natbib Warning: Citation `nellikkath2022physics' on page 5 undefined on
- input line 149.
-
-
-Package natbib Warning: Citation `misyris2020physics' on page 5 undefined on in
-put line 149.
-
-
-Package natbib Warning: Citation `cheng2026secure' on page 5 undefined on input
- line 149.
-
-
-Package natbib Warning: Citation `lee2026toward' on page 5 undefined on input l
-ine 149.
-
-
-LaTeX Warning: Reference `tab:notations' on page 5 undefined on input line 159.
-
-
-
-Package natbib Warning: Citation `du2026llmloop' on page 5 undefined on input l
-ine 159.
-
-
-Package natbib Warning: Citation `palmintier2017design' on page 5 undefined on 
-input line 159.
-
-
-LaTeX Warning: Reference `fig:arch' on page 5 undefined on input line 159.
-
 [5]
-
-Package natbib Warning: Citation `palmer2016gridpack' on page 6 undefined on in
-put line 161.
-
-
-Package natbib Warning: Citation `riley2010ns3' on page 6 undefined on input li
-ne 161.
-
-
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_1.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_1.pdf, id=105, 1053.9375pt x 496.85625pt>
+<submission_files/Figure_1.pdf, id=302, 1053.9375pt x 496.85625pt>
 File: submission_files/Figure_1.pdf Graphic file (type pdf)
 <use submission_files/Figure_1.pdf>
 Package pdftex.def Info: submission_files/Figure_1.pdf  used on input line 198.
@@ -1036,19 +697,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 199--199
 ed with the live HELICS co-simulation
  []
 
-
-LaTeX Warning: Reference `fig:threats' on page 6 undefined on input line 206.
-
 [6] [7 <./submission_files/Figure_1.pdf>]
-
-Package natbib Warning: Citation `liu2011false' on page 8 undefined on input li
-ne 209.
-
-
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_2.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_2.pdf, id=156, 1053.9375pt x 376.40625pt>
+<submission_files/Figure_2.pdf, id=357, 1053.9375pt x 376.40625pt>
 File: submission_files/Figure_2.pdf Graphic file (type pdf)
 <use submission_files/Figure_2.pdf>
 Package pdftex.def Info: submission_files/Figure_2.pdf  used on input line 217.
@@ -1060,21 +713,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 218--218
 ase-line fail-ures, and CPS-Guard-PI
  []
 
-
-LaTeX Warning: Reference `alg:cpsguard' on page 8 undefined on input line 226.
-
-
-LaTeX Warning: Reference `alg:offline' on page 8 undefined on input line 226.
-
 [8 <./submission_files/Figure_2.pdf>] [9]
-
-LaTeX Warning: Reference `fig:stage23' on page 10 undefined on input line 255.
-
-
 
 pdfTeX warning: pdflatex (file ./submission_files/Figure_3.pdf): PDF inclusion:
  found PDF version <1.7>, but at most version <1.5> allowed
-<submission_files/Figure_3.pdf, id=192, 1053.9375pt x 376.40625pt>
+<submission_files/Figure_3.pdf, id=393, 1053.9375pt x 376.40625pt>
 File: submission_files/Figure_3.pdf Graphic file (type pdf)
 <use submission_files/Figure_3.pdf>
 Package pdftex.def Info: submission_files/Figure_3.pdf  used on input line 259.
@@ -1094,47 +737,7 @@ Overfull \hbox (22.96416pt too wide) detected at line 335
 cmr/m/n/12 = [] []\OML/cmm/m/it/12 :
  []
 
-[12]
-
-Package natbib Warning: Citation `vovk2005algorithmic' on page 13 undefined on 
-input line 343.
-
-
-Package natbib Warning: Citation `lei2018distribution' on page 13 undefined on 
-input line 343.
-
-
-LaTeX Warning: Reference `eq:conf_bound' on page 13 undefined on input line 343
-.
-
-
-LaTeX Warning: Reference `eq:conf_fp' on page 13 undefined on input line 343.
-
-
-LaTeX Warning: Reference `subsec:defense' on page 13 undefined on input line 35
-5.
-
-
-LaTeX Warning: Reference `eq:conf_fp' on page 13 undefined on input line 355.
-
-[13]
-
-Package natbib Warning: Citation `gibbs2021adaptive' on page 14 undefined on in
-put line 358.
-
-
-LaTeX Warning: Reference `tab:scale' on page 14 undefined on input line 365.
-
-
-LaTeX Warning: Reference `tab:complexity' on page 14 undefined on input line 36
-8.
-
-[14]
-
-Package natbib Warning: Citation `zimmerman2011matpower' on page 15 undefined o
-n input line 401.
-
-
+[12] [13] [14]
 Underfull \hbox (badness 1297) in paragraph at lines 401--402
 []\T1/cmr/m/n/12 Experiments span IEEE 9-bus ($\OML/cmm/m/it/12 L[]\OT1/cmr/m/n
 /12 9$\T1/cmr/m/n/12 ), 39-bus ($\OML/cmm/m/it/12 L[]\OT1/cmr/m/n/12 46$\T1/cmr
@@ -1151,37 +754,15 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 407.
 
-
-LaTeX Warning: Reference `tab:defense' on page 16 undefined on input line 410.
-
-
-LaTeX Warning: Reference `fig:defense' on page 16 undefined on input line 410.
-
-
-LaTeX Warning: Reference `tab:ablation' on page 16 undefined on input line 410.
-
-
-
-LaTeX Warning: Reference `tab:ablation' on page 16 undefined on input line 414.
-
-
 [16]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 416.
-
-
-LaTeX Warning: Reference `fig:profiles' on page 17 undefined on input line 416.
-
-
 
 Underfull \hbox (badness 1502) in paragraph at lines 416--417
 []\T1/cmr/m/it/12 Zero fast \T1/cmtt/m/it/12 SAFE\T1/cmr/m/it/12 , HELICS, and 
 un-seen out-ages: \T1/cmr/m/n/12 On 39-bus ($\OML/cmm/m/it/12 n[]\OT1/cmr/m/n/1
 2 80$\T1/cmr/m/n/12 ), 
  []
-
-
-LaTeX Warning: Reference `tab:pinn_s3' on page 17 undefined on input line 419.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 423--423
@@ -1198,10 +779,6 @@ nd 300-bus ($\OML/cmm/m/it/10 n[]\OT1/cmr/m/n/10 10$\T1/cmr/m/n/10 ), sep-a-rat
  []
 
 
-LaTeX Warning: Reference `tab:ablation' on page 17 undefined on input line 457.
-
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 462--462
 []\T1/cmr/m/n/10 Table 5: |Large-scale IEEE 39-bus ($\OML/cmm/m/it/10 n[]\OT1/c
 mr/m/n/10 100$\T1/cmr/m/n/10 ) se-cu-rity, residual-aware stealth FDIA, adap-ti
@@ -1214,7 +791,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 488--488
 , spec-tral bound $\OML/cmm/m/it/10 L[]$\T1/cmr/m/n/10 , and Stage 3
  []
 
-<submission_files/Figure_4.pdf, id=312, 716.5973pt x 536.61667pt>
+<submission_files/Figure_4.pdf, id=525, 716.5973pt x 536.61667pt>
 File: submission_files/Figure_4.pdf Graphic file (type pdf)
 <use submission_files/Figure_4.pdf>
 Package pdftex.def Info: submission_files/Figure_4.pdf  used on input line 507.
@@ -1226,7 +803,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 508--508
 0 1$ \T1/cmr/m/n/10 PSVR across seven de-fenses on IEEE 39-bus, 118-bus, and
  []
 
-<submission_files/Figure_5.pdf, id=313, 674.47902pt x 233.74527pt>
+<submission_files/Figure_5.pdf, id=526, 674.47902pt x 233.74527pt>
 File: submission_files/Figure_5.pdf Graphic file (type pdf)
 <use submission_files/Figure_5.pdf>
 Package pdftex.def Info: submission_files/Figure_5.pdf  used on input line 514.
@@ -1238,12 +815,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 515--515
 th IPI; (b) live HELICS safety-
  []
 
-
-LaTeX Warning: Reference `tab:scale' on page 17 undefined on input line 522.
-
-
-LaTeX Warning: Reference `fig:scale' on page 17 undefined on input line 522.
-
 [17]
 Underfull \hbox (badness 10000) in paragraph at lines 526--526
 []\T1/cmr/m/n/10 Table 7: |Iso-lated PINN re-jec-tion la-tency ver-sus Python N
@@ -1251,7 +822,7 @@ ewton-Raphson AC $\OML/cmm/m/it/10 N[]\OT1/cmr/m/n/10 1$ \T1/cmr/m/n/10 (base p
 lus 5
  []
 
-<submission_files/Figure_6.pdf, id=323, 379.83862pt x 276.43274pt>
+<submission_files/Figure_6.pdf, id=540, 379.83862pt x 276.43274pt>
 File: submission_files/Figure_6.pdf Graphic file (type pdf)
 <use submission_files/Figure_6.pdf>
 Package pdftex.def Info: submission_files/Figure_6.pdf  used on input line 544.
@@ -1275,14 +846,8 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 549.
 
-
-LaTeX Warning: Reference `eq:conf_fp' on page 18 undefined on input line 552.
-
-
-LaTeX Warning: Reference `fig:pareto' on page 18 undefined on input line 552.
-
 [18] [19]
-<submission_files/Figure_7.pdf, id=340, 640.75078pt x 237.21121pt>
+<submission_files/Figure_7.pdf, id=554, 640.75078pt x 237.21121pt>
 File: submission_files/Figure_7.pdf Graphic file (type pdf)
 <use submission_files/Figure_7.pdf>
 Package pdftex.def Info: submission_files/Figure_7.pdf  used on input line 556.
@@ -1296,12 +861,6 @@ E\T1/cmr/m/n/10 , exact-
  []
 
 [20 <./submission_files/Figure_4.pdf> <./submission_files/Figure_5.pdf>]
-
-LaTeX Warning: Reference `tab:robust' on page 21 undefined on input line 564.
-
-
-LaTeX Warning: Reference `fig:robust' on page 21 undefined on input line 564.
-
 [21 <./submission_files/Figure_6.pdf> <./submission_files/Figure_7.pdf>]
 Underfull \hbox (badness 10000) in paragraph at lines 568--568
 []\T1/cmr/m/n/10 Table 8: |White-box PGD by-pass and NS-3 WAN sen-si-tiv-ity on
@@ -1309,7 +868,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 568--568
 tes
  []
 
-<submission_files/Figure_8.pdf, id=751, 636.41609pt x 241.58757pt>
+<submission_files/Figure_8.pdf, id=964, 636.41609pt x 241.58757pt>
 File: submission_files/Figure_8.pdf Graphic file (type pdf)
 <use submission_files/Figure_8.pdf>
 Package pdftex.def Info: submission_files/Figure_8.pdf  used on input line 587.
@@ -1321,47 +880,37 @@ Underfull \hbox (badness 10000) in paragraph at lines 588--588
 s; (b) Stealth IPI PSVR un-der WAN
  []
 
-
-LaTeX Warning: Reference `tab:real_llm' on page 22 undefined on input line 595.
-
-
 [22 <./submission_files/Figure_8.pdf>]
 Underfull \hbox (badness 10000) in paragraph at lines 604--604
 []\T1/cmr/m/n/10 Table 9: |Real 4-bit LLM val-i-da-tion on NVIDIA L4 GPU across
  three LLM fam-i-lies (39-bus) and
  []
 
-[23] [24] [25] [26]
-No file manuscript.bbl.
+[23] [24] [25] [26] (./manuscript.bbl [27]
+Underfull \hbox (badness 1418) in paragraph at lines 83--87
+\T1/cmr/m/n/12 input-output safe-guard for human-AI con-ver-sa-tions, arXiv pre
+print 
+ []
 
-Package natbib Warning: There were undefined citations.
 
-[27] (./manuscript.aux)
+Underfull \hbox (badness 1253) in paragraph at lines 89--95
+[]\T1/cmr/m/n/12 T. Rebe-dea, R. Dinu, M. N. Sreed-har, C. Parisien, J. Co-hen,
+ NeMo 
+ []
+
+[28] [29]) [30] (./manuscript.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `manuscript.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `manuscript.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  31A9FAD2C6C27B8A9B571366EBDD014F;6715.
+Package rerunfilecheck Info: File `manuscript.out' has not changed.
+(rerunfilecheck)             Checksum: 31A9FAD2C6C27B8A9B571366EBDD014F;6715.
  ) 
 Here is how much of TeX's memory you used:
- 14020 strings out of 476106
- 218615 string characters out of 5793932
+ 14175 strings out of 476106
+ 221917 string characters out of 5793932
  1962975 words of memory out of 5000000
- 35686 multiletter control sequences out of 15000+600000
+ 35799 multiletter control sequences out of 15000+600000
  580536 words of font info for 91 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,15n,79p,1996b,784s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1374,8 +923,8 @@ pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/antigravity/.texlive2023/texmf-var
 /fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </home/antigravity/.texlive2023/te
 xmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/antigravity/.texlive
 2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/antigravity/.
-texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/antigr
-avity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk> </home
+texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0700.600pk> </home/antigr
+avity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home
 /antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk>
  </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000
 .600pk> </home/antigravity/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
@@ -1398,10 +947,10 @@ exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive
 dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msbm10.pfb>
-Output written on manuscript.pdf (29 pages, 700545 bytes).
+Output written on manuscript.pdf (32 pages, 721995 bytes).
 PDF statistics:
- 1699 PDF objects out of 1728 (max. 8388607)
- 520 compressed objects within 6 object streams
- 136 named destinations out of 1000 (max. 500000)
- 46 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1987 PDF objects out of 2073 (max. 8388607)
+ 755 compressed objects within 8 object streams
+ 167 named destinations out of 1000 (max. 500000)
+ 238 words of extra memory for PDF output out of 10000 (max. 10000000)
 
