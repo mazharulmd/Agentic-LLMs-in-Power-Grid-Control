@@ -6,43 +6,43 @@ Database file #1: references.bib
 Warning--empty pages in miyato2018spectral
 You've used 27 entries,
             2952 wiz_defined-function locations,
-            844 strings with 11925 characters,
-and the built_in function-call counts, 9591 in all, are:
-= -- 861
-> -- 450
-< -- 7
-+ -- 168
-- -- 141
-* -- 748
-:= -- 1350
-add.period$ -- 46
+            872 strings with 13341 characters,
+and the built_in function-call counts, 10692 in all, are:
+= -- 967
+> -- 508
+< -- 8
++ -- 187
+- -- 160
+* -- 941
+:= -- 1495
+add.period$ -- 52
 call.type$ -- 27
-change.case$ -- 26
+change.case$ -- 27
 chr.to.int$ -- 0
 cite$ -- 28
-duplicate$ -- 282
-empty$ -- 999
-format.name$ -- 168
-if$ -- 2423
+duplicate$ -- 318
+empty$ -- 1101
+format.name$ -- 188
+if$ -- 2668
 int.to.chr$ -- 0
 int.to.str$ -- 27
-missing$ -- 28
-newline$ -- 108
-num.names$ -- 27
-pop$ -- 173
+missing$ -- 25
+newline$ -- 126
+num.names$ -- 29
+pop$ -- 202
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 618
+skip$ -- 598
 stack$ -- 0
-substring$ -- 411
-swap$ -- 104
-text.length$ -- 7
+substring$ -- 479
+swap$ -- 130
+text.length$ -- 8
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 65
+while$ -- 72
 width$ -- 29
-write$ -- 268
+write$ -- 290
 (There was 1 warning)

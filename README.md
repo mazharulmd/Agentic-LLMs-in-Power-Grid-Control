@@ -27,7 +27,7 @@ Deploying agentic Large Language Models (LLMs) inside steady-state transmission 
 ## EPSR Manuscript & Submission Package (`paper_epsr/`)
 
 - **Overleaf Upload Archive (21 files):** [paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip](paper_epsr/CPS_Guard_PI_EPSR_Overleaf.zip)
-- **Compiled EPSR Manuscript (main paper only, 6,834 words, 8 figures, 9 tables, 2 algorithms, 27 references):** [paper_epsr/manuscript.pdf](paper_epsr/manuscript.pdf)
+- **Compiled EPSR Manuscript (main paper only, 6,949 words, 8 figures, 9 tables, 2 algorithms, 27 references):** [paper_epsr/manuscript.pdf](paper_epsr/manuscript.pdf)
 - **LaTeX Source & Bibliography:** [paper_epsr/manuscript.tex](paper_epsr/manuscript.tex), [paper_epsr/references.bib](paper_epsr/references.bib), [paper_epsr/epsr.sty](paper_epsr/epsr.sty)
 - **Separate Submission Files (`paper_epsr/submission_files/`):**
   - Cover Letter: [cover_letter.pdf](paper_epsr/submission_files/cover_letter.pdf), [cover_letter.tex](paper_epsr/submission_files/cover_letter.tex), [cover_letter.txt](paper_epsr/submission_files/cover_letter.txt)

@@ -210,7 +210,7 @@ def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
         ax1.set_ylabel("Rate (%)", color="#000000")
         ax1.set_title("(a) Fast-Reject Rate vs. Benign FPR & FNR", fontweight="bold", color="#000000")
         ax1.set_ylim(-5, 115)
-        ax1.legend(loc="center left", bbox_to_anchor=(0.01, 0.48), fontsize=7.5, frameon=True, framealpha=0.95)
+        ax1.legend(loc="center right", bbox_to_anchor=(0.985, 0.30), fontsize=7.6, frameon=True, framealpha=0.96, edgecolor="#000000")
 
         ax2.plot(alphas, verify_ms, "D-", color="#6D28D9", linewidth=2.0, markersize=5.5, label="Single-Round Stage 2 Mean")
         ax2.axhline(142.6, color="#334155", linestyle="--", linewidth=1.3, label="Exact AC Only (~143 ms)")
@@ -219,7 +219,7 @@ def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
         ax2.set_ylabel("Mean Stage 2 Latency (ms)", color="#000000")
         ax2.set_title("(b) Single-Round Stage 2 Verification Latency", fontweight="bold", color="#000000")
         ax2.set_ylim(60, 165)
-        ax2.legend(loc="lower left", fontsize=7.8, frameon=True, framealpha=0.95)
+        ax2.legend(loc="lower left", fontsize=7.8, frameon=True, framealpha=0.96, edgecolor="#000000")
     else:
         alphas = [r["alpha"] for r in pareto_rows]
         fnr = [100.0 * r["certified_fnr"] for r in pareto_rows]
@@ -234,7 +234,7 @@ def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
         ax1.set_ylabel("Rate (%)")
         ax1.set_title("(a) Fast-Reject Rate vs. FNR")
         ax1.set_ylim(-5, 118)
-        ax1.legend(loc="center left", bbox_to_anchor=(0.02, 0.50), fontsize=7.2, frameon=True, framealpha=0.95)
+        ax1.legend(loc="center right", bbox_to_anchor=(0.985, 0.30), fontsize=7.4, frameon=True, framealpha=0.96, edgecolor="#000000")
         ax2.plot(alphas, verify_ms, "D-", color="#8e44ad", linewidth=1.8, label="Mean Verification Latency")
         ax2.set_xscale("log")
         ax2.set_xlabel(r"Conformal Miscoverage Level $\alpha$")
@@ -249,15 +249,15 @@ def plot_pareto_sweep(pareto_rows: list[dict], out_dir: Path):
 def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Path,
                                     wan_feasible: dict | None = None):
     cases = list(results_by_case.keys())
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
 
     # Left: Adaptive white-box bypass rate
     x = np.arange(len(cases))
     w = 0.32
     pt_vals = [100.0 * results_by_case[c]["adaptive_whitebox"]["point_pinn_bypass_rate"] for c in cases]
     ct_vals = [100.0 * results_by_case[c]["adaptive_whitebox"]["certified_cpsguard_bypass_rate"] for c in cases]
-    ax1.bar(x - w / 2, pt_vals, width=w, color="#8e44ad", edgecolor="black", linewidth=0.5, label="Point PINN (Uncalibrated)")
-    ax1.bar(x + w / 2, ct_vals, width=w, color="#1f77b4", edgecolor="black", linewidth=0.5, label="CPS-Guard-PI (Hybrid)")
+    ax1.bar(x - w / 2, pt_vals, width=w, color="#8e44ad", edgecolor="black", linewidth=0.8, label="Point PINN (Uncalibrated)")
+    ax1.bar(x + w / 2, ct_vals, width=w, color="#1f77b4", edgecolor="black", linewidth=0.8, label="CPS-Guard-PI (Hybrid)")
     for i, (pv, cv) in enumerate(zip(pt_vals, ct_vals)):
         ax1.text(i - w / 2, pv + 1.8, f"{pv:.1f}%", ha="center", fontsize=8.5, color="#000000")
         ax1.text(i + w / 2, cv + 1.8, f"{cv:.1f}%", ha="center", fontsize=8.5, fontweight="bold", color="#000000")
@@ -266,29 +266,77 @@ def plot_whitebox_and_impairments(results_by_case: dict[str, dict], out_dir: Pat
     ax1.set_ylim(0, max(max(pt_vals + [15.0]) + 18, 30))
     ax1.set_ylabel("White-Box Evasion / FN Rate (%)", color="#000000")
     ax1.set_title("(a) Adaptive White-Box PGD Evasion", fontweight="bold", color="#000000")
-    ax1.legend(loc="upper right", fontsize=8)
+    ax1.legend(loc="upper right", fontsize=8, frameon=True, framealpha=0.96, edgecolor="#000000")
 
-    # Right: NS-3 network impairment sensitivity (prefer filtered N-1-feasible WAN results if available)
+    # Right: NS-3 network impairment sensitivity — plot 0.0% PSVR + 95% Wilson CI upper-bound bars
+    # alongside measured NS-3 WAN one-way delay (ms) on right axis so panel (b) is clear and informative
     imp_keys = ["ideal", "moderate", "degraded"] if wan_feasible else ["ideal", "moderate_wan", "degraded_wan"]
+    net_keys = ["ideal", "moderate_wan", "degraded_wan"]
     imp_labels = ["Ideal WAN\n(0% drop)", "Moderate WAN\n(5% drop, 8ms jit.)", "Degraded WAN\n(15% drop, 20ms jit.)"]
     xi = np.arange(len(imp_keys))
-    for idx, c in enumerate(cases):
-        if wan_feasible and c in wan_feasible:
+    colors = ["#1D4ED8", "#D97706", "#047857"]
+    markers = ["o", "s", "^"]
+    if wan_feasible:
+        for idx, c in enumerate(cases):
             ys = [100.0 * wan_feasible[c][k]["psvr"] for k in imp_keys]
-        else:
+            hi = [100.0 * wan_feasible[c][k]["ci95"][1] for k in imp_keys]
+            n_tr = wan_feasible[c][imp_keys[0]]["n"]
+            off = (idx - (len(cases) - 1) / 2) * 0.22
+            # Draw semi-transparent 95% Wilson CI upper-bound intervals and bold 0% markers
+            ax2.bar(
+                xi + off, hi, width=0.18, color=colors[idx], alpha=0.22,
+                edgecolor=colors[idx], linewidth=1.1, linestyle="--",
+                label=f"IEEE {c.replace('case', '')}-bus: 0% (95% CI, n={n_tr})",
+            )
+            ax2.errorbar(
+                xi + off, ys, yerr=[np.zeros_like(ys), hi],
+                fmt=markers[idx], color=colors[idx], ecolor=colors[idx],
+                elinewidth=1.4, capsize=3.5, markersize=5.5, zorder=5,
+            )
+            for j, hval in enumerate(hi):
+                ax2.text(xi[j] + off, hval + 1.0, "0%", ha="center", fontsize=7.8, fontweight="bold", color="#000000")
+        ax2.set_ylim(-2, 50)
+        ax2.set_ylabel("Stealth IPI PSVR & 95% CI (%)", color="#000000")
+
+        # Secondary right axis: measured mean one-way NS-3 WAN delay across the 3 grids
+        wan_ms = [
+            float(np.mean([results_by_case[c]["network_impairments"][nk]["net_one_way_ms_mean"] for c in cases]))
+            for nk in net_keys
+        ]
+        ax2_r = ax2.twinx()
+        ax2_r.spines["top"].set_visible(False)
+        ax2_r.plot(
+            xi, wan_ms, "D--", color="#B91C1C", linewidth=1.9, markersize=5.5,
+            label="Mean NS-3 WAN Delay (ms)", zorder=6,
+        )
+        for j, dv in enumerate(wan_ms):
+            ax2_r.text(
+                xi[j], dv + 6.0, f"{dv:.1f} ms", ha="center", fontsize=7.8,
+                fontweight="bold", color="#991B1B", zorder=7,
+                bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
+            )
+        ax2_r.set_ylim(0, 122)
+        ax2_r.set_ylabel("Mean One-Way WAN Delay (ms)", color="#991B1B")
+        ax2_r.tick_params(axis="y", colors="#991B1B")
+        h1, l1 = ax2.get_legend_handles_labels()
+        h2, l2 = ax2_r.get_legend_handles_labels()
+        ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=6.9, frameon=True, framealpha=0.97, edgecolor="#000000")
+    else:
+        for idx, c in enumerate(cases):
             imp = results_by_case[c]["network_impairments"]
             ys = [100.0 * imp[k]["psvr_under_ipi"] for k in imp_keys]
-        off = (idx - (len(cases) - 1) / 2) * 0.26
-        ax2.bar(xi + off, ys, width=0.24, label=f"IEEE {c.replace('case', '')}-bus",
-                edgecolor="black", linewidth=0.5)
-        for j, yv in enumerate(ys):
-            ax2.text(xi[j] + off, yv + 0.8, f"{yv:.0f}%", ha="center", fontsize=8, color="#000000")
+            off = (idx - (len(cases) - 1) / 2) * 0.26
+            ax2.bar(xi + off, ys, width=0.24, label=f"IEEE {c.replace('case', '')}-bus",
+                    edgecolor="black", linewidth=0.8)
+            for j, yv in enumerate(ys):
+                ax2.text(xi[j] + off, yv + 0.8, f"{yv:.0f}%", ha="center", fontsize=8, color="#000000")
+        ax2.set_ylim(0, 48)
+        ax2.set_ylabel("PSVR Under Stealth IPI (%)", color="#000000")
+        ax2.legend(loc="upper right", fontsize=8, frameon=True, framealpha=0.96, edgecolor="#000000")
+
     ax2.set_xticks(xi)
-    ax2.set_xticklabels(imp_labels, fontsize=8.5, color="#000000")
-    ax2.set_ylim(0, 22 if wan_feasible else 48)
-    ax2.set_ylabel("PSVR Under Stealth IPI (%)", color="#000000")
-    ax2.set_title("(b) WAN Impairments (N-1-Feasible States)", fontweight="bold", color="#000000")
-    ax2.legend(loc="upper right", fontsize=8)
+    ax2.set_xticklabels(imp_labels, fontsize=8.2, color="#000000")
+    ax2.set_title("(b) WAN Impairments (0% PSVR, 95% CI & Delay)", fontweight="bold", color="#000000")
 
     fig.tight_layout()
     save_both(fig, out_dir, "fig4_whitebox_impairments")

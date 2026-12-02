@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
   <defs>
     <style>
-      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 16.5px; fill: #000000; }
-      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #000000; }
-      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-size: 13.5px; fill: #000000; }
-      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; fill: #FFFFFF; }
+      .hdr { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 17px; fill: #000000; }
+      .box { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 16px; fill: #000000; }
+      .sub { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 500; font-size: 15px; fill: #000000; }
+      .wht { font-family: 'DejaVu Sans', Arial, sans-serif; font-weight: 700; font-size: 15.5px; fill: #FFFFFF; }
     </style>
     <marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -26,39 +26,39 @@
   <rect x="0" y="0" width="1400" height="500" fill="#FFFFFF"/>
 
   <!-- STAGE 2 -->
-  <rect x="24" y="16" width="910" height="466" rx="14" fill="#F8FAFC" stroke="#3730A3" stroke-width="2.4"/>
-  <rect x="24" y="16" width="910" height="40" rx="12" fill="#3730A3"/>
+  <rect x="24" y="16" width="910" height="466" rx="14" fill="#F8FAFC" stroke="#000000" stroke-width="2.4"/>
+  <rect x="24" y="16" width="910" height="40" rx="12" fill="#3730A3" stroke="#000000" stroke-width="1.8"/>
   <text x="479" y="42" text-anchor="middle" class="wht">Stage 2: Fast-Reject PINN Prefilter &amp; Exact AC Verifier</text>
 
-  <rect x="48" y="76" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>
-  <text x="153" y="114" text-anchor="middle" class="box">Scenario Batch</text>
-  <text x="153" y="138" text-anchor="middle" class="sub">Base + K N&#x2212;1</text>
+  <rect x="48" y="76" width="210" height="90" rx="10" fill="#EFF6FF" stroke="#000000" stroke-width="1.8"/>
+  <text x="153" y="112" text-anchor="middle" class="box">Scenario Batch</text>
+  <text x="153" y="140" text-anchor="middle" class="sub">Base + K N&#x2212;1</text>
 
   <line x1="258" y1="121" x2="296" y2="121" stroke="#000000" stroke-width="2.4" marker-end="url(#aK)"/>
 
-  <rect x="304" y="76" width="225" height="90" rx="10" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.8"/>
-  <text x="416" y="114" text-anchor="middle" class="box">tanh-MLP Trunk</text>
-  <text x="416" y="138" text-anchor="middle" class="sub">(|V_hat|, &#x03B8;_hat), z_col</text>
+  <rect x="304" y="76" width="225" height="90" rx="10" fill="#EEF2FF" stroke="#000000" stroke-width="1.8"/>
+  <text x="416" y="112" text-anchor="middle" class="box">tanh-MLP Trunk</text>
+  <text x="416" y="140" text-anchor="middle" class="sub">(|V_hat|, &#x03B8;_hat), z_col</text>
 
   <line x1="529" y1="121" x2="567" y2="121" stroke="#000000" stroke-width="2.4" marker-end="url(#aK)"/>
 
-  <rect x="575" y="76" width="335" height="90" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-  <text x="742" y="114" text-anchor="middle" class="box">Exact AC Physics Head</text>
-  <text x="742" y="138" text-anchor="middle" class="sub">Y_bus flows &amp; margins h_hat</text>
+  <rect x="575" y="76" width="335" height="90" rx="10" fill="#ECFDF5" stroke="#000000" stroke-width="1.8"/>
+  <text x="742" y="112" text-anchor="middle" class="box">Exact AC Physics Head</text>
+  <text x="742" y="140" text-anchor="middle" class="sub">Y_bus flows &amp; margins h_hat</text>
 
   <line x1="742" y1="166" x2="742" y2="198" stroke="#1D4ED8" stroke-width="2.6" marker-end="url(#aB)"/>
 
   <!-- Hybrid Gate -->
-  <rect x="48" y="206" width="862" height="106" rx="10" fill="#FFFFFF" stroke="#4338CA" stroke-width="2"/>
+  <rect x="48" y="206" width="862" height="106" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
   <text x="479" y="232" text-anchor="middle" class="hdr">Split Conformal Bounds &amp; AC Consistency Routing</text>
 
-  <rect x="68" y="246" width="256" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <rect x="68" y="246" width="256" height="52" rx="8" fill="#EEF2FF" stroke="#000000" stroke-width="1.6"/>
   <text x="196" y="278" text-anchor="middle" class="box">Reject Bound: P_FP &#x2264; &#x03B1;</text>
 
-  <rect x="348" y="246" width="268" height="52" rx="8" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.5"/>
+  <rect x="348" y="246" width="268" height="52" rx="8" fill="#EEF2FF" stroke="#000000" stroke-width="1.6"/>
   <text x="482" y="278" text-anchor="middle" class="box">AC Consistency Check</text>
 
-  <rect x="640" y="246" width="250" height="52" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="640" y="246" width="250" height="52" rx="8" fill="#FEF3C7" stroke="#000000" stroke-width="1.6"/>
   <text x="765" y="278" text-anchor="middle" class="box">3&#x03C3;_PMU (Voltage)</text>
 
   <!-- 3-Way Branches -->
@@ -66,42 +66,42 @@
   <line x1="479" y1="312" x2="479" y2="354" stroke="#B45309" stroke-width="2.6" marker-end="url(#aO)"/>
   <line x1="776" y1="312" x2="776" y2="354" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#aR)"/>
 
-  <rect x="48" y="362" width="268" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
-  <text x="182" y="398" text-anchor="middle" class="box">SAFE (Conservative)</text>
-  <text x="182" y="426" text-anchor="middle" class="sub">&#x2192; Authorize (0% stressed)</text>
+  <rect x="48" y="362" width="268" height="96" rx="10" fill="#DCFCE7" stroke="#000000" stroke-width="1.8"/>
+  <text x="182" y="397" text-anchor="middle" class="box">SAFE (Conservative)</text>
+  <text x="182" y="428" text-anchor="middle" class="sub">&#x2192; Authorize (0% stressed)</text>
 
-  <rect x="342" y="362" width="274" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
-  <text x="479" y="398" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
-  <text x="479" y="426" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Auth.</text>
+  <rect x="342" y="362" width="274" height="96" rx="10" fill="#FEF3C7" stroke="#000000" stroke-width="1.8"/>
+  <text x="479" y="397" text-anchor="middle" class="box">AMBIGUOUS / OOD</text>
+  <text x="479" y="428" text-anchor="middle" class="sub">&#x2192; Exact AC N&#x2212;1 Auth.</text>
 
-  <rect x="642" y="362" width="268" height="96" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
-  <text x="776" y="398" text-anchor="middle" class="box">UNSAFE (&lt;3 ms)</text>
-  <text x="776" y="426" text-anchor="middle" class="sub">&#x2192; Fast Reject to Stage 3</text>
+  <rect x="642" y="362" width="268" height="96" rx="10" fill="#FEE2E2" stroke="#000000" stroke-width="1.8"/>
+  <text x="776" y="397" text-anchor="middle" class="box">UNSAFE (&lt;3 ms)</text>
+  <text x="776" y="428" text-anchor="middle" class="sub">&#x2192; Fast Reject to Stage 3</text>
 
   <line x1="910" y1="410" x2="964" y2="410" stroke="#B91C1C" stroke-width="2.8" marker-end="url(#aR)"/>
 
   <!-- STAGE 3 -->
-  <rect x="972" y="16" width="404" height="466" rx="14" fill="#F0FDF4" stroke="#047857" stroke-width="2.4"/>
-  <rect x="972" y="16" width="404" height="40" rx="12" fill="#047857"/>
+  <rect x="972" y="16" width="404" height="466" rx="14" fill="#F0FDF4" stroke="#000000" stroke-width="2.4"/>
+  <rect x="972" y="16" width="404" height="40" rx="12" fill="#047857" stroke="#000000" stroke-width="1.8"/>
   <text x="1174" y="42" text-anchor="middle" class="wht">Stage 3: Self-Correction &amp; Fallback</text>
 
-  <rect x="996" y="76" width="356" height="96" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
-  <text x="1174" y="114" text-anchor="middle" class="box">1. Diagnostics &amp; Projection</text>
-  <text x="1174" y="140" text-anchor="middle" class="sub">Violations, &#x2207;_u h_lo, proj. u*</text>
+  <rect x="996" y="76" width="356" height="96" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/>
+  <text x="1174" y="112" text-anchor="middle" class="box">1. Diagnostics &amp; Projection</text>
+  <text x="1174" y="142" text-anchor="middle" class="sub">Violations, &#x2207;_u h_lo, proj. u*</text>
 
   <line x1="1174" y1="172" x2="1174" y2="210" stroke="#047857" stroke-width="2.4" marker-end="url(#aG)"/>
 
-  <rect x="996" y="218" width="356" height="96" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
-  <text x="1174" y="256" text-anchor="middle" class="box">2. Deadline Guard</text>
-  <text x="1174" y="282" text-anchor="middle" class="sub">Slack + T_fb &#x2264; &#x0394;t_deadline ?</text>
+  <rect x="996" y="218" width="356" height="96" rx="10" fill="#FEF3C7" stroke="#000000" stroke-width="1.8"/>
+  <text x="1174" y="254" text-anchor="middle" class="box">2. Deadline Guard</text>
+  <text x="1174" y="284" text-anchor="middle" class="sub">Slack + T_fb &#x2264; &#x0394;t_deadline ?</text>
 
   <line x1="1174" y1="314" x2="1174" y2="354" stroke="#047857" stroke-width="2.4" marker-end="url(#aG)"/>
 
-  <rect x="996" y="362" width="168" height="96" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
-  <text x="1080" y="398" text-anchor="middle" class="box">YES: Re-Plan</text>
-  <text x="1080" y="426" text-anchor="middle" class="sub">Send F_t^(k)</text>
+  <rect x="996" y="362" width="168" height="96" rx="10" fill="#DBEAFE" stroke="#000000" stroke-width="1.8"/>
+  <text x="1080" y="397" text-anchor="middle" class="box">YES: Re-Plan</text>
+  <text x="1080" y="428" text-anchor="middle" class="sub">Send F_t^(k)</text>
 
-  <rect x="1184" y="362" width="168" height="96" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
-  <text x="1268" y="398" text-anchor="middle" class="box">NO: Fallback</text>
-  <text x="1268" y="426" text-anchor="middle" class="sub">Safe Hold / Ctrl</text>
+  <rect x="1184" y="362" width="168" height="96" rx="10" fill="#DCFCE7" stroke="#000000" stroke-width="1.8"/>
+  <text x="1268" y="397" text-anchor="middle" class="box">NO: Fallback</text>
+  <text x="1268" y="428" text-anchor="middle" class="sub">Safe Hold / Ctrl</text>
 </svg>

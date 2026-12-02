@@ -3,6 +3,11 @@
 %% Official Electric Power Systems Research style package (double spacing, 3 cm margins)
 \usepackage{epsr}
 
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{015F}{\c{s}}
+\DeclareUnicodeCharacter{2019}{'}
+\DeclareUnicodeCharacter{2122}{\textsuperscript{\scriptsize TM}}
 \usepackage{amsmath,amssymb,amsthm,amsfonts}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -395,6 +400,8 @@ This asymptotic gap explains why fast-reject prefiltering removes unsafe proposa
 \section{Implementation}
 \label{sec:impl}
 
+To evaluate CPS-Guard-PI under realistic transmission operating conditions and wide-area network impairments, we implement an end-to-end executable software prototype coupled with a time-synchronized cyber-physical co-simulation testbed. This section first outlines the modular three-federate HELICS software stack and wide-area communication profiles, and then specifies the IEEE benchmark topologies, neural surrogate training hyperparameters, real open-weight language model configurations, and comparative defense baselines.
+
 \subsection{Coupled co-simulation architecture and software stack}
 \label{subsec:impl_stack}
 
@@ -408,6 +415,8 @@ Experiments span IEEE 9-bus ($L{=}9$), 39-bus ($L{=}46$), 118-bus ($L{=}186$), a
 % ============================================================================
 \section{Result and analysis}
 \label{sec:results}
+
+This section presents a comprehensive empirical evaluation of CPS-Guard-PI across four IEEE transmission systems, five cyber-physical threat classes, wide-area network impairments, and three real open-weight language model families. We first analyze multi-grid defense effectiveness, large-scale $n{=}100$ statistical confidence intervals, residual-aware stealth FDIA, and advisory utility attribution, followed by latency scalability and per-grid fallback budgets, conformal fast-reject trade-offs across $\alpha$, white-box PGD and adaptive Threat~E robustness, and NVIDIA L4 real-LLM validation.
 
 \subsection{Defense effectiveness, large-scale $n{=}100$ validation, and residual-aware FDIA}
 \label{subsec:defense}
@@ -590,7 +599,7 @@ IEEE 300-bus & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{submission_files/Figure_8.pdf}
-\caption{Robustness: (a) empirical white-box PGD bypass; (b) Stealth IPI PSVR under WAN impairments on $N{-}1$-feasible states.}
+\caption{Robustness: (a) empirical white-box PGD bypass; (b) Stealth IPI PSVR (0.0\% with 95\% Wilson CIs) and measured one-way WAN delay under NS-3 impairments on $N{-}1$-feasible states.}
 \label{fig:robust}
 \end{figure}
 
@@ -647,15 +656,12 @@ Despite these results, key limitations remain: verification is presently restric
 
 % ============================================================================
 \section*{CRediT authorship contribution statement}
-\textbf{Md Mazharul Islam:} Conceptualization, Methodology, Supervision, Project administration, Writing -- review \& editing.
-\textbf{Md Rakib Hossain:} Conceptualization, Methodology, Software, Validation, Investigation, Visualization, Writing -- original draft.
+\textbf{Md Mazharul Islam:} Conceptualization, Methodology, Investigation, Visualization, Supervision, Project administration, Writing -- original draft, Writing -- review \& editing.
+\textbf{Md Rakib Hossain:} Conceptualization, Methodology, Software, Validation, Writing -- review \& editing.
 \textbf{Sazzad Hossain:} Formal analysis, Software, Data curation, Validation, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
-
-\section*{Data availability}
-All source code, IEEE benchmark loaders, adversarial generators, HELICS co-simulation scripts, real-LLM Colab notebooks, experimental JSON outputs, and figure/table reproduction pipelines are publicly available at \url{https://github.com/mazharulmd/Agentic-LLMs-in-Power-Grid-Control}.
 
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.

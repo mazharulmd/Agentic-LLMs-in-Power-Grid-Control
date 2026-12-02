@@ -6,35 +6,40 @@
   \def\href#1#2{#2} \def\path#1{#1}\fi
 
 \bibitem{zimmerman2011matpower}
-R.~D. Zimmerman, C.~E. Murillo-S{\'a}nchez, R.~J. Thomas, {MATPOWER}:
-  Steady-state operations, planning, and analysis tools for power systems
-  research and education, IEEE Trans. Power Syst. 26~(1) (2011) 12--19.
+R.~D. Zimmerman, C.~E. Murillo-Sánchez, R.~J. Thomas,
+  \href{https://doi.org/10.1109/TPWRS.2010.2051168}{{MATPOWER}: {Steady}-state
+  operations, planning, and analysis tools for power systems research and
+  education}, IEEE Transactions on Power Systems 26~(1) (2011) 12--19.
 \newblock \href {https://doi.org/10.1109/TPWRS.2010.2051168}
   {\path{doi:10.1109/TPWRS.2010.2051168}}.
+\newline\urlprefix\url{https://doi.org/10.1109/TPWRS.2010.2051168}
 
 \bibitem{liang2017review}
 G.~Liang, J.~Zhao, F.~Luo, S.~R. Weller, Z.~Y. Dong, A review of false data
-  injection attacks against modern power systems, IEEE Trans. Smart Grid 8~(4)
-  (2017) 1630--1638.
+  injection attacks against modern power systems, IEEE Transactions on Smart
+  Grid 8~(4) (2017) 1630--1638.
 \newblock \href {https://doi.org/10.1109/TSG.2015.2495133}
   {\path{doi:10.1109/TSG.2015.2495133}}.
 
 \bibitem{majumder2024exploring}
-S.~Majumder, L.~Dong, F.~Doudi, Y.~Cai, C.~Tian, D.~Kalathi, K.~Ding, A.~A.
+S.~Majumder, L.~Dong, F.~Doudi, Y.~Cai, C.~Tian, D.~Kalathil, K.~Ding, A.~A.
   Thatte, N.~Li, L.~Xie, Exploring the capabilities and limitations of large
   language models in the electric energy sector, Joule 8~(6) (2024) 1544--1549.
 \newblock \href {https://doi.org/10.1016/j.joule.2024.05.009}
   {\path{doi:10.1016/j.joule.2024.05.009}}.
 
 \bibitem{huang2024large}
-C.~Huang, S.~Li, R.~Liu, H.~Wang, Y.~Chen, Large language models for power
-  systems: Applications, challenges, and future directions, IEEE Trans. Power
-  Syst. (2024).
-\newblock \href {https://doi.org/10.1109/TPWRS.2024.3396934}
-  {\path{doi:10.1109/TPWRS.2024.3396934}}.
+C.~Huang, S.~Li, R.~Liu, H.~Wang, Y.~Chen,
+  \href{https://ieeexplore.ieee.org/document/10688670/}{Large {Foundation}
+  {Models} for {Power} {Systems}}, in: 2024 {IEEE} {Power} \& {Energy}
+  {Society} {General} {Meeting} ({PESGM}), IEEE, Seattle, WA, USA, 2024, pp.
+  1--5.
+\newblock \href {https://doi.org/10.1109/PESGM51994.2024.10688670}
+  {\path{doi:10.1109/PESGM51994.2024.10688670}}.
+\newline\urlprefix\url{https://ieeexplore.ieee.org/document/10688670/}
 
 \bibitem{kiasari2026agentic}
-M.~Kiasari, H.~Aly, Agentic artificial intelligence for smart grids: A
+M.~Kiasari, H.~Aly, Agentic artificial intelligence for smart grids: {A}
   comprehensive review of autonomous, safe, and explainable control frameworks,
   Energies 19~(3) (2026) 617.
 \newblock \href {https://doi.org/10.3390/en19030617}
@@ -42,144 +47,179 @@ M.~Kiasari, H.~Aly, Agentic artificial intelligence for smart grids: A
 
 \bibitem{zhou2026advancing}
 K.~Zhou, Z.~Yang, R.~Hu, X.~Lu, Z.~Guo, Advancing smart energy management with
-  generative artificial intelligence, Cell Rep. Phys. Sci. (2026) 103327\href
-  {https://doi.org/10.1016/j.xcrp.2026.103327}
+  generative artificial intelligence, Cell Reports Physical Science 7~(6)
+  (2026) 103327.
+\newblock \href {https://doi.org/10.1016/j.xcrp.2026.103327}
   {\path{doi:10.1016/j.xcrp.2026.103327}}.
 
 \bibitem{cheng2026secure}
-Y.~Cheng, X.~Zhou, H.~Zhao, G.~Liang, F.~Wen, J.~Zhao, Secure and trustworthy
-  energy systems: A four-layer threat model and defense-in-depth framework,
+Y.~Cheng, X.~Zhou, H.~Zhao, G.~Liang, F.~Wen, J.~Zhao,
+  \href{https://doi.org/10.1016/j.energy.2026.140027}{Secure and trustworthy
+  energy systems: {A} four-layer threat model and defense-in-depth framework},
   Energy 344 (2026) 140027.
-\newblock \href {https://doi.org/10.1016/j.energy.2025.140027}
-  {\path{doi:10.1016/j.energy.2025.140027}}.
+\newblock \href {https://doi.org/10.1016/j.energy.2026.140027}
+  {\path{doi:10.1016/j.energy.2026.140027}}.
+\newline\urlprefix\url{https://doi.org/10.1016/j.energy.2026.140027}
 
 \bibitem{chen2026security}
 X.~Chen, J.~Shi, H.~Lu, Security risks and mitigation strategies for large
-  language models in power systems: A review, Electricity 7~(2) (2026) 54.
+  language models in power systems: {A} review, Electricity 7~(2) (2026) 54.
 \newblock \href {https://doi.org/10.3390/electricity7020054}
   {\path{doi:10.3390/electricity7020054}}.
 
 \bibitem{du2026llmloop}
-H.~Du, L.~Chan, Large language models in the loop: A stability- and
-  network-aware survey in networked control, cyber-physical, and multi-agent
-  systems, arXiv preprint arXiv:2609.16599 (2026).
+H.~Du, L.~Chan, \href{https://arxiv.org/abs/2609.16599}{Large language models
+  in the loop: {A} stability- and network-aware survey in networked control,
+  cyber-physical, and multi-agent systems} (Sep. 2026).
+\newblock \href {https://doi.org/10.48550/arXiv.2609.16599}
+  {\path{doi:10.48550/arXiv.2609.16599}}.
+\newline\urlprefix\url{https://arxiv.org/abs/2609.16599}
 
 \bibitem{greshake2023not}
-K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, M.~Fritz, Not what
-  you've signed up for: Compromising real-world {LLM}-integrated applications
-  with indirect prompt injection, in: Proc. 16th ACM Workshop on Artificial
-  Intelligence and Security (AISec), 2023, pp. 79--90.
+K.~Greshake, S.~Abdelnabi, S.~Mishra, C.~Endres, T.~Holz, M.~Fritz,
+  \href{https://dl.acm.org/doi/10.1145/3605764.3623985}{Not what you've signed
+  up for: {Compromising} real-world {LLM}-integrated applications with indirect
+  prompt injection}, in: Proc. 16th {ACM} {Workshop} on {Artificial}
+  {Intelligence} and {Security} ({AISec}), Association for Computing Machinery,
+  2023, pp. 79--90.
 \newblock \href {https://doi.org/10.1145/3605764.3623985}
   {\path{doi:10.1145/3605764.3623985}}.
+\newline\urlprefix\url{https://dl.acm.org/doi/10.1145/3605764.3623985}
 
 \bibitem{liu2011false}
 Y.~Liu, P.~Ning, M.~K. Reiter, False data injection attacks against state
-  estimation in electric power grids, ACM Trans. Inf. Syst. Secur. 14~(1)
-  (2011) 1--33.
+  estimation in electric power grids, ACM Transactions on Information and
+  System Security 14~(1) (2011) 1--33.
 \newblock \href {https://doi.org/10.1145/1952982.1952995}
   {\path{doi:10.1145/1952982.1952995}}.
 
 \bibitem{inan2023llama}
 H.~Inan, K.~Upasani, J.~Chi, R.~Rungta, K.~Iyer, Y.~Mao, M.~Tontchev, Q.~Hu,
-  B.~Fuller, D.~Testuggine, M.~Khabsa, {Llama Guard}: {LLM}-based input-output
-  safeguard for human-{AI} conversations, arXiv preprint arXiv:2312.06674
-  (2023).
+  B.~Fuller, D.~Testuggine, M.~Khabsa,
+  \href{https://arxiv.org/abs/2312.06674}{Llama {Guard}: {LLM}-based
+  input-output safeguard for human-{AI} conversations} (Dec. 2023).
+\newblock \href {https://doi.org/10.48550/arXiv.2312.06674}
+  {\path{doi:10.48550/arXiv.2312.06674}}.
+\newline\urlprefix\url{https://arxiv.org/abs/2312.06674}
 
 \bibitem{rebedea2023nemo}
-T.~Rebedea, R.~Dinu, M.~N. Sreedhar, C.~Parisien, J.~Cohen, {NeMo Guardrails}:
-  A toolkit for controllable and safe {LLM} applications with programmable
-  rails, in: Proc. Conf. Empirical Methods in Natural Language Processing
-  (EMNLP): System Demonstrations, 2023, pp. 431--445.
+T.~Rebedea, R.~Dinu, M.~N. Sreedhar, C.~Parisien, J.~Cohen, {NeMo}
+  {Guardrails}: {A} toolkit for controllable and safe {LLM} applications with
+  programmable rails, in: Proc. {Conf}. {Empirical} {Methods} in {Natural}
+  {Language} {Processing} ({EMNLP}): {System} {Demonstrations}, Association for
+  Computational Linguistics, 2023, pp. 431--445.
 \newblock \href {https://doi.org/10.18653/v1/2023.emnlp-demo.40}
   {\path{doi:10.18653/v1/2023.emnlp-demo.40}}.
 
 \bibitem{raissi2019physics}
 M.~Raissi, P.~Perdikaris, G.~E. Karniadakis, Physics-informed neural networks:
-  A deep learning framework for solving forward and inverse problems involving
-  nonlinear partial differential equations, J. Comput. Phys. 378 (2019)
-  686--707.
+  {A} deep learning framework for solving forward and inverse problems
+  involving nonlinear partial differential equations, Journal of Computational
+  Physics 378 (2019) 686--707.
 \newblock \href {https://doi.org/10.1016/j.jcp.2018.10.045}
   {\path{doi:10.1016/j.jcp.2018.10.045}}.
 
 \bibitem{nellikkath2022physics}
 R.~Nellikkath, S.~Chatzivasileiadis, Physics-informed neural networks for {AC}
-  optimal power flow, Electr. Power Syst. Res. 212 (2022) 108412.
+  optimal power flow, Electric Power Systems Research 212 (2022) 108412.
 \newblock \href {https://doi.org/10.1016/j.epsr.2022.108412}
   {\path{doi:10.1016/j.epsr.2022.108412}}.
 
 \bibitem{hasan2026agentic}
 A.~Hasan, E.~Kandemir, D.~Mordasov, D.~T. Nguyen, Agentic {AI} in wind energy
-  systems: Multi-agent architectures for optimization and resilience, IEEE
-  Access 14 (2026).
+  systems: {Multi}-agent architectures for optimization and resilience, IEEE
+  Access 14 (2026) 9935--9951.
 \newblock \href {https://doi.org/10.1109/ACCESS.2026.3654529}
   {\path{doi:10.1109/ACCESS.2026.3654529}}.
 
 \bibitem{zhou2026digitaltwin}
 R.~Zhou, D.~Chen, Z.~Jia, Y.~Su, Y.~Liu, Y.~Lu, D.~Shi, Y.~Huang, T.~Xu,
-  L.~Sun, L.~He, Digital twin {AI}: Opportunities and challenges from large
-  language models to world models, arXiv preprint arXiv:2601.01321 (2026).
+  Y.~Pan, X.~Li, Y.~Abate, Q.~Chen, Z.~Tu, Y.~Yang, Y.~Zhang, Q.~Wen, G.~Mai,
+  S.~Fu, J.~Li, X.~Wang, Z.~Wang, J.~Huang, T.~Liu, Y.~Chen, L.~Sun, L.~He,
+  \href{https://arxiv.org/abs/2601.01321}{Digital {Twin} {AI}: {Opportunities}
+  and {Challenges} from {Large} {Language} {Models} to {World} {Models}},
+  version Number: 1 (2026).
+\newblock \href {https://doi.org/10.48550/ARXIV.2601.01321}
+  {\path{doi:10.48550/ARXIV.2601.01321}}.
+\newline\urlprefix\url{https://arxiv.org/abs/2601.01321}
 
 \bibitem{lee2026toward}
 S.~Lee, J.~Seon, B.~Hwang, Y.~G. Sun, S.~H. Kim, H.~Kim, D.~I. Kim, J.~Y. Kim,
-  Toward agentic {AI}-based microgrids: Edge agentic {AI} architecture for
-  grid-interactive mobile microgrids, IEEE Power Energy Mag. (2026).
+  \href{https://doi.org/10.1109/MPE.2026.3740377}{Toward agentic {AI}-based
+  microgrids: {Edge} agentic {AI} architecture for grid-interactive mobile
+  microgrids}, IEEE Power and Energy Magazine (2026).
 \newblock \href {https://doi.org/10.1109/MPE.2026.3740377}
   {\path{doi:10.1109/MPE.2026.3740377}}.
+\newline\urlprefix\url{https://doi.org/10.1109/MPE.2026.3740377}
 
 \bibitem{pan2026generative}
 G.~Pan, Y.~Tao, Z.~Yang, J.~Li, Y.~Peng, X.~Bao, Y.~Zhang, Z.~Hua, S.~Wang,
   R.~Zhang, C.~Du, Generative {AI}-empowered signal processing for
-  collaborative embodied agents: A survey on agentic security, IEEE Trans.
-  Cogn. Commun. Netw. 12 (2026) 6741.
+  collaborative embodied agents: {A} survey on agentic security, IEEE
+  Transactions on Cognitive Communications and Networking 12 (2026) 6741--6759.
+\newblock \href {https://doi.org/10.1109/TCCN.2026.3676045}
+  {\path{doi:10.1109/TCCN.2026.3676045}}.
 
 \bibitem{misyris2020physics}
 G.~S. Misyris, A.~Venzke, S.~Chatzivasileiadis, Physics-informed neural
-  networks for power systems, in: Proc. IEEE Power \& Energy Society General
-  Meeting (PESGM), 2020, pp. 1--5.
+  networks for power systems, in: Proc. {IEEE} {Power} \& {Energy} {Society}
+  {General} {Meeting} ({PESGM}), IEEE, 2020, pp. 1--5.
 \newblock \href {https://doi.org/10.1109/PESGM41954.2020.9282004}
   {\path{doi:10.1109/PESGM41954.2020.9282004}}.
 
 \bibitem{vovk2005algorithmic}
-V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic Learning in a Random World,
+V.~Vovk, A.~Gammerman, G.~Shafer, Algorithmic {Learning} in a {Random} {World},
   Springer, New York, 2005.
+\newblock \href {https://doi.org/10.1007/b106715} {\path{doi:10.1007/b106715}}.
 
 \bibitem{lei2018distribution}
-J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, L.~Wasserman,
-  Distribution-free predictive inference for regression, J. Am. Stat. Assoc.
-  113~(523) (2018) 1094--1111.
+J.~Lei, M.~G’Sell, A.~Rinaldo, R.~J. Tibshirani, L.~Wasserman,
+  \href{https://www.tandfonline.com/doi/full/10.1080/01621459.2017.1307116}{Distribution-{Free}
+  {Predictive} {Inference} for {Regression}}, Journal of the American
+  Statistical Association 113~(523) (2018) 1094--1111.
 \newblock \href {https://doi.org/10.1080/01621459.2017.1307116}
   {\path{doi:10.1080/01621459.2017.1307116}}.
+\newline\urlprefix\url{https://www.tandfonline.com/doi/full/10.1080/01621459.2017.1307116}
 
 \bibitem{gibbs2021adaptive}
-I.~Gibbs, E.~Cand{\`e}s, Adaptive conformal inference under distribution shift,
-  in: Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~34, 2021, pp. 1660--1672.
+I.~Gibbs, E.~Candès, Adaptive conformal inference under distribution shift,
+  in: Advances in {Neural} {Information} {Processing} {Systems}, Vol.~34, 2021,
+  pp. 1660--1672.
 
 \bibitem{miyato2018spectral}
-T.~Miyato, T.~Kataoka, M.~Koyama, Y.~Yoshida, Spectral normalization for
-  generative adversarial networks, in: Proc. Int. Conf. Learning
-  Representations (ICLR), 2018.
+T.~Miyato, T.~Kataoka, M.~Koyama, Y.~Yoshida,
+  \href{https://openreview.net/forum?id=B1QRgziT-}{Spectral normalization for
+  generative adversarial networks}, in: Proc. {Int}. {Conf}. {Learning}
+  {Representations} ({ICLR}), 2018.
+\newline\urlprefix\url{https://openreview.net/forum?id=B1QRgziT-}
 
 \bibitem{palmintier2017design}
-B.~Palmintier, D.~Krishnamurthy, P.~Top, S.~Smith, J.~Daily, J.~Fuller, Design
-  of the {HELICS} high-performance
-  transmission-distribution-communication-market co-simulation framework, in:
-  Proc. Workshop on Modeling and Simulation of Cyber-Physical Energy Systems
-  (MSCPES), 2017, pp. 1--6.
+B.~Palmintier, D.~Krishnamurthy, P.~Top, S.~Smith, J.~Daily, J.~Fuller,
+  \href{https://ieeexplore.ieee.org/document/8064542}{Design of the {HELICS}
+  high-performance transmission-distribution-communication-market co-simulation
+  framework}, in: Proc. {Workshop} on {Modeling} and {Simulation} of
+  {Cyber}-{Physical} {Energy} {Systems} ({MSCPES}), IEEE, 2017, pp. 1--6.
 \newblock \href {https://doi.org/10.1109/MSCPES.2017.8064542}
   {\path{doi:10.1109/MSCPES.2017.8064542}}.
+\newline\urlprefix\url{https://ieeexplore.ieee.org/document/8064542}
 
 \bibitem{palmer2016gridpack}
 B.~Palmer, W.~Perkins, Y.~Chen, S.~Jin, D.~Callahan, K.~Glass, R.~Diao,
-  M.~Rice, S.~Elbert, M.~Vallem, Z.~Huang, {GridPACK}: A framework for
-  developing power grid simulations on high performance computing platforms,
-  Int. J. High Perform. Comput. Appl. 30~(2) (2016) 223--240.
+  M.~Rice, S.~Elbert, M.~Vallem, Z.~Huang, {GridPACK}™: {A} framework for
+  developing power grid simulations on high-performance computing platforms,
+  The International Journal of High Performance Computing Applications 30~(2)
+  (2016) 223--240.
 \newblock \href {https://doi.org/10.1177/1094342015607609}
   {\path{doi:10.1177/1094342015607609}}.
 
 \bibitem{riley2010ns3}
-G.~F. Riley, T.~R. Henderson, The ns-3 network simulator, in: Modeling and
-  Tools for Network Simulation, Springer, Berlin, 2010, pp. 15--34.
+G.~F. Riley, T.~R. Henderson,
+  \href{https://link.springer.com/chapter/10.1007/978-3-642-12331-3_2}{The ns-3
+  network simulator}, in: K.~Wehrle, M.~Güneş, J.~Gross (Eds.), Modeling and
+  {Tools} for {Network} {Simulation}, Springer, Berlin, Heidelberg, 2010, pp.
+  15--34.
 \newblock \href {https://doi.org/10.1007/978-3-642-12331-3_2}
   {\path{doi:10.1007/978-3-642-12331-3_2}}.
+\newline\urlprefix\url{https://link.springer.com/chapter/10.1007/978-3-642-12331-3_2}
 
 \end{thebibliography}
